@@ -1,7 +1,6 @@
 package com.project;
 import javax.swing.JFrame;
 import javax.swing.JComboBox;
-import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
@@ -17,10 +16,12 @@ import java.awt.FlowLayout;
 
 
 
+
+
 public class GUI{
     public GUI() {
 
-        String[] hardwareOptions = {"Laptop", "Desktop", "Printer", "Monitor",};
+        String[] hardwareOptions = {"-------Select------","Laptop", "Desktop", "Printer", "Monitor",};
         String[] laptopProblems = {"Won't turn on", "Slow performance", "Overheating", "Battery issues"};
         String[] desktopProblems = {"No display", "Frequent crashes", "Peripheral not working", "Power supply issues"};
         String[] printerProblems = {"Paper jam", "Low ink", "Connectivity issues", "Poor print quality"};
@@ -59,7 +60,7 @@ public class GUI{
 
         //Panels
         JPanel Top = new JPanel();
-        JPanel Center = new JPanel(new FlowLayout(FlowLayout.LEFT, 35, 15));
+        JPanel Center = new JPanel(new FlowLayout(FlowLayout.LEFT, 25, 12));
         JPanel Bottom = new JPanel();
         JPanel Left = new JPanel();
         JPanel Right = new JPanel();
@@ -87,7 +88,7 @@ public class GUI{
         //Panels
 
         //Center Panel Components
-        JLabel Name = new JLabel("Name      ");
+        JLabel Name = new JLabel("Name               ");
         Name.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
         JTextArea nameInput = new JTextArea();
@@ -98,23 +99,25 @@ public class GUI{
         nameInput.setPreferredSize(new Dimension(150, 25));
         
         //Dropdown menu for hardware
-        JLabel Hardware = new JLabel("Hardware");  // dropdown menu
+        JLabel Hardware = new JLabel("Hardware           "); 
         Hardware.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         JComboBox<String> hardwareDropdown = new JComboBox<>(hardwareOptions);
-        hardwareDropdown.setPreferredSize(new Dimension(150, 25));
+        hardwareDropdown.setPreferredSize(new Dimension(150, 30));
         hardwareDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        hardwareDropdown.setBackground(cardbackground);
 
         //Button to pick problems
         JButton pickButton = new JButton("Pick");
-        pickButton.setFont(new Font("Segoe UI", Font.PLAIN, 9));
-        pickButton.setPreferredSize(new Dimension(50, 25));
+        pickButton.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        pickButton.setPreferredSize(new Dimension(50, 30));
         pickButton.setBackground(new Color(144, 238, 144));
         pickButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,1,true));
         
         //dropdown menu depending on hardware
         JComboBox<String> problemDropdown = new JComboBox<>();
-        problemDropdown.setPreferredSize(new Dimension(150, 25));
+        problemDropdown.setPreferredSize(new Dimension(150, 30));
         problemDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        problemDropdown.setBackground(cardbackground);
 
         pickButton.addActionListener(e -> {
             // Clear existing items
@@ -141,7 +144,7 @@ public class GUI{
         
         
 
-        JLabel Problom = new JLabel("Problem  "); //dropdown menu depending on hardware
+        JLabel Problom = new JLabel("Problem            "); //dropdown menu depending on hardware
         Problom.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         
 
@@ -164,7 +167,7 @@ public class GUI{
         }
 
         //Deadline picker
-        JLabel Deadline = new JLabel("Deadline         "); //date picker
+        JLabel Deadline = new JLabel("Deadline              "); //date picker
         Deadline.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         JTextArea deadlineInput = new JTextArea("DD/MM/YYYY");
         deadlineInput.setFont(new Font("Segoe UI", Font.PLAIN, 16));
@@ -182,14 +185,15 @@ public class GUI{
         TDescription.setLineWrap(true);
         TDescription.setWrapStyleWord(true);
         TDescription.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
-        TDescription.setPreferredSize(new Dimension(180, 70));
+        TDescription.setPreferredSize(new Dimension(234, 70));
 
         JButton submitButton = new JButton("Submit Ticket");
         submitButton.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        submitButton.setPreferredSize(new Dimension(165, 35));
+        submitButton.setPreferredSize(new Dimension(234, 35));
         submitButton.setBackground(new Color(0, 0, 0));
         submitButton.setForeground(new Color(255, 255, 255));
         submitButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,1,true));
+        
 
         Center.add(Name);
         Center.add(nameInput);
