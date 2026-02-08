@@ -1,6 +1,7 @@
 package com.project;
 import javax.swing.JFrame;
 import javax.swing.JComboBox;
+import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
@@ -107,7 +108,9 @@ public class GUI{
         JButton pickButton = new JButton("Pick");
         pickButton.setFont(new Font("Segoe UI", Font.PLAIN, 9));
         pickButton.setPreferredSize(new Dimension(50, 25));
-
+        pickButton.setBackground(new Color(144, 238, 144));
+        pickButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,1,true));
+        
         //dropdown menu depending on hardware
         JComboBox<String> problemDropdown = new JComboBox<>();
         problemDropdown.setPreferredSize(new Dimension(150, 25));
@@ -171,7 +174,7 @@ public class GUI{
         deadlineInput.setPreferredSize(new Dimension(135,25));
 
         
-        JLabel Description = new JLabel("Additional Details    ");
+        JLabel Description = new JLabel("Extra Details    ");
         Description.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
         JTextArea TDescription = new JTextArea(); //text area
@@ -179,7 +182,14 @@ public class GUI{
         TDescription.setLineWrap(true);
         TDescription.setWrapStyleWord(true);
         TDescription.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
-        TDescription.setPreferredSize(new Dimension(165, 80));
+        TDescription.setPreferredSize(new Dimension(180, 70));
+
+        JButton submitButton = new JButton("Submit Ticket");
+        submitButton.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        submitButton.setPreferredSize(new Dimension(165, 35));
+        submitButton.setBackground(new Color(0, 0, 0));
+        submitButton.setForeground(new Color(255, 255, 255));
+        submitButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,1,true));
 
         Center.add(Name);
         Center.add(nameInput);
@@ -192,6 +202,7 @@ public class GUI{
         Center.add(deadlineInput);
         Center.add(Description);
         Center.add(TDescription);
+        Center.add(submitButton);
 
         Center.revalidate();
         Center.repaint();
