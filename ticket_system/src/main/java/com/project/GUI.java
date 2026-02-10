@@ -7,13 +7,14 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.JButton;
+import javax.swing.Box;
 
 import java.awt.Dimension;
 import java.awt.Color;
 import java.awt.Font;
+import javax.swing.BoxLayout;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
-
 
 
 
@@ -36,9 +37,10 @@ public class GUI{
 
         frame.setTitle("IT Repair Ticket System");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setResizable(false);
+        frame.setResizable(true);
         frame.setSize(900,800);
         frame.setVisible(true);
+        frame.setLocationRelativeTo(null);
         frame.getContentPane().setBackground(background);
 
 
@@ -50,44 +52,39 @@ public class GUI{
         Title.setOpaque(true);
         Title.setFont(new Font("Segoe UI", Font.BOLD, 60));
         Title.setBounds(200, 25, 500, 50);
-        Title.setBorder(new EmptyBorder(60,0,20,0));
+        Title.setBorder(new EmptyBorder(50,0,-5,0));
         Title.setHorizontalAlignment(JLabel.CENTER);
-        Title.setVerticalAlignment(JLabel.TOP);
-
-        frame.add(Title);
         //Title
 
 
-        //Panels
-        JPanel Top = new JPanel();
-        JPanel Center = new JPanel(new FlowLayout(FlowLayout.LEFT, 25, 12));
-        JPanel Bottom = new JPanel();
-        JPanel Left = new JPanel();
-        JPanel Right = new JPanel();
 
+        JPanel Top = new JPanel();//for title
+        JPanel Center = new JPanel(new FlowLayout(FlowLayout.LEFT, 25, 12));//in center
+      
         Top.setBackground(background);
         Center.setBackground(cardbackground);
-        Bottom.setBackground(background);
-        Left.setBackground(background);
-        Right.setBackground(background);
 
         Top.add(Title);
 
         frame.add(Top, BorderLayout.NORTH);
-        frame.add(Bottom, BorderLayout.SOUTH);
-        frame.add(Left, BorderLayout.WEST);
-        frame.add(Right, BorderLayout.EAST);
-        frame.add(Center, BorderLayout.CENTER);
+        
+        //Locked Center Panel Size and position
+        Dimension d = new Dimension(285, 525);
+        Center.setPreferredSize(d);
+        Center.setMaximumSize(d);
+        Center.setMinimumSize(d);
 
-        Left.setPreferredSize(new Dimension(300,100));
-        Right.setPreferredSize(new Dimension(300,100));       
-        Bottom.setPreferredSize(new Dimension(800,100));   
+        Box box = new Box(BoxLayout.Y_AXIS);
+        box.add(Box.createVerticalGlue());
+        box.add(Center);
+        box.add(Box.createVerticalGlue());
 
+        frame.add(box);
         Center.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
+        //Locked Center Panel Size and position
 
-        //Panels
-
-        //Center Panel Components
+    
+        //Center Box Components
         JLabel Name = new JLabel("Name               ");
         Name.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
@@ -193,8 +190,9 @@ public class GUI{
         submitButton.setBackground(new Color(0, 0, 0));
         submitButton.setForeground(new Color(255, 255, 255));
         submitButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,1,true));
+        //Center Box Components
         
-
+        //center add components
         Center.add(Name);
         Center.add(nameInput);
         Center.add(Hardware);
@@ -210,6 +208,7 @@ public class GUI{
 
         Center.revalidate();
         Center.repaint();
+        //center add components
         
 
 
