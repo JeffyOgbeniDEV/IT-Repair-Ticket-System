@@ -8,25 +8,31 @@ import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.JButton;
 import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.DefaultComboBoxModel;
 
 import java.awt.Dimension;
 import java.awt.Color;
 import java.awt.Font;
-import javax.swing.BoxLayout;
+
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 
 
 
 
+
 public class GUI{
+
+    private static final String[] HARDWARE_OPTIONS = {"--------Select-------","Laptop", "Desktop", "Printer", "Monitor"};
+    private static final String[] LAPTOP_PROBLEMS = {"Won't turn on", "Slow performance", "Overheating", "Battery issues"};
+    private static final String[] DESKTOP_PROBLEMS = {"No display", "Frequent crashes", "Peripheral not working", "Power supply issues"};
+    private static final String[] PRINTER_PROBLEMS = {"Paper jam", "Low ink", "Connectivity issues", "Poor print quality"};
+    private static final String[] MONITOR_PROBLEMS = {"No display", "Flickering screen", "Color distortion", "Dead pixels"};
+
     public GUI() {
 
-        String[] hardwareOptions = {"-------Select------","Laptop", "Desktop", "Printer", "Monitor",};
-        String[] laptopProblems = {"Won't turn on", "Slow performance", "Overheating", "Battery issues"};
-        String[] desktopProblems = {"No display", "Frequent crashes", "Peripheral not working", "Power supply issues"};
-        String[] printerProblems = {"Paper jam", "Low ink", "Connectivity issues", "Poor print quality"};
-        String[] monitorProblems = {"No display", "Flickering screen", "Color distortion", "Dead pixels"};
+
     
 
         Color background = new Color(245, 245, 245);
@@ -93,75 +99,40 @@ public class GUI{
         nameInput.setLineWrap(true);
         nameInput.setWrapStyleWord(true);
         nameInput.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
-        nameInput.setPreferredSize(new Dimension(150, 25));
+        nameInput.setPreferredSize(new Dimension(160, 25));
         
         //Dropdown menu for hardware
         JLabel Hardware = new JLabel("Hardware           "); 
         Hardware.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        JComboBox<String> hardwareDropdown = new JComboBox<>(hardwareOptions);
-        hardwareDropdown.setPreferredSize(new Dimension(150, 30));
+        JComboBox<String> hardwareDropdown = new JComboBox<>(HARDWARE_OPTIONS);
+        hardwareDropdown.setPreferredSize(new Dimension(170, 30));
         hardwareDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         hardwareDropdown.setBackground(cardbackground);
 
-        //Button to pick problems
-        JButton pickButton = new JButton("Pick");
-        pickButton.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        pickButton.setPreferredSize(new Dimension(50, 30));
-        pickButton.setBackground(new Color(144, 238, 144));
-        pickButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,1,true));
+
         
         //dropdown menu depending on hardware
         JComboBox<String> problemDropdown = new JComboBox<>();
-        problemDropdown.setPreferredSize(new Dimension(150, 30));
+        problemDropdown.setPreferredSize(new Dimension(170, 30));
         problemDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         problemDropdown.setBackground(cardbackground);
+        
 
-        pickButton.addActionListener(e -> {
-            // Clear existing items
-            // Update problemDropdown based on selected hardware
-            problemDropdown.removeAllItems();
-            if(hardwareDropdown.getSelectedItem() == "Laptop"){
-                for(String problem : laptopProblems){
-                    problemDropdown.addItem(problem);
-                }
-            } else if (hardwareDropdown.getSelectedItem() == "Desktop"){
-                for(String problem : desktopProblems){
-                    problemDropdown.addItem(problem);
-                }
-            } else if (hardwareDropdown.getSelectedItem() == "Printer"){
-                for(String problem : printerProblems){
-                    problemDropdown.addItem(problem);
-                }
-            } else if (hardwareDropdown.getSelectedItem() == "Monitor"){
-                for(String problem : monitorProblems){
-                    problemDropdown.addItem(problem);
-                }
-            }
-        });
+        hardwareDropdown.addActionListener(e -> updateItemComboBox(
+
+            (String) hardwareDropdown.getSelectedItem(), problemDropdown
+        ));
+
+        updateItemComboBox((String) hardwareDropdown.getSelectedItem(), problemDropdown);
+
+
+
         
         
 
         JLabel Problom = new JLabel("Problem            "); //dropdown menu depending on hardware
         Problom.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         
-
-        if(hardwareDropdown.getSelectedItem() == "Laptop"){
-            for(String problem : laptopProblems){
-                problemDropdown.addItem(problem);
-            }
-        } else if (hardwareDropdown.getSelectedItem() == "Desktop"){
-            for(String problem : desktopProblems){
-                problemDropdown.addItem(problem);
-            }
-        } else if (hardwareDropdown.getSelectedItem() == "Printer"){
-            for(String problem : printerProblems){
-                problemDropdown.addItem(problem);
-            }
-        } else if (hardwareDropdown.getSelectedItem() == "Monitor"){
-            for(String problem : monitorProblems){
-                problemDropdown.addItem(problem);
-            }
-        }
 
         //Deadline picker
         JLabel Deadline = new JLabel("Deadline              "); //date picker
@@ -197,7 +168,6 @@ public class GUI{
         Center.add(nameInput);
         Center.add(Hardware);
         Center.add(hardwareDropdown);
-        Center.add(pickButton);
         Center.add(Problom);
         Center.add(problemDropdown);
         Center.add(Deadline);
@@ -214,6 +184,22 @@ public class GUI{
 
         
 
+    }
+
+    private void updateItemComboBox(String category, JComboBox<String> problemDropdown) {
+        if (category == null || "-------Select------".equals(category)) {
+            problemDropdown.setModel(new DefaultComboBoxModel<>(new String[] {"-- Select problem --"}));
+            return;
+        }
+        String[] items;
+        switch (category) {
+            case "Laptop": items = LAPTOP_PROBLEMS; break;
+            case "Desktop": items = DESKTOP_PROBLEMS; break;
+            case "Printer": items = PRINTER_PROBLEMS; break;
+            case "Monitor": items = MONITOR_PROBLEMS; break;
+            default: items = new String[0]; break;
+        }
+        problemDropdown.setModel(new DefaultComboBoxModel<>(items));
     }
 }
 
