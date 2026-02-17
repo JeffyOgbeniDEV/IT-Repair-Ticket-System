@@ -1,0 +1,68 @@
+[
+    {
+    "IssueID": "1",
+    "Type": "forPC",
+    "AllIssue":[
+        {
+        "issueTypeID":"1-1",
+        "issueTypeName":"Software Issue",
+        "issueDescription":"The computer is not turning on.",
+        "Priority":"one person"
+    },
+    {
+        "issueStatusID":"1-2",
+        "issueTypeName":"Hardware Issue",
+        "issueDescription":"The monitor is flickering.",
+        "Priority":"one person"
+
+    }
+    ]
+},
+{
+    "IssueID": "2",
+    "Type": "forNetwork",
+    "AllIssue":[
+        {
+        "issueTypeID":"2-1",
+        "issueTypeName":"Rounter Issue",
+        "issueDescription":"Cannot connect to the internet.",
+        "Priority":"Many person"
+    },
+    {
+        "issueStatusID":"2-2",
+        "issueTypeName":"Hardware Server ",
+        "issueDescription":"Server is down.",
+        "Priority":"Many person"
+
+    },{
+        "issueStatusID":"2-3",
+        "issueTypeName":"Internet Service",
+        "issueDescription":"Cannaot access certain websites.",
+        "Priority":"one person"
+    }
+    ]
+},{
+    "IssueID": "3",
+    "Type": "forEquipment",
+    "AllIssue":[
+        {
+        "issueTypeID":"3-1",
+        "issueTypeName":"Printer Issue",
+        "issueDescription":"Printer is jammed.",
+        "Priority":"one person"
+    },
+    {
+        "issueStatusID":"3-2",
+        "issueTypeName":"Scanner Issue",
+        "issueDescription":"Scanner is not working.",
+        "Priority":"one person"
+
+    },{
+        "issueStatusID":"3-3",
+        "issueTypeName":"Projector Issue",
+        "issueDescription":"Projector bulb is burnt out.",
+        "Priority":"one person"
+    }
+    ]
+}
+]

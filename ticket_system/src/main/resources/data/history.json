@@ -1,0 +1,28 @@
+[
+    {
+        "reportID": "1",
+        "eQuipmentID": "EQ12345",
+        "equipmentName": "Printer Model X",
+        "issueReported": "Paper jam error",
+        "issueID": "3-1",
+        "reportedDate": "2024-06-15",
+        "resolvedDate": "2024-06-16",
+        "daysToResolve": 1,
+        "technicianID": "004",
+        "reporterName": "Alice Johnson",
+        "status": "In process"
+    },
+    {
+        "reportID": "2",
+        "eQuipmentID": "EQ67890",
+        "equipmentName": "Laptop Model Y",
+        "issueReported": "Battery not charging",
+        "issueID": "2-2",
+        "reportedDate": "2024-06-14",
+        "resolvedDate": "2024-06-18",
+        "daysToResolve": 4,
+        "technicianID": "005",
+        "reporterName": "Bob Smith",
+        "status": "Resolved"
+    }
+]
