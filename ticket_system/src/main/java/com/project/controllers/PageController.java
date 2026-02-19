@@ -3,6 +3,7 @@ package com.project.controllers;
 import com.project.model.*;
 import com.project.view.InputGUI;
 import com.project.view.HistoryGUI;
+import com.project.view.MenuBar;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
@@ -10,12 +11,13 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
 import java.awt.Color;
-import javax.swing.JMenu;
-import javax.swing.JMenuBar;
+
+
 
 public class PageController {   
     private JFrame frame;
     private JPanel rootPanel;
+    private MenuBar menuBar;
     private InputGUI gui;
     private HistoryGUI history;
     private Color background = new Color(245, 245, 245);
@@ -25,7 +27,12 @@ public class PageController {
 
     public PageController() {
 
-
+      
+        
+       
+        
+        
+        menuBar = new MenuBar(this);
         gui = new InputGUI(this);
         history = new HistoryGUI(this);
 
@@ -34,19 +41,26 @@ public class PageController {
         rootPanel.add(history, "HISTORY_PAGE");
 
         JFrame frame = new JFrame();
-
+        
         frame.setTitle("IT Repair Ticket System");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(true);
         frame.setSize(1000,900);
         frame.setBackground(background);
+        frame.add(menuBar);
+        frame.setJMenuBar(menuBar);
         frame.setVisible(true);
         frame.setLocationRelativeTo(null);
-       
+        
+
         frame.add(rootPanel);
         
     }
 
+    public void start() {
+        frame.setVisible(true);
+        showMainPage();
+    } 
 
     public Color getBackground() {
         return background;
@@ -57,11 +71,7 @@ public class PageController {
     public Color getTitleColor() {
         return Titlecolor;
     }
-
-    public void start() {
-        frame.setVisible(true);
-        showMainPage();
-    } 
+    
     public void showMainPage() {
         CardLayout layout = (CardLayout)(rootPanel.getLayout());
         layout.show(rootPanel, "MAIN_PAGE");
