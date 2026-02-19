@@ -1,6 +1,7 @@
 package com.project.model;
 
 import com.project.controllers.FetchHistory;
+
     public class History {
         private String reportID;
         private String issueReported;

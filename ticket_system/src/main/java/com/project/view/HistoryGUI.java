@@ -1,24 +1,22 @@
 package com.project.view;
 
 import com.project.controllers.FetchHistory;
+import com.project.controllers.PageController;
 import com.project.model.History;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class HistoryGUI extends JFrame {
+public class HistoryGUI extends JPanel {
 
     //create text
     private JTextField txtReportID;
     private JTextArea txtResult;
+    private PageController controller;
 
 
-    public HistoryGUI() {
-        
-        setTitle("History Viewer");
-        setSize(400, 300);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLayout(new BorderLayout());
+    public HistoryGUI(PageController controller) {
+    this.controller = controller;
 
         JPanel top = new JPanel();
         top.add(new JLabel("Report ID:"));

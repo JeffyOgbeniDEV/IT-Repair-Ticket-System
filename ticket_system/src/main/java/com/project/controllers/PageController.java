@@ -1,15 +1,23 @@
 package com.project.controllers;
 
+import com.project.model.*;
+import com.project.view.InputGUI;
+import com.project.view.HistoryGUI;
+
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
 import java.awt.Color;
-import com.project.GUI;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
 
 public class PageController {   
     private JFrame frame;
     private JPanel rootPanel;
-    private GUI gui;
+    private InputGUI gui;
+    private HistoryGUI history;
     private Color background = new Color(245, 245, 245);
     private Color cardbackground = new Color(255, 255, 255);
     private Color Titlecolor = new Color(44, 44, 44);
@@ -18,11 +26,12 @@ public class PageController {
     public PageController() {
 
 
-        gui = new GUI(this);
+        gui = new InputGUI(this);
+        history = new HistoryGUI(this);
 
         rootPanel = new JPanel(new CardLayout());
         rootPanel.add(gui, "MAIN_PAGE");
-        
+        rootPanel.add(history, "HISTORY_PAGE");
 
         JFrame frame = new JFrame();
 
@@ -37,6 +46,7 @@ public class PageController {
         frame.add(rootPanel);
         
     }
+
 
     public Color getBackground() {
         return background;
@@ -55,6 +65,26 @@ public class PageController {
     public void showMainPage() {
         CardLayout layout = (CardLayout)(rootPanel.getLayout());
         layout.show(rootPanel, "MAIN_PAGE");
+    }
+    public void showHistoryPage() {
+        CardLayout layout = (CardLayout)(rootPanel.getLayout());
+        layout.show(rootPanel, "HISTORY_PAGE");
+    }
+
+    public void updateItemComboBox(String category, JComboBox<String> problemDropdown) {
+        if (category == null || "-------Select------".equals(category)) {
+            problemDropdown.setModel(new DefaultComboBoxModel<>(new String[] {"-- Select problem --"}));
+            return;
+        }
+        String[] items;
+        switch (category) {
+            case "Laptop": items = Option.getLaptopProblems(); break;
+            case "Desktop": items = Option.getDesktopProblems(); break;
+            case "Printer": items = Option.getPrinterProblems(); break;
+            case "Monitor": items = Option.getMonitorProblems(); break;
+            default: items = new String[0]; break;
+        }
+        problemDropdown.setModel(new DefaultComboBoxModel<>(items));
     }
     
 }

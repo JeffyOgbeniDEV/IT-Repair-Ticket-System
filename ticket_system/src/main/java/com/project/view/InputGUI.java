@@ -1,9 +1,10 @@
-package com.project;
+package com.project.view;
 import javax.swing.JFrame;
 import javax.swing.JComboBox;
 import javax.swing.border.EmptyBorder;
 
 import com.project.controllers.PageController;
+import com.project.model.Option;
 
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
@@ -25,16 +26,11 @@ import java.awt.FlowLayout;
 
 
 
-public class GUI extends JPanel {
+public class InputGUI extends JPanel {
 
-    private static final String[] HARDWARE_OPTIONS = {"--------Select-------","Laptop", "Desktop", "Printer", "Monitor"};
-    private static final String[] LAPTOP_PROBLEMS = {"Won't turn on", "Slow performance", "Overheating", "Battery issues"};
-    private static final String[] DESKTOP_PROBLEMS = {"No display", "Frequent crashes", "Peripheral not working", "Power supply issues"};
-    private static final String[] PRINTER_PROBLEMS = {"Paper jam", "Low ink", "Connectivity issues", "Poor print quality"};
-    private static final String[] MONITOR_PROBLEMS = {"No display", "Flickering screen", "Color distortion", "Dead pixels"};
     private PageController controller;
 
-    public GUI(PageController controller) {
+    public InputGUI(PageController controller) {
         this.controller = controller;
         this.setBackground(controller.getBackground());
         this.setSize(900,800);
@@ -100,7 +96,7 @@ public class GUI extends JPanel {
         //Dropdown menu for hardware
         JLabel Hardware = new JLabel("Hardware           "); 
         Hardware.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        JComboBox<String> hardwareDropdown = new JComboBox<>(HARDWARE_OPTIONS);
+        JComboBox<String> hardwareDropdown = new JComboBox<>(Option.getHardwareOptions());
         hardwareDropdown.setPreferredSize(new Dimension(170, 30));
         hardwareDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         hardwareDropdown.setBackground(controller.getCardBackground());
@@ -114,12 +110,12 @@ public class GUI extends JPanel {
         problemDropdown.setBackground(controller.getCardBackground());
         
 
-        hardwareDropdown.addActionListener(e -> updateItemComboBox(
+        hardwareDropdown.addActionListener(e -> controller.updateItemComboBox(
 
             (String) hardwareDropdown.getSelectedItem(), problemDropdown
         ));
 
-        updateItemComboBox((String) hardwareDropdown.getSelectedItem(), problemDropdown);
+        controller.updateItemComboBox((String) hardwareDropdown.getSelectedItem(), problemDropdown);
 
 
 
@@ -157,6 +153,9 @@ public class GUI extends JPanel {
         submitButton.setBackground(new Color(0, 0, 0));
         submitButton.setForeground(new Color(255, 255, 255));
         submitButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,1,true));
+        submitButton.addActionListener(e -> controller.showHistoryPage());
+
+        
         //Center Box Components
         
         //center add components
@@ -182,20 +181,6 @@ public class GUI extends JPanel {
 
     }
 
-    private void updateItemComboBox(String category, JComboBox<String> problemDropdown) {
-        if (category == null || "-------Select------".equals(category)) {
-            problemDropdown.setModel(new DefaultComboBoxModel<>(new String[] {"-- Select problem --"}));
-            return;
-        }
-        String[] items;
-        switch (category) {
-            case "Laptop": items = LAPTOP_PROBLEMS; break;
-            case "Desktop": items = DESKTOP_PROBLEMS; break;
-            case "Printer": items = PRINTER_PROBLEMS; break;
-            case "Monitor": items = MONITOR_PROBLEMS; break;
-            default: items = new String[0]; break;
-        }
-        problemDropdown.setModel(new DefaultComboBoxModel<>(items));
-    }
+    
 }
 
