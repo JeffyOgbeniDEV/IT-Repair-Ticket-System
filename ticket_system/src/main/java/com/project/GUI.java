@@ -2,6 +2,9 @@ package com.project;
 import javax.swing.JFrame;
 import javax.swing.JComboBox;
 import javax.swing.border.EmptyBorder;
+
+import com.project.controllers.PageController;
+
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -22,58 +25,51 @@ import java.awt.FlowLayout;
 
 
 
-public class GUI{
+public class GUI extends JPanel {
 
     private static final String[] HARDWARE_OPTIONS = {"--------Select-------","Laptop", "Desktop", "Printer", "Monitor"};
     private static final String[] LAPTOP_PROBLEMS = {"Won't turn on", "Slow performance", "Overheating", "Battery issues"};
     private static final String[] DESKTOP_PROBLEMS = {"No display", "Frequent crashes", "Peripheral not working", "Power supply issues"};
     private static final String[] PRINTER_PROBLEMS = {"Paper jam", "Low ink", "Connectivity issues", "Poor print quality"};
     private static final String[] MONITOR_PROBLEMS = {"No display", "Flickering screen", "Color distortion", "Dead pixels"};
+    private PageController controller;
 
-    public GUI() {
-
-
-    
-
-        Color background = new Color(245, 245, 245);
-        Color cardbackground = new Color(255, 255, 255);
-        Color Titlecolor = new Color(44, 44, 44);
-
-        JFrame frame = new JFrame();
-
-        frame.setTitle("IT Repair Ticket System");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setResizable(true);
-        frame.setSize(900,800);
-        frame.setVisible(true);
-        frame.setLocationRelativeTo(null);
-        frame.getContentPane().setBackground(background);
-
+    public GUI(PageController controller) {
+        this.controller = controller;
+        this.setBackground(controller.getBackground());
+        this.setSize(900,800);
+        this.setBackground(controller.getBackground());
+        this.setLayout(new BorderLayout());
 
         
         //Title
-        JLabel Title = new JLabel("IT Help Desk");
-        Title.setForeground(Titlecolor);
-        Title.setBackground(background);
+        JLabel Title = new JLabel("IT Help Desk", JLabel.CENTER);
+        Title.setForeground(controller.getTitleColor());
+        Title.setBackground(controller.getBackground());
         Title.setOpaque(true);
         Title.setFont(new Font("Segoe UI", Font.BOLD, 60));
         Title.setBounds(200, 25, 500, 50);
-        Title.setBorder(new EmptyBorder(50,0,-5,0));
+        Title.setBorder(new EmptyBorder(100,0,10,0));
         Title.setHorizontalAlignment(JLabel.CENTER);
         //Title
 
 
 
+
+
         JPanel Top = new JPanel();//for title
         JPanel Center = new JPanel(new FlowLayout(FlowLayout.LEFT, 25, 12));//in center
+        JPanel Bottom = new JPanel();
       
-        Top.setBackground(background);
-        Center.setBackground(cardbackground);
+        Top.setBackground(controller.getBackground());
+        Center.setBackground(controller.getCardBackground());
+        Bottom.setBackground(controller.getBackground());
 
-        Top.add(Title);
-
-        frame.add(Top, BorderLayout.NORTH);
+        Top.add(Title, BorderLayout.SOUTH);
+        this.add(Top, BorderLayout.NORTH);
+        this.add(Bottom, BorderLayout.SOUTH);
         
+        Bottom.setPreferredSize(new Dimension(900, 100));
         //Locked Center Panel Size and position
         Dimension d = new Dimension(285, 525);
         Center.setPreferredSize(d);
@@ -85,7 +81,7 @@ public class GUI{
         box.add(Center);
         box.add(Box.createVerticalGlue());
 
-        frame.add(box);
+        this.add(box);
         Center.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
         //Locked Center Panel Size and position
 
@@ -107,7 +103,7 @@ public class GUI{
         JComboBox<String> hardwareDropdown = new JComboBox<>(HARDWARE_OPTIONS);
         hardwareDropdown.setPreferredSize(new Dimension(170, 30));
         hardwareDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        hardwareDropdown.setBackground(cardbackground);
+        hardwareDropdown.setBackground(controller.getCardBackground());
 
 
         
@@ -115,7 +111,7 @@ public class GUI{
         JComboBox<String> problemDropdown = new JComboBox<>();
         problemDropdown.setPreferredSize(new Dimension(170, 30));
         problemDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        problemDropdown.setBackground(cardbackground);
+        problemDropdown.setBackground(controller.getCardBackground());
         
 
         hardwareDropdown.addActionListener(e -> updateItemComboBox(
