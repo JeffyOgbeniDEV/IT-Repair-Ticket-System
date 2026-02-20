@@ -13,10 +13,15 @@ public class MenuBar extends JMenuBar {
         this.controller = controller;
    
         JMenu mainMenu = new JMenu("Page");
+        JMenuItem loginPage = new JMenuItem("Login Page");
         JMenuItem mainPage = new JMenuItem("Main Page");
         JMenuItem historyPage = new JMenuItem("History Page");
+
+        mainMenu.add(loginPage);
         mainMenu.add(mainPage);
         mainMenu.add(historyPage);
+
+        loginPage.addActionListener(e -> controller.showLoginPage());
         mainPage.addActionListener(e -> controller.showMainPage());
         historyPage.addActionListener(e -> controller.showHistoryPage());
 

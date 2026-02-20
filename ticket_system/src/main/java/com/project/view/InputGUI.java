@@ -1,5 +1,4 @@
 package com.project.view;
-import javax.swing.JFrame;
 import javax.swing.JComboBox;
 import javax.swing.border.EmptyBorder;
 
@@ -13,7 +12,7 @@ import javax.swing.JTextArea;
 import javax.swing.JButton;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
-import javax.swing.DefaultComboBoxModel;
+
 
 import java.awt.Dimension;
 import java.awt.Color;

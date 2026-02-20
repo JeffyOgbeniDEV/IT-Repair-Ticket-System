@@ -1,9 +1,8 @@
 package com.project.controllers;
 
 import com.project.model.*;
-import com.project.view.InputGUI;
-import com.project.view.HistoryGUI;
-import com.project.view.MenuBar;
+import com.project.view.*;
+
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
@@ -18,26 +17,25 @@ public class PageController {
     private JFrame frame;
     private JPanel rootPanel;
     private MenuBar menuBar;
-    private InputGUI gui;
+    private InputGUI inputGUI;
+    private LoginPage loginPage;
     private HistoryGUI history;
     private Color background = new Color(245, 245, 245);
     private Color cardbackground = new Color(255, 255, 255);
     private Color Titlecolor = new Color(44, 44, 44);
 
 
-    public PageController() {
-
-      
-        
-       
-        
+    public PageController() { 
         
         menuBar = new MenuBar(this);
-        gui = new InputGUI(this);
+        loginPage = new LoginPage(this);
+        inputGUI = new InputGUI(this);
         history = new HistoryGUI(this);
 
         rootPanel = new JPanel(new CardLayout());
-        rootPanel.add(gui, "MAIN_PAGE");
+        
+        rootPanel.add(loginPage, "LOGIN_PAGE");
+        rootPanel.add(inputGUI, "MAIN_PAGE");
         rootPanel.add(history, "HISTORY_PAGE");
 
         JFrame frame = new JFrame();
@@ -57,10 +55,12 @@ public class PageController {
         
     }
 
+    // Start Page //
     public void start() {
         frame.setVisible(true);
-        showMainPage();
+        showLoginPage();
     } 
+    // Start Page //
 
     public Color getBackground() {
         return background;
@@ -70,6 +70,11 @@ public class PageController {
     }
     public Color getTitleColor() {
         return Titlecolor;
+    }
+
+    public void showLoginPage() {
+        CardLayout layout = (CardLayout)(rootPanel.getLayout());
+        layout.show(rootPanel, "LOGIN_PAGE");
     }
     
     public void showMainPage() {
@@ -95,6 +100,12 @@ public class PageController {
             default: items = new String[0]; break;
         }
         problemDropdown.setModel(new DefaultComboBoxModel<>(items));
+    }
+
+    public void Login(String username, String password) {
+        // Implement login logic here
+        // After successful login, you can show the main page or history page
+        showMainPage();
     }
     
 }
