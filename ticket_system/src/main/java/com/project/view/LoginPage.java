@@ -4,6 +4,7 @@ package com.project.view;
 
 import javax.swing.border.EmptyBorder;
 
+import com.project.controllers.CheckLogIn;
 import com.project.controllers.PageController;
 
 
@@ -131,7 +132,17 @@ public class LoginPage extends JPanel {
 
 
         
+        /// เพิ่ม submit button action listener ส่ง username password ไปเช็คใน controller
 
+        
+
+        // CheckLogIn referencePage = new CheckLogIn(this);
+
+        // submitButton.addActionListener(e -> 
+        //     referencePage.Login(nameInput.getText(),
+        //     new String(passwordInput.getPassword())));
+        
+        
     }
 
     
