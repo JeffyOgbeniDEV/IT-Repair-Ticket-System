@@ -7,23 +7,26 @@ import com.project.controllers.PageController;
 
 public class MenuBar extends JMenuBar {
 
-    private PageController controller;
+ 
 
     public MenuBar(PageController controller) {
-        this.controller = controller;
+    
    
         JMenu mainMenu = new JMenu("Page");
         JMenuItem loginPage = new JMenuItem("Login Page");
         JMenuItem mainPage = new JMenuItem("Main Page");
         JMenuItem historyPage = new JMenuItem("History Page");
+        JMenuItem technicianPage = new JMenuItem("Technician Page");
 
         mainMenu.add(loginPage);
         mainMenu.add(mainPage);
         mainMenu.add(historyPage);
+        mainMenu.add(technicianPage);
 
         loginPage.addActionListener(e -> controller.showLoginPage());
         mainPage.addActionListener(e -> controller.showMainPage());
         historyPage.addActionListener(e -> controller.showHistoryPage());
+        technicianPage.addActionListener(e -> controller.showTechnicianPage());
 
         this.add(mainMenu);
     

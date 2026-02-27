@@ -27,10 +27,10 @@ import java.awt.FlowLayout;
 
 public class InputGUI extends JPanel {
 
-    private PageController controller;
+   
 
     public InputGUI(PageController controller) {
-        this.controller = controller;
+  
         this.setBackground(controller.getBackground());
         this.setSize(900,800);
         this.setBackground(controller.getBackground());
@@ -152,7 +152,15 @@ public class InputGUI extends JPanel {
         submitButton.setBackground(new Color(0, 0, 0));
         submitButton.setForeground(new Color(255, 255, 255));
         submitButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,1,true));
-        submitButton.addActionListener(e -> controller.showHistoryPage());
+        submitButton.addActionListener(e -> 
+            
+            
+            controller.submitTicket(
+                (String) hardwareDropdown.getSelectedItem(),
+                (String) problemDropdown.getSelectedItem(),
+                deadlineInput.getText(),
+                TDescription.getText()
+    ));
 
         
         //Center Box Components

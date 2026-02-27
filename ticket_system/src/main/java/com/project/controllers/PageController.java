@@ -4,12 +4,14 @@ import com.project.model.*;
 import com.project.view.*;
 
 
+
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
 import java.awt.Color;
+ 
 
 
 
@@ -20,6 +22,7 @@ public class PageController {
     private InputGUI inputGUI;
     private LoginPage loginPage;
     private HistoryGUI history;
+    private TechnicianPage technicianPage;
     private Color background = new Color(245, 245, 245);
     private Color cardbackground = new Color(255, 255, 255);
     private Color Titlecolor = new Color(44, 44, 44);
@@ -31,12 +34,14 @@ public class PageController {
         loginPage = new LoginPage(this);
         inputGUI = new InputGUI(this);
         history = new HistoryGUI(this);
+        technicianPage = new TechnicianPage(this, new FetchHistory());
 
         rootPanel = new JPanel(new CardLayout());
         
         rootPanel.add(loginPage, "LOGIN_PAGE");
         rootPanel.add(inputGUI, "MAIN_PAGE");
         rootPanel.add(history, "HISTORY_PAGE");
+        rootPanel.add(technicianPage, "TECHNICIAN_PAGE");
 
         JFrame frame = new JFrame();
         
@@ -86,6 +91,11 @@ public class PageController {
         layout.show(rootPanel, "HISTORY_PAGE");
     }
 
+    public void showTechnicianPage() {
+        CardLayout layout = (CardLayout)(rootPanel.getLayout());
+        layout.show(rootPanel, "TECHNICIAN_PAGE");
+    }
+
     public void updateItemComboBox(String category, JComboBox<String> problemDropdown) {
         if (category == null || "-------Select------".equals(category)) {
             problemDropdown.setModel(new DefaultComboBoxModel<>(new String[] {"-- Select problem --"}));
@@ -100,6 +110,11 @@ public class PageController {
             default: items = new String[0]; break;
         }
         problemDropdown.setModel(new DefaultComboBoxModel<>(items));
+    }
+
+    public void submitTicket(String hardware, String problem, String deadline, String description) {
+
+      //create a new Ticket object and save it to the database
     }
 
     public void Login(String username, String password) {

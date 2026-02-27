@@ -11,7 +11,6 @@ import com.project.controllers.PageController;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.JPasswordField;
 import javax.swing.JButton;
@@ -29,10 +28,10 @@ import java.awt.FlowLayout;
 
 public class LoginPage extends JPanel {
 
-    private PageController controller;
+
 
     public LoginPage(PageController controller) {
-        this.controller = controller;
+     
         this.setBackground(controller.getBackground());
         this.setSize(900,800);
         this.setBackground(controller.getBackground());

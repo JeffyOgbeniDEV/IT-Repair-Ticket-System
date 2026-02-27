@@ -12,11 +12,11 @@ public class HistoryGUI extends JPanel {
     //create text
     private JTextField txtReportID;
     private JTextArea txtResult;
-    private PageController controller;
+
 
 
     public HistoryGUI(PageController controller) {
-    this.controller = controller;
+  
 
         JPanel top = new JPanel();
         top.add(new JLabel("Report ID:"));
