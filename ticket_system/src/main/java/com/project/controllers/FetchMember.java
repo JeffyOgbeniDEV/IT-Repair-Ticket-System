@@ -20,6 +20,8 @@ public class FetchMember {
 
         Type listType = new TypeToken<List<Member>>(){}.getType();
         return new Gson().fromJson(new InputStreamReader(is), listType);
-}
+        }
+
+
 
 }

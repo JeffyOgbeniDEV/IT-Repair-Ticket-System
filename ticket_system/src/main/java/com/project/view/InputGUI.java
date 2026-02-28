@@ -1,4 +1,5 @@
 package com.project.view;
+
 import javax.swing.JComboBox;
 import javax.swing.border.EmptyBorder;
 
@@ -13,7 +14,6 @@ import javax.swing.JButton;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 
-
 import java.awt.Dimension;
 import java.awt.Color;
 import java.awt.Font;
@@ -21,41 +21,35 @@ import java.awt.Font;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 
-
-
-
+import com.project.controllers.FetchIssueType;
+import com.project.model.Issue;
+import com.project.model.IssueDetail;
+import java.util.List;
 
 public class InputGUI extends JPanel {
 
-   
-
     public InputGUI(PageController controller) {
-  
+
         this.setBackground(controller.getBackground());
-        this.setSize(900,800);
+        this.setSize(900, 800);
         this.setBackground(controller.getBackground());
         this.setLayout(new BorderLayout());
 
-        
-        //Title
+        // Title
         JLabel Title = new JLabel("IT Help Desk", JLabel.CENTER);
         Title.setForeground(controller.getTitleColor());
         Title.setBackground(controller.getBackground());
         Title.setOpaque(true);
         Title.setFont(new Font("Segoe UI", Font.BOLD, 60));
         Title.setBounds(200, 25, 500, 50);
-        Title.setBorder(new EmptyBorder(100,0,10,0));
+        Title.setBorder(new EmptyBorder(100, 0, 10, 0));
         Title.setHorizontalAlignment(JLabel.CENTER);
-        //Title
+        // Title
 
-
-
-
-
-        JPanel Top = new JPanel();//for title
-        JPanel Center = new JPanel(new FlowLayout(FlowLayout.LEFT, 25, 12));//in center
+        JPanel Top = new JPanel();// for title
+        JPanel Center = new JPanel(new FlowLayout(FlowLayout.LEFT, 25, 12));// in center
         JPanel Bottom = new JPanel();
-      
+
         Top.setBackground(controller.getBackground());
         Center.setBackground(controller.getCardBackground());
         Bottom.setBackground(controller.getBackground());
@@ -63,9 +57,9 @@ public class InputGUI extends JPanel {
         Top.add(Title, BorderLayout.SOUTH);
         this.add(Top, BorderLayout.NORTH);
         this.add(Bottom, BorderLayout.SOUTH);
-        
+
         Bottom.setPreferredSize(new Dimension(900, 100));
-        //Locked Center Panel Size and position
+        // Locked Center Panel Size and position
         Dimension d = new Dimension(285, 525);
         Center.setPreferredSize(d);
         Center.setMaximumSize(d);
@@ -78,10 +72,9 @@ public class InputGUI extends JPanel {
 
         this.add(box);
         Center.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
-        //Locked Center Panel Size and position
+        // Locked Center Panel Size and position
 
-    
-        //Center Box Components
+        // Center Box Components
         JLabel Name = new JLabel("Name               ");
         Name.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
@@ -91,55 +84,81 @@ public class InputGUI extends JPanel {
         nameInput.setWrapStyleWord(true);
         nameInput.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
         nameInput.setPreferredSize(new Dimension(160, 25));
-        
-        //Dropdown menu for hardware
-        JLabel Hardware = new JLabel("Hardware           "); 
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////
+        // Dropdown menu for issue report FETCH ISSUE TYPE FROM JSON
+
+        JLabel Hardware = new JLabel("Hardware          ");
         Hardware.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        JComboBox<String> hardwareDropdown = new JComboBox<>(Option.getHardwareOptions());
-        hardwareDropdown.setPreferredSize(new Dimension(170, 30));
-        hardwareDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        hardwareDropdown.setBackground(controller.getCardBackground());
 
+        JComboBox<String> issueType = new JComboBox<>();
+        JLabel problem = new JLabel("Problem            ");
+        problem.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        JComboBox<String> issueDetail = new JComboBox<>();
 
+        List<Issue> allIssueType = FetchIssueType.getAllIssueType();
+
+        for (Issue issue : allIssueType) {
+            issueType.addItem(issue.getType());
+        }
+
+        issueType.addActionListener(e -> {
+
+            int selectedIndex = issueType.getSelectedIndex();
+
+            issueDetail.removeAllItems();
+
+            List<IssueDetail> details = allIssueType.get(selectedIndex).getAllIssue();
+
+            for (IssueDetail de : details) {
+                issueDetail.addItem(de.getIssueTypeName());
+
+            }
+
+        });
+
+        JLabel issueDescriptionLabel = new JLabel("Issue Description");
+        issueDescriptionLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+
+        JTextArea issueDescriptionArea = new JTextArea(3,20);
+        issueDescriptionArea.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        issueDescriptionArea.setEditable(false);
         
-        //dropdown menu depending on hardware
-        JComboBox<String> problemDropdown = new JComboBox<>();
-        problemDropdown.setPreferredSize(new Dimension(170, 30));
-        problemDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        problemDropdown.setBackground(controller.getCardBackground());
+            issueDetail.addActionListener(e -> {
+
+                int selectedIssueTypeIndex = issueType.getSelectedIndex();
+                int selectedIssueDetailIndex = issueDetail.getSelectedIndex();
+
+                if (selectedIssueTypeIndex >= 0 && selectedIssueDetailIndex >= 0) {
+
+                    List<IssueDetail> details = allIssueType.get(selectedIssueTypeIndex).getAllIssue();
+
+                    String description = details.get(selectedIssueDetailIndex).getIssueDescription();
+
+                    issueDescriptionArea.setText(description);
+                }
+            });
         
 
-        hardwareDropdown.addActionListener(e -> controller.updateItemComboBox(
+        //////////////////////////////////////////////////////////////////////////////////////////
 
-            (String) hardwareDropdown.getSelectedItem(), problemDropdown
-        ));
-
-        controller.updateItemComboBox((String) hardwareDropdown.getSelectedItem(), problemDropdown);
-
-
-
-        
-        
-
-        JLabel Problom = new JLabel("Problem            "); //dropdown menu depending on hardware
+        JLabel Problom = new JLabel("Problem            "); // dropdown menu depending on hardware
         Problom.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        
 
-        //Deadline picker
-        JLabel Deadline = new JLabel("Deadline              "); //date picker
+        // Deadline picker
+        JLabel Deadline = new JLabel("Deadline              "); // date picker
         Deadline.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         JTextArea deadlineInput = new JTextArea("DD/MM/YYYY");
         deadlineInput.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         deadlineInput.setLineWrap(true);
-        deadlineInput.setWrapStyleWord(true);   
+        deadlineInput.setWrapStyleWord(true);
         deadlineInput.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
-        deadlineInput.setPreferredSize(new Dimension(135,25));
+        deadlineInput.setPreferredSize(new Dimension(135, 25));
 
-        
         JLabel Description = new JLabel("Extra Details    ");
         Description.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
-        JTextArea TDescription = new JTextArea(); //text area
+        JTextArea TDescription = new JTextArea(); // text area
         TDescription.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         TDescription.setLineWrap(true);
         TDescription.setWrapStyleWord(true);
@@ -151,27 +170,27 @@ public class InputGUI extends JPanel {
         submitButton.setPreferredSize(new Dimension(234, 35));
         submitButton.setBackground(new Color(0, 0, 0));
         submitButton.setForeground(new Color(255, 255, 255));
-        submitButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,1,true));
-        submitButton.addActionListener(e -> 
-            
-            
-            controller.submitTicket(
-                (String) hardwareDropdown.getSelectedItem(),
-                (String) problemDropdown.getSelectedItem(),
-                deadlineInput.getText(),
-                TDescription.getText()
-    ));
+        submitButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
 
-        
-        //Center Box Components
-        
-        //center add components
+        // Center Box Components
+
+        // center add components
         Center.add(Name);
         Center.add(nameInput);
-        Center.add(Hardware);
-        Center.add(hardwareDropdown);
+        
         Center.add(Problom);
-        Center.add(problemDropdown);
+
+        ////////////////////////
+
+        Center.add(Hardware);
+        Center.add(issueType);
+        Center.add(problem);
+        Center.add(issueDetail);
+        Center.add(issueDescriptionLabel);
+        Center.add(issueDescriptionArea);
+        //////////////////////
+
+        // Center.add(problemDropdown);
         Center.add(Deadline);
         Center.add(deadlineInput);
         Center.add(Description);
@@ -180,14 +199,8 @@ public class InputGUI extends JPanel {
 
         Center.revalidate();
         Center.repaint();
-        //center add components
-        
-
-
-        
+        // center add components
 
     }
 
-    
 }
-
