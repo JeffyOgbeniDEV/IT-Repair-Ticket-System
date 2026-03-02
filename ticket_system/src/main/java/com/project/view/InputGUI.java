@@ -42,7 +42,7 @@ public class InputGUI extends JPanel {
         Title.setOpaque(true);
         Title.setFont(new Font("Segoe UI", Font.BOLD, 60));
         Title.setBounds(200, 25, 500, 50);
-        Title.setBorder(new EmptyBorder(100, 0, 10, 0));
+        Title.setBorder(new EmptyBorder(50, 0, 10, 0));
         Title.setHorizontalAlignment(JLabel.CENTER);
         // Title
 
@@ -92,8 +92,7 @@ public class InputGUI extends JPanel {
         Hardware.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
         JComboBox<String> issueType = new JComboBox<>();
-        JLabel problem = new JLabel("Problem            ");
-        problem.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+     
         JComboBox<String> issueDetail = new JComboBox<>();
 
         List<Issue> allIssueType = FetchIssueType.getAllIssueType();
@@ -120,9 +119,10 @@ public class InputGUI extends JPanel {
         JLabel issueDescriptionLabel = new JLabel("Issue Description");
         issueDescriptionLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
-        JTextArea issueDescriptionArea = new JTextArea(3,20);
+        JTextArea issueDescriptionArea = new JTextArea(2,15);
         issueDescriptionArea.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         issueDescriptionArea.setEditable(false);
+        issueDescriptionArea.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
         
             issueDetail.addActionListener(e -> {
 
@@ -163,7 +163,7 @@ public class InputGUI extends JPanel {
         TDescription.setLineWrap(true);
         TDescription.setWrapStyleWord(true);
         TDescription.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
-        TDescription.setPreferredSize(new Dimension(234, 70));
+        TDescription.setPreferredSize(new Dimension(234, 50));
 
         JButton submitButton = new JButton("Submit Ticket");
         submitButton.setFont(new Font("Segoe UI", Font.PLAIN, 16));
@@ -184,7 +184,7 @@ public class InputGUI extends JPanel {
 
         Center.add(Hardware);
         Center.add(issueType);
-        Center.add(problem);
+      
         Center.add(issueDetail);
         Center.add(issueDescriptionLabel);
         Center.add(issueDescriptionArea);
