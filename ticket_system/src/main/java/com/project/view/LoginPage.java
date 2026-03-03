@@ -111,6 +111,7 @@ public class LoginPage extends JPanel {
         submitButton.setBackground(new Color(0, 0, 0));
         submitButton.setForeground(new Color(255, 255, 255));
         submitButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,1,true));
+        
         submitButton.addActionListener(e -> controller.Login(nameInput.getText(), new String(passwordInput.getPassword())));
 
         

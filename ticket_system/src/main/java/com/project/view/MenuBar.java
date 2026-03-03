@@ -16,17 +16,17 @@ public class MenuBar extends JMenuBar {
         JMenuItem loginPage = new JMenuItem("Login Page");
         JMenuItem mainPage = new JMenuItem("Main Page");
         JMenuItem historyPage = new JMenuItem("History Page");
-        JMenuItem technicianPage = new JMenuItem("Technician Page");
+        JMenuItem adminPage = new JMenuItem("Admin Page");
 
         mainMenu.add(loginPage);
         mainMenu.add(mainPage);
         mainMenu.add(historyPage);
-        mainMenu.add(technicianPage);
+        mainMenu.add(adminPage);
 
         loginPage.addActionListener(e -> controller.showLoginPage());
         mainPage.addActionListener(e -> controller.showMainPage());
         historyPage.addActionListener(e -> controller.showHistoryPage());
-        technicianPage.addActionListener(e -> controller.showTechnicianPage());
+        adminPage.addActionListener(e -> controller.showAdminPage());
 
         this.add(mainMenu);
     

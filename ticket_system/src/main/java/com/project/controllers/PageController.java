@@ -22,7 +22,7 @@
         private InputGUI inputGUI;
         private LoginPage loginPage;
         private HistoryGUI history;
-        private TechnicianPage technicianPage;
+        private AdminPage adminPage;
         private Color background = new Color(245, 245, 245);
         private Color cardbackground = new Color(255, 255, 255);
         private Color Titlecolor = new Color(44, 44, 44);
@@ -34,14 +34,14 @@
             loginPage = new LoginPage(this);
             inputGUI = new InputGUI(this);
             history = new HistoryGUI(this);
-            technicianPage = new TechnicianPage(this, new FetchHistory());
+            adminPage = new AdminPage(this, new FetchHistory());
 
             rootPanel = new JPanel(new CardLayout());
             
             rootPanel.add(loginPage, "LOGIN_PAGE");
             rootPanel.add(inputGUI, "MAIN_PAGE");
             rootPanel.add(history, "HISTORY_PAGE");
-            rootPanel.add(technicianPage, "TECHNICIAN_PAGE");
+            rootPanel.add(adminPage, "ADMIN_PAGE");
 
             frame = new JFrame();   
             
@@ -91,9 +91,9 @@
             layout.show(rootPanel, "HISTORY_PAGE");
         }
 
-        public void showTechnicianPage() {
+        public void showAdminPage() {
             CardLayout layout = (CardLayout)(rootPanel.getLayout());
-            layout.show(rootPanel, "TECHNICIAN_PAGE");
+            layout.show(rootPanel, "ADMIN_PAGE");
         }
 
         public void updateItemComboBox(String category, JComboBox<String> problemDropdown) {
