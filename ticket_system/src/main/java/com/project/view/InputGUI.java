@@ -3,13 +3,19 @@ package com.project.view;
 import javax.swing.JComboBox;
 import javax.swing.border.EmptyBorder;
 
+//use library JdateChooser for select date
+import com.toedter.calendar.JDateChooser;
+import java.util.Date;
+
 import com.project.controllers.PageController;
+import com.project.controllers.SubmitIssue;
 import com.project.model.Option;
 
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
+import javax.swing.JTextField;
 import javax.swing.JButton;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -17,16 +23,19 @@ import javax.swing.BoxLayout;
 import java.awt.Dimension;
 import java.awt.Color;
 import java.awt.Font;
-
+import java.text.SimpleDateFormat;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 
 import com.project.controllers.FetchIssueType;
-import com.project.model.Issue;
-import com.project.model.IssueDetail;
+import com.project.model.IssueCategory;
+
+import com.project.model.IssueType;
+
 import java.util.List;
 
 public class InputGUI extends JPanel {
+    private static int historyID = 100000;
 
     public InputGUI(PageController controller) {
 
@@ -60,7 +69,7 @@ public class InputGUI extends JPanel {
 
         Bottom.setPreferredSize(new Dimension(900, 100));
         // Locked Center Panel Size and position
-        Dimension d = new Dimension(285, 525);
+        Dimension d = new Dimension(285, 1000);
         Center.setPreferredSize(d);
         Center.setMaximumSize(d);
         Center.setMinimumSize(d);
@@ -75,7 +84,7 @@ public class InputGUI extends JPanel {
         // Locked Center Panel Size and position
 
         // Center Box Components
-        JLabel Name = new JLabel("Name               ");
+        JLabel Name = new JLabel("Reporter Name               ");
         Name.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
         JTextArea nameInput = new JTextArea();
@@ -86,32 +95,41 @@ public class InputGUI extends JPanel {
         nameInput.setPreferredSize(new Dimension(160, 25));
 
         ////////////////////////////////////////////////////////////////////////////////////////////////
-        // Dropdown menu for issue report FETCH ISSUE TYPE FROM JSON
+        /// ///add Equipment ID + Equipment Name
+        JLabel eQId = new JLabel(" EquipmentID               ");
+        JTextField equipmentID = new JTextField(15);
+        JLabel eQName = new JLabel(" Equipment Name               ");
+        JTextField equipmentName = new JTextField(15);
 
-        JLabel Hardware = new JLabel("Hardware          ");
+        // Dropdown menu for issue report FETCH ISSUE TYPE FROM JSON
+        JLabel Hardware = new JLabel("Hardware");
         Hardware.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
         JComboBox<String> issueType = new JComboBox<>();
-     
         JComboBox<String> issueDetail = new JComboBox<>();
 
-        List<Issue> allIssueType = FetchIssueType.getAllIssueType();
+        List<IssueCategory> allIssueType = FetchIssueType.getIssueTypes();
 
-        for (Issue issue : allIssueType) {
-            issueType.addItem(issue.getType());
+        if (allIssueType != null && !allIssueType.isEmpty()) {
+
+            for (IssueCategory issue : allIssueType) {
+                issueType.addItem(issue.getType());
+            }
         }
 
         issueType.addActionListener(e -> {
 
             int selectedIndex = issueType.getSelectedIndex();
 
+            if (selectedIndex < 0)
+                return;
+
             issueDetail.removeAllItems();
 
-            List<IssueDetail> details = allIssueType.get(selectedIndex).getAllIssue();
+            List<IssueType> details = allIssueType.get(selectedIndex).getIssueTypes();
 
-            for (IssueDetail de : details) {
+            for (IssueType de : details) {
                 issueDetail.addItem(de.getIssueTypeName());
-
             }
 
         });
@@ -119,39 +137,41 @@ public class InputGUI extends JPanel {
         JLabel issueDescriptionLabel = new JLabel("Issue Description");
         issueDescriptionLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
-        JTextArea issueDescriptionArea = new JTextArea(2,15);
+        JTextArea issueDescriptionArea = new JTextArea(2, 15);
         issueDescriptionArea.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         issueDescriptionArea.setEditable(false);
         issueDescriptionArea.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
-        
-            issueDetail.addActionListener(e -> {
 
-                int selectedIssueTypeIndex = issueType.getSelectedIndex();
-                int selectedIssueDetailIndex = issueDetail.getSelectedIndex();
+        issueDetail.addActionListener(e -> {
 
-                if (selectedIssueTypeIndex >= 0 && selectedIssueDetailIndex >= 0) {
+            int selectedIssueTypeIndex = issueType.getSelectedIndex();
+            int selectedIssueDetailIndex = issueDetail.getSelectedIndex();
 
-                    List<IssueDetail> details = allIssueType.get(selectedIssueTypeIndex).getAllIssue();
+            if (selectedIssueTypeIndex < 0 || selectedIssueDetailIndex < 0)
+                return;
 
-                    String description = details.get(selectedIssueDetailIndex).getIssueDescription();
+            List<IssueType> details = allIssueType.get(selectedIssueTypeIndex).getIssueTypes();
 
-                    issueDescriptionArea.setText(description);
-                }
-            });
-        
+            String description = details.get(selectedIssueDetailIndex).getIssueDescription();
+
+            issueDescriptionArea.setText(description);
+
+        });
 
         //////////////////////////////////////////////////////////////////////////////////////////
 
         JLabel Problom = new JLabel("Problem            "); // dropdown menu depending on hardware
         Problom.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
-        // Deadline picker
+        // Deadline picker use Jdatechooseter library
         JLabel Deadline = new JLabel("Deadline              "); // date picker
         Deadline.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        JTextArea deadlineInput = new JTextArea("DD/MM/YYYY");
+        JDateChooser deadlineInput = new JDateChooser();
+
+        deadlineInput.setDateFormatString("yyyy-MM-dd");
         deadlineInput.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        deadlineInput.setLineWrap(true);
-        deadlineInput.setWrapStyleWord(true);
+        // deadlineInput.setLineWrap(true);
+        // deadlineInput.setWrapStyleWord(true);
         deadlineInput.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
         deadlineInput.setPreferredSize(new Dimension(135, 25));
 
@@ -177,14 +197,21 @@ public class InputGUI extends JPanel {
         // center add components
         Center.add(Name);
         Center.add(nameInput);
-        
+
+        // Eqment
+        Center.add(eQId);
+        Center.add(equipmentID);
+
+        Center.add(eQName);
+        Center.add(equipmentName);
+
         Center.add(Problom);
 
         ////////////////////////
 
         Center.add(Hardware);
         Center.add(issueType);
-      
+
         Center.add(issueDetail);
         Center.add(issueDescriptionLabel);
         Center.add(issueDescriptionArea);
@@ -201,6 +228,62 @@ public class InputGUI extends JPanel {
         Center.repaint();
         // center add components
 
+        ////////////////////////////////////////////////////////////////////
+        // Submit Add actionListener
+
+        submitButton.addActionListener(e -> {
+            try {
+                String reporterName = nameInput.getText();
+                // String deadline = deadlineInput.getText();
+                String describe = TDescription.getText();
+                String type = (String) issueType.getSelectedItem();
+                String detail = (String) issueDetail.getSelectedItem();
+                String eqID = equipmentID.getText();
+                String eqName = equipmentName.getText();
+                // assign IssueID--------------------------------------
+                int categoryIndex = issueType.getSelectedIndex();
+                int detailIndex = issueDetail.getSelectedIndex();
+
+                // กัน error ถ้าไม่เลือก
+                if (categoryIndex < 0 || detailIndex < 0) {
+                    return;
+                }
+
+                // loop all issue -> select category -> loop all selected issueType list ->
+                // selected -> get ID from selected
+                IssueType selectedIssue = allIssueType.get(categoryIndex) // array[selected]
+                        .getIssueTypes() // issueType list array[selected category][not select]
+                        .get(detailIndex); // Selected array[selected category][Type selected]
+
+                String issueID = selectedIssue.getIssueTypeID(); // getTypeID
+
+                // -----------------------------------------------------------------
+                // assign deadline
+
+                // -----------------------------------------------------------------
+
+                Date reportedDate = new Date(); // วันที่แจ้งซ่อม
+                Date deadlineDate = deadlineInput.getDate();
+
+                SubmitIssue.submitIssue(
+                        reporterName,
+                        describe,
+                        issueID,
+                        eqID,
+                        eqName,
+                        reportedDate,
+                        deadlineDate);
+                javax.swing.JOptionPane.showMessageDialog(null, "Save New Report!", "Success",
+                        javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+                
+            } catch (Exception ex) {
+                
+                javax.swing.JOptionPane.showMessageDialog(null, ex.getMessage(), "Error(Data not complete Or Error deadline)",
+                        javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+
+        });
     }
 
 }

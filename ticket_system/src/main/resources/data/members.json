@@ -1,27 +1,50 @@
 [
-    {
-        "memberID":"001",
-        "name" : "MR.Suksan Jandee",
-        "skill": "Electrical",
-        "level": "Expert" ,
-        "queque": "5",
-        "username": "suksan",
-        "password": "swrt1234",
-        "role": "Technician"
-    },{
-        "memberID":"002",
-        "name" : "MR.Anan Phonchai",
-        "username": "anan",
-        "password": "ap1234",
-        "role":"admin"
-    },{
-        "memberID":"004",
-        "name" : "MR.Worawut Thongdee",
-        "skill": "Hardware Repair",
-        "level": "Beginner",
-        "queque": "0",
-        "username": "worawut",
-        "password": "wt1234",
-        "role": "Technician"
-    }
+  {
+    "memberID": "001",
+    "name": "MR.Suksan Jandee",
+    "skill": "Electrical",
+    "level": "Expert",
+    "queue": 8,
+    "username": "suksan",
+    "password": "swrt1234",
+    "role": "Technician",
+    "assignedReports": [
+      {
+        "reportID": 12,
+        "priority": 1
+      },
+      {
+        "reportID": 11,
+        "priority": 3
+      }
+    ]
+  },
+  {
+    "memberID": "002",
+    "name": "MR.Anan Phonchai",
+    "queue": 0,
+    "username": "anan",
+    "password": "ap1234",
+    "role": "admin"
+  },
+  {
+    "memberID": "004",
+    "name": "MR.Worawut Thongdee",
+    "skill": "Hardware Repair",
+    "level": "Beginner",
+    "queue": 3,
+    "username": "worawut",
+    "password": "wt1234",
+    "role": "Technician",
+    "assignedReports": [
+      {
+        "reportID": 10,
+        "priority": 3
+      },
+      {
+        "reportID": 12,
+        "priority": 1
+      }
+    ]
+  }
 ]

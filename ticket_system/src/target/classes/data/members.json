@@ -1,0 +1,29 @@
+[
+    {
+        "memberID": "001",
+        "name": "MR.Suksan Jandee",
+        "skill": "Electrical",
+        "level": "Expert",
+        "queque": 5,
+        "username": "suksan",
+        "password": "swrt1234",
+        "role": "Technician"
+    },
+    {
+        "memberID": "002",
+        "name": "MR.Anan Phonchai",
+        "username": "anan",
+        "password": "ap1234",
+        "role": "admin"
+    },
+    {
+        "memberID": "004",
+        "name": "MR.Worawut Thongdee",
+        "skill": "Hardware Repair",
+        "level": "Beginner",
+        "queque": 0,
+        "username": "worawut",
+        "password": "wt1234",
+        "role": "Technician"
+    }
+]

@@ -1,0 +1,70 @@
+[
+    
+    {
+      "issueCategoryID": "1",
+      "type": "PC",
+      "issueTypes":[
+        {
+          "issueTypeID":"1-1",
+          "IssueTypeName":"Software Issue",
+          "description":"Computer not turning on",
+          "impact":"LOW"
+        },
+        {
+          "issueTypeID":"1-2",
+          "IssueTypeName":"Hardware Issue",
+          "description":"Monitor flickering",
+          "impact":"LOW"
+        }
+      ]
+    },
+    {
+      "issueCategoryID": "2",
+      "type": "Network",
+      "issueTypes":[
+        {
+          "issueTypeID":"2-1",
+          "IssueTypeName":"Router Issue",
+          "description":"Cannot connect to internet",
+          "impact":"MEDIUM"
+        },
+        {
+          "issueTypeID":"2-2",
+          "IssueTypeName":"Server Hardware",
+          "description":"Server is down",
+          "impact":"HIGH"
+        },
+        {
+          "issueTypeID":"2-3",
+          "IssueTypeName":"Internet Service",
+          "description":"Cannot access some websites",
+          "impact":"LOW"
+        }
+      ]
+    },
+    {
+      "issueCategoryID": "3",
+      "type": "Equipment",
+      "issueTypes":[
+        {
+          "issueTypeID":"3-1",
+          "IssueTypeName":"Printer Issue",
+          "description":"Printer jammed",
+          "impact":"LOW"
+        },
+        {
+          "issueTypeID":"3-2",
+          "IssueTypeName":"Scanner Issue",
+          "description":"Scanner not working",
+          "impact":"LOW"
+        },
+        {
+          "issueTypeID":"3-3",
+          "IssueTypeName":"Projector Issue",
+          "description":"Projector bulb burnt out",
+          "impact":"LOW"
+        }
+      ]
+    }
+
+]
