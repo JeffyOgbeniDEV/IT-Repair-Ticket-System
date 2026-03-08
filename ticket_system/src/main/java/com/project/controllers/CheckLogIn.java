@@ -17,7 +17,7 @@ public class CheckLogIn {
     //         if (username.equals(m.getMemberUsername()) && password.equals(m.getMemberPassword())) {
     //             //ส่งข้อมูล member ที่ login สำเร็จไปที่ controller เพื่อเก็บไว้ใช้ในหน้าอื่นๆ
     //             //ส่งข้อความว่า login สำเร็จและ role ของ user นั้นๆไปที่ view เพื่อแสดงข้อความและเปลี่ยนหน้า
-    //             //ถ้า role เป็น admin ให้เปลี่ยนหน้าไปที่ admin page ถ้าเป็น technician ให้เปลี่ยนหน้าไปที่ technician page 
+    //             //ถ้า role เป็น admin ให้เปลี่ยนหน้าไปที่ admin page ถ้าเป็น technician ให้เปลี่ยนหน้าไปที่ technician page (พร้อมส่งTech ID controller.showTechnicianPage("004"));)
     //         }
     //         //ถ้า loop จบแล้วไม่มี username password ตรงกับข้อมูลใน json ให้ส่งข้อความว่า login ไม่สำเร็จไปที่ view เพื่อแสดงข้อความ
 

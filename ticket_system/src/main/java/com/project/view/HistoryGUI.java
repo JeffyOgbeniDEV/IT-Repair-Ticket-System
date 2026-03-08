@@ -4,38 +4,68 @@ import com.project.controllers.FetchHistory;
 import com.project.controllers.PageController;
 import com.project.model.History;
 
+
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class HistoryGUI extends JPanel {
 
     //create text
     private JTextField txtReportID;
-    private JTextArea txtResult;
+    private JTable table;
+    private DefaultTableModel tableModel;
 
 
 
     public HistoryGUI(PageController controller) {
+        setLayout(new BorderLayout());
   
 
-        JPanel top = new JPanel();
+        JPanel top = new JPanel(new FlowLayout());
         top.add(new JLabel("Report ID:"));
         txtReportID = new JTextField(10);
         JButton btnSearch = new JButton("Search");
+        JButton btnShowAll = new JButton("Show All");
 
         top.add(txtReportID);
         top.add(btnSearch);
+        top.add(btnShowAll);
 
-        txtResult = new JTextArea();
-        txtResult.setEditable(false);
+        String[] columns = { "Report ID", "Equipment", "Issue Report"};
+        tableModel = new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        table = new JTable(tableModel);
 
         add(top, BorderLayout.NORTH);
-        add(new JScrollPane(txtResult), BorderLayout.CENTER);
+        add(new JScrollPane(table), BorderLayout.CENTER);
+
+        table.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    int selectedRow = table.getSelectedRow();
+                    if (selectedRow != -1) {
+                         String reportID = (String) tableModel.getValueAt(selectedRow, 0);
+                         String equipmentName = (String) tableModel.getValueAt(selectedRow, 1);
+                         String issueReported = (String) tableModel.getValueAt(selectedRow, 2);
+                        controller.showEditHistory(reportID, equipmentName, issueReported);
+                    }
+                }
+            }
+        });
 
         //btn onclick
         btnSearch.addActionListener(e -> searchHistory());
-
-
+        btnShowAll.addActionListener(e -> showAllHistory());
+        
         //test create GUI for display all history
 
     showAllHistory();
@@ -45,39 +75,42 @@ public class HistoryGUI extends JPanel {
 
     private void searchHistory() {
         //ให้ text field รับค่า reportID มา แล้วไปค้นหา 
-        String reportID = txtReportID.getText();
+        String reportID = txtReportID.getText().trim();
         History h = FetchHistory.getHistoryByReportID(reportID);
 
+        tableModel.setRowCount(0);
         if (h != null) {
-            txtResult.setText(
-                    "Equipment: " + h.getEquipmentName() + "\n" +
-                    "Issue: " + h.getIssueReported()
-            );
+            tableModel.addRow(new Object[] {
+                    h.getReportID(),
+                    h.getEquipmentName(),
+                    h.getIssueReported(),
+                   
+            });
         } else {
-            txtResult.setText("ไม่พบข้อมูล");
+            JOptionPane.showMessageDialog(this, "ไม่พบข้อมูล");
         }
     }
 
 //method to show all history
 private void showAllHistory() {
-    //array list to string
-    StringBuilder sb = new StringBuilder();
-    JButton btnDelete = new JButton("Click to Delete");
-
-    for (History h : FetchHistory.getAllHistory()) {
-        sb.append("Report ID: ").append(h.getReportID()).append("\n");
-        sb.append("Equipment: ").append(h.getEquipmentName()).append("\n");
-        sb.append("Issue: ").append(h.getIssueReported()).append("\n");
-        sb.append("-------------------------\n");
-        btnDelete.addActionListener(e -> {
-            //delete function here
-            sb.setLength(0); //clear text area
-            sb.append("Deleted Report ID: ").append(h.getReportID()).append("\n");
-            txtResult.setText(sb.toString());
+    tableModel.setRowCount(0);
+    List<History> allHistory = FetchHistory.getAllHistory();
+    for (History h : allHistory) {
+        tableModel.addRow(new Object[] {
+                h.getReportID(),
+                h.getEquipmentName(),
+                h.getIssueReported(),
         });
     }
-
-    txtResult.setText(sb.toString());
 }
+
+    private void updateSelectedStatus(String status) {
+        int selectedRow = table.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a ticket first.");
+            return;
+        }
+    }
+
 
 }

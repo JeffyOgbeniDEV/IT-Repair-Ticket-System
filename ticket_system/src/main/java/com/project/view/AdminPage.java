@@ -30,7 +30,7 @@ public class AdminPage extends JPanel{
         this.setBackground(controller.getBackground());
         this.setLayout(new BorderLayout());
 
-        String[] columns = { "Report ID", "Date Report", "Equipment", "Issue Report", "Reporter", "Technician ID", "Status" };
+        String[] columns = { "Report ID", "Reporter", "Date Report", "Equipment", "Issue Report", "Technician ID", "Status" };
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {

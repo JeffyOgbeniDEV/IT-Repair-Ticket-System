@@ -23,6 +23,8 @@
         private LoginPage loginPage;
         private HistoryGUI history;
         private AdminPage adminPage;
+        private EditHistory editHistory;
+        private TechnicianPage technicianPage;
         private Color background = new Color(245, 245, 245);
         private Color cardbackground = new Color(255, 255, 255);
         private Color Titlecolor = new Color(44, 44, 44);
@@ -34,15 +36,20 @@
             loginPage = new LoginPage(this);
             inputGUI = new InputGUI(this);
             history = new HistoryGUI(this);
+            editHistory = new EditHistory(this);
+
             adminPage = new AdminPage(this, new FetchHistory());
+            technicianPage = new TechnicianPage(this, new FetchHistory(), "");
 
             rootPanel = new JPanel(new CardLayout());
+
             
             rootPanel.add(loginPage, "LOGIN_PAGE");
             rootPanel.add(inputGUI, "MAIN_PAGE");
             rootPanel.add(history, "HISTORY_PAGE");
+            rootPanel.add(technicianPage, "TECHNICIAN_PAGE");
             rootPanel.add(adminPage, "ADMIN_PAGE");
-
+            rootPanel.add(editHistory, "EDIT_HISTORY_PAGE");
             frame = new JFrame();   
             
             frame.setTitle("IT Repair Ticket System");
@@ -94,6 +101,16 @@
         public void showAdminPage() {
             CardLayout layout = (CardLayout)(rootPanel.getLayout());
             layout.show(rootPanel, "ADMIN_PAGE");
+        }
+        public void showTechnicianPage(String technicianID) {
+            CardLayout layout = (CardLayout)(rootPanel.getLayout());
+            technicianPage.setTechnicianID(technicianID);
+            layout.show(rootPanel, "TECHNICIAN_PAGE");
+        }
+
+        public void showEditHistory(String reportID, String equipmentName, String issueReported) {
+            CardLayout layout = (CardLayout)(rootPanel.getLayout());
+            layout.show(rootPanel, "EDIT_HISTORY_PAGE");
         }
 
         public void updateItemComboBox(String category, JComboBox<String> problemDropdown) {

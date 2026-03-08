@@ -181,5 +181,18 @@
     "technicianID": "001",
     "reporterName": "f",
     "status": "In process"
+  },
+  {
+    "reportID": "12",
+    "eQuipmentID": "fgfghh",
+    "equipmentName": "rtrtrt",
+    "issueReported": "paper lag",
+    "issueID": "3-1",
+    "reportedDate": "2026-03-07",
+    "deadline": "2026-03-25",
+    "daysToResolve": 17,
+    "technicianID": "004",
+    "reporterName": "ะพะtrt gfh",
+    "status": "In process"
   }
 ]
