@@ -1,12 +1,11 @@
     package com.project.controllers;
 
-    import com.project.model.*;
+    
     import com.project.view.*;
 
 
 
-    import javax.swing.DefaultComboBoxModel;
-    import javax.swing.JComboBox;
+   
     import javax.swing.JFrame;
     import javax.swing.JPanel;
     import java.awt.CardLayout;
@@ -95,6 +94,7 @@
         }
         public void showHistoryPage() {
             CardLayout layout = (CardLayout)(rootPanel.getLayout());
+            history.refreshTable();
             layout.show(rootPanel, "HISTORY_PAGE");
         }
 
@@ -104,15 +104,16 @@
         }
         public void showTechnicianPage(String technicianID) {
             CardLayout layout = (CardLayout)(rootPanel.getLayout());
-            technicianPage.setTechnicianID(technicianID);
+            technicianPage.setTechnicianID(technicianID);  //change to speciality
             layout.show(rootPanel, "TECHNICIAN_PAGE");
         }
 
-        public void showEditHistory(String reportID, String equipmentName, String issueReported) {
+        public void showEditHistory(String reportID) {
             CardLayout layout = (CardLayout)(rootPanel.getLayout());
+            editHistory.loadHistory(reportID);
             layout.show(rootPanel, "EDIT_HISTORY_PAGE");
         }
-
+/* 
         public void updateItemComboBox(String category, JComboBox<String> problemDropdown) {
             if (category == null || "-------Select------".equals(category)) {
                 problemDropdown.setModel(new DefaultComboBoxModel<>(new String[] {"-- Select problem --"}));
@@ -128,7 +129,7 @@
             }
             problemDropdown.setModel(new DefaultComboBoxModel<>(items));
         }
-
+*/
         public void submitTicket(String hardware, String problem, String deadline, String description) {
 
         //create a new Ticket object and save it to the database

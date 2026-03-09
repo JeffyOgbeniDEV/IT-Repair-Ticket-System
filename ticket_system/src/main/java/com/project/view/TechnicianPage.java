@@ -8,8 +8,6 @@ import javax.swing.JTable;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import javax.swing.table.DefaultTableModel;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.awt.Color;
 
 import com.project.model.History;

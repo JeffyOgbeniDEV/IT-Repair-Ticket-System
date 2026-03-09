@@ -53,10 +53,8 @@ public class HistoryGUI extends JPanel {
                 if (e.getClickCount() == 2) {
                     int selectedRow = table.getSelectedRow();
                     if (selectedRow != -1) {
-                         String reportID = (String) tableModel.getValueAt(selectedRow, 0);
-                         String equipmentName = (String) tableModel.getValueAt(selectedRow, 1);
-                         String issueReported = (String) tableModel.getValueAt(selectedRow, 2);
-                        controller.showEditHistory(reportID, equipmentName, issueReported);
+                        String reportID = tableModel.getValueAt(selectedRow, 0).toString();
+                        controller.showEditHistory(reportID);
                     }
                 }
             }
@@ -104,13 +102,9 @@ private void showAllHistory() {
     }
 }
 
-    private void updateSelectedStatus(String status) {
-        int selectedRow = table.getSelectedRow();
-        if (selectedRow == -1) {
-            JOptionPane.showMessageDialog(this, "Please select a ticket first.");
-            return;
-        }
-    }
+public void refreshTable() {
+    showAllHistory();
+}
 
 
 }
