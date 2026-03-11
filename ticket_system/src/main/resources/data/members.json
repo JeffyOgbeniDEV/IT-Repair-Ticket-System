@@ -4,7 +4,7 @@
     "name": "MR.Suksan Jandee",
     "skill": "Electrical",
     "level": "Expert",
-    "queue": 8,
+    "queue": 11,
     "username": "suksan",
     "password": "swrt1234",
     "role": "Technician",
@@ -16,6 +16,18 @@
       {
         "reportID": 11,
         "priority": 3
+      },
+      {
+        "reportID": 13,
+        "priority": 2
+      },
+      {
+        "reportID": 15,
+        "priority": 2
+      },
+      {
+        "reportID": 17,
+        "priority": 1
       }
     ]
   },
@@ -32,7 +44,7 @@
     "name": "MR.Worawut Thongdee",
     "skill": "Hardware Repair",
     "level": "Beginner",
-    "queue": 3,
+    "queue": 5,
     "username": "worawut",
     "password": "wt1234",
     "role": "Technician",
@@ -44,6 +56,14 @@
       {
         "reportID": 12,
         "priority": 1
+      },
+      {
+        "reportID": 14,
+        "priority": 3
+      },
+      {
+        "reportID": 16,
+        "priority": 2
       }
     ]
   }

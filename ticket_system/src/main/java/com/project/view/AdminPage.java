@@ -9,8 +9,10 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import javax.swing.table.DefaultTableModel;
 import java.awt.Color;
+import java.awt.Dimension;
 
 import com.project.model.History;
+import com.project.repository.AddNewReport;
 import com.project.controllers.PageController;
 import com.project.controllers.FetchHistory;
 
@@ -19,6 +21,7 @@ public class AdminPage extends JPanel{
   
     private JTable table;
     private DefaultTableModel tableModel;
+    private AddNewReport save = new AddNewReport();
    
 
     public AdminPage(PageController controller, FetchHistory fetchHistory) {
@@ -44,22 +47,28 @@ public class AdminPage extends JPanel{
         JButton inProcess = new JButton("In Process");
         inProcess.setBackground(controller.getTitleColor());
         inProcess.setForeground(Color.ORANGE);
+        inProcess.setPreferredSize(new Dimension(150, 35));
         inProcess.addActionListener(e -> {
             updateSelectedStatus("In process");
+            saveStatus();
         });
 
         JButton notresolved = new JButton("Not Resolved");
         notresolved.setBackground(controller.getTitleColor());
         notresolved.setForeground(Color.RED);
+        notresolved.setPreferredSize(new Dimension(150, 35));
         notresolved.addActionListener(e -> {
             updateSelectedStatus("Not Resolved");
+            saveStatus();
         });
 
         JButton resolved = new JButton("Resolved");
         resolved.setBackground(controller.getTitleColor());
         resolved.setForeground(Color.GREEN);
+        resolved.setPreferredSize(new Dimension(150, 35));
         resolved.addActionListener(e -> {
             updateSelectedStatus("Resolved");
+            saveStatus();
         });
 
 
@@ -88,9 +97,9 @@ public class AdminPage extends JPanel{
                 h.getStatus()
             });
         }
-    
-  
-}
+        table.revalidate();
+        table.repaint();
+    }
 
     private void updateSelectedStatus(String status) {
         int selectedRow = table.getSelectedRow();
@@ -98,8 +107,29 @@ public class AdminPage extends JPanel{
             JOptionPane.showMessageDialog(this, "Please select a ticket first.");
             return;
         }
-
         tableModel.setValueAt(status, selectedRow, 6);
     }
+
+     private void saveStatus(){
+        
+        String status = tableModel.getValueAt(table.getSelectedRow(), 6).toString();
+
+        boolean updated = save.updateStatusOnly(
+            tableModel.getValueAt(table.getSelectedRow(), 0).toString(),
+            status
+        );
+        if (updated) {
+            JOptionPane.showMessageDialog(this, "Report Status updated successfully.", "Success",
+                    JOptionPane.INFORMATION_MESSAGE);
+        }   
+        else {
+            JOptionPane.showMessageDialog(this, "Report ID not found in history file.", "Not Found",
+                    JOptionPane.WARNING_MESSAGE);
+                         
+        }
+    }
 }
+
+     
+
 

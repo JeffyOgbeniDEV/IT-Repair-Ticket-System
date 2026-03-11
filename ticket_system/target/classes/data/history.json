@@ -10,7 +10,7 @@
     "daysToResolve": 1,
     "technicianID": "004",
     "reporterName": "Alice Johnson",
-    "status": "In process"
+    "status": "Resolved"
   },
   {
     "reportID": "2",
@@ -27,56 +27,17 @@
     "status": "Resolved"
   },
   {
-    "reportID": "1",
-    "eQuipmentID": " EquipmentID               ",
-    "equipmentName": " Equipment Name               ",
-    "issueReported": "d",
-    "issueID": "1-1",
-    "reportedDate": "2026-03-07",
-    "deadline": "2026-03-09",
-    "daysToResolve": 1,
-    "technicianID": "001",
-    "reporterName": "d",
-    "status": "In process"
-  },
-  {
-    "reportID": "1",
-    "eQuipmentID": "c",
-    "equipmentName": "c",
-    "issueReported": "c",
-    "issueID": "2-3",
-    "reportedDate": "2026-03-07",
-    "deadline": "2026-03-06",
-    "daysToResolve": 1,
-    "technicianID": "001",
-    "reporterName": "c",
-    "status": "In process"
-  },
-  {
-    "reportID": "1",
-    "eQuipmentID": "c",
-    "equipmentName": "c",
-    "issueReported": "c",
-    "issueID": "2-3",
-    "reportedDate": "2026-03-07",
-    "deadline": "2026-03-14",
-    "daysToResolve": 6,
-    "technicianID": "001",
-    "reporterName": "c",
-    "status": "In process"
-  },
-  {
     "reportID": "3",
-    "eQuipmentID": "c",
-    "equipmentName": "c",
-    "issueReported": "c",
+    "eQuipmentID": "TEST",
+    "equipmentName": "TESTING",
+    "issueReported": "eeeeeeee",
     "issueID": "2-1",
     "reportedDate": "2026-03-07",
     "deadline": "2026-03-14",
     "daysToResolve": 6,
     "technicianID": "001",
     "reporterName": "c",
-    "status": "In process"
+    "status": "Resolved"
   },
   {
     "reportID": "4",
@@ -89,7 +50,7 @@
     "daysToResolve": 4,
     "technicianID": "001",
     "reporterName": "y",
-    "status": "In process"
+    "status": "Resolved"
   },
   {
     "reportID": "5",
@@ -102,7 +63,7 @@
     "daysToResolve": 0,
     "technicianID": "001",
     "reporterName": "t",
-    "status": "In process"
+    "status": "Resolved"
   },
   {
     "reportID": "6",
@@ -115,7 +76,7 @@
     "daysToResolve": 1,
     "technicianID": "001",
     "reporterName": "c",
-    "status": "In process"
+    "status": "Not Resolved"
   },
   {
     "reportID": "7",
@@ -132,22 +93,22 @@
   },
   {
     "reportID": "8",
-    "eQuipmentID": "f",
-    "equipmentName": "f",
-    "issueReported": "fgfggg",
+    "eQuipmentID": "rrrrrr",
+    "equipmentName": "ftetetetetetet",
+    "issueReported": "etetetet",
     "issueID": "2-1",
     "reportedDate": "2026-03-07",
     "deadline": "2026-03-20",
     "daysToResolve": 12,
     "technicianID": "004",
     "reporterName": "f",
-    "status": "In process"
+    "status": "In Process"
   },
   {
     "reportID": "9",
     "eQuipmentID": "T16",
     "equipmentName": "Terminator",
-    "issueReported": "Try to kill the sun",
+    "issueReported": "walk hitting",
     "issueID": "3-2",
     "reportedDate": "2026-03-07",
     "deadline": "2026-03-17",
@@ -167,7 +128,7 @@
     "daysToResolve": 0,
     "technicianID": "004",
     "reporterName": "f",
-    "status": "In process"
+    "status": "Resolved"
   },
   {
     "reportID": "11",
@@ -180,7 +141,7 @@
     "daysToResolve": 8,
     "technicianID": "001",
     "reporterName": "f",
-    "status": "In process"
+    "status": "Not Resolved"
   },
   {
     "reportID": "12",
@@ -193,6 +154,84 @@
     "daysToResolve": 17,
     "technicianID": "004",
     "reporterName": "ะพะtrt gfh",
+    "status": "Resolved"
+  },
+  {
+    "reportID": "13",
+    "eQuipmentID": "sertysrt",
+    "equipmentName": "retsreter",
+    "issueReported": "setsertr",
+    "issueID": "2-1",
+    "reportedDate": "2026-03-11",
+    "deadline": "2026-03-31",
+    "daysToResolve": 19,
+    "technicianID": "001",
+    "reporterName": "htrystys",
+    "status": "In process"
+  },
+  {
+    "reportID": "14",
+    "eQuipmentID": "fdsfsdfdsf",
+    "equipmentName": "dfdsfsd",
+    "issueReported": "sdfsdf",
+    "issueID": "3-1",
+    "reportedDate": "2026-03-11",
+    "deadline": "2026-03-12",
+    "daysToResolve": 0,
+    "technicianID": "004",
+    "reporterName": "sdfdsfsd",
+    "status": "In process"
+  },
+  {
+    "reportID": "15",
+    "eQuipmentID": "adasdas",
+    "equipmentName": "dasdas",
+    "issueReported": "asdsadas",
+    "issueID": "2-1",
+    "reportedDate": "2026-03-11",
+    "deadline": "2026-03-31",
+    "daysToResolve": 19,
+    "technicianID": "001",
+    "reporterName": "asdasds",
+    "status": "In process"
+  },
+  {
+    "reportID": "16",
+    "eQuipmentID": "gdsgsDG",
+    "equipmentName": "Dgsdgd",
+    "issueReported": "dfDSfsfdsf",
+    "issueID": "2-1",
+    "reportedDate": "2026-03-11",
+    "deadline": "2026-03-31",
+    "daysToResolve": 19,
+    "technicianID": "004",
+    "reporterName": "asddfgdsgsd",
+    "status": "In process"
+  },
+  {
+    "reportID": "17",
+    "eQuipmentID": "Something",
+    "equipmentName": "etteetetetetet",
+    "issueReported": "fasfsafa",
+    "issueID": "3-1",
+    "reportedDate": "2026-03-11",
+    "deadline": "2026-03-31",
+    "daysToResolve": 19,
+    "technicianID": "001",
+    "reporterName": "Trying",
+    "status": "In process"
+  },
+  {
+    "reportID": "18",
+    "eQuipmentID": " EquipmentID               ",
+    "equipmentName": " Equipment Name               ",
+    "issueReported": "d",
+    "issueID": "1-1",
+    "reportedDate": "2026-03-07",
+    "deadline": "2026-03-09",
+    "daysToResolve": 1,
+    "technicianID": "001",
+    "reporterName": "d",
     "status": "In process"
   }
 ]

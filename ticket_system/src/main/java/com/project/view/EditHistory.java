@@ -3,7 +3,8 @@ package com.project.view;
 import javax.swing.JComboBox;
 
 import com.project.controllers.PageController;
-import com.project.repository.SaveEdit;
+import com.project.repository.AddNewReport;
+
 
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
@@ -30,11 +31,12 @@ import com.project.model.IssueCategory;
 
 import com.project.model.IssueType;
 
+
 import java.util.List;
 
 public class EditHistory extends JPanel {
     private PageController controller;
-    private SaveEdit save;
+    private AddNewReport save;
     private HistoryGUI History;
     private final JTextField reportIdField = new JTextField(15);
     private final JTextField equipmentIdField = new JTextField(15);
@@ -42,14 +44,14 @@ public class EditHistory extends JPanel {
     private final JComboBox<String> issueTypeCombo = new JComboBox<>();
     private final JComboBox<String> issueDetailCombo = new JComboBox<>();
     private final JTextArea issueDescriptionArea = new JTextArea(2, 14);
-    private final JTextArea issueReportedArea = new JTextArea(3, 20);
+    private final JTextArea issueReportedArea = new JTextArea(3, 18);
 
     private final List<IssueCategory> allIssueType;
 
     public EditHistory(PageController controller) {
         this.controller = controller;
         this.History = new HistoryGUI(controller);
-        this.save = new SaveEdit();
+        this.save = new AddNewReport();
 
         setBackground(controller.getBackground());
         setSize(900, 800);
@@ -118,9 +120,18 @@ public class EditHistory extends JPanel {
         saveButton.setBackground(new Color(0, 0, 0));
         saveButton.setForeground(new Color(255, 255, 255));
         saveButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
-       // saveButton.addActionListener(e -> saveEditedTicket());
+        saveButton.addActionListener(e -> saveEditedTicket());
+
+        JButton cancelButton = new JButton("Cancel");
+        cancelButton.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        cancelButton.setPreferredSize(new Dimension(199, 35));
+        cancelButton.setBackground(new Color(0, 0, 0));
+        cancelButton.setForeground(new Color(255, 255, 255));
+        cancelButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
+        cancelButton.addActionListener(e -> controller.showHistoryPage());
 
         center.add(saveButton);
+        center.add(cancelButton);
 
         if (issueTypeCombo.getItemCount() > 0) {
             issueTypeCombo.setSelectedIndex(0);
@@ -205,7 +216,7 @@ public class EditHistory extends JPanel {
         }
     }
 
-    /*private void saveEditedTicket() {
+    private void saveEditedTicket() {
         String reportID = reportIdField.getText().trim();
         String equipmentID = equipmentIdField.getText().trim();
         String equipmentName = equipmentNameField.getText().trim();
@@ -250,5 +261,8 @@ public class EditHistory extends JPanel {
                     History.refreshTable();
         }
     }
-        */
+
+   
 }
+        
+

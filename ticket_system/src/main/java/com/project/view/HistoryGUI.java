@@ -3,6 +3,8 @@ package com.project.view;
 import com.project.controllers.FetchHistory;
 import com.project.controllers.PageController;
 import com.project.model.History;
+import com.project.model.Report;
+import com.project.repository.AddNewReport;
 
 
 import javax.swing.*;
@@ -30,12 +32,14 @@ public class HistoryGUI extends JPanel {
         txtReportID = new JTextField(10);
         JButton btnSearch = new JButton("Search");
         JButton btnShowAll = new JButton("Show All");
+        JButton btnDelete = new JButton("Delete");
 
         top.add(txtReportID);
         top.add(btnSearch);
         top.add(btnShowAll);
+        top.add(btnDelete);
 
-        String[] columns = { "Report ID", "Equipment", "Issue Report"};
+        String[] columns = { "Report ID", "Equipment ID", "Equipment Name", "Issue Report"};
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -62,13 +66,11 @@ public class HistoryGUI extends JPanel {
 
         //btn onclick
         btnSearch.addActionListener(e -> searchHistory());
-        btnShowAll.addActionListener(e -> showAllHistory());
-        
-        //test create GUI for display all history
+        btnShowAll.addActionListener(e -> refreshTable());
+        btnDelete.addActionListener(e -> DeleteHistory());
 
-    showAllHistory();
-        
-
+    refreshTable();
+    
     }
 
     private void searchHistory() {
@@ -80,6 +82,7 @@ public class HistoryGUI extends JPanel {
         if (h != null) {
             tableModel.addRow(new Object[] {
                     h.getReportID(),
+                    h.getEquipmentID(),
                     h.getEquipmentName(),
                     h.getIssueReported(),
                    
@@ -89,21 +92,33 @@ public class HistoryGUI extends JPanel {
         }
     }
 
-//method to show all history
-private void showAllHistory() {
+    private void DeleteHistory() {
+        String reportID = txtReportID.getText().trim();
+        boolean success = AddNewReport.deleteReport(reportID);
+        if (success) {
+            JOptionPane.showMessageDialog(this, "Delete Report ID: " + reportID + " Success");
+            refreshTable();
+        } else {
+            JOptionPane.showMessageDialog(this, "  Delete Report ID: " + reportID + " Failed. Report ID not found.");
+        }
+    }
+
+
+
+    public void refreshTable() {
     tableModel.setRowCount(0);
-    List<History> allHistory = FetchHistory.getAllHistory();
-    for (History h : allHistory) {
-        tableModel.addRow(new Object[] {
-                h.getReportID(),
-                h.getEquipmentName(),
-                h.getIssueReported(),
+    List<Report> updatedList = AddNewReport.getExistingReports();
+    for (Report report : updatedList) {
+        tableModel.addRow(new Object[]{
+            report.getReportID(),
+            report.getEquipmentID(),
+            report.getEquipmentName(),
+            report.getIssueReported(),
+            report.getIssueID()
         });
     }
-}
-
-public void refreshTable() {
-    showAllHistory();
+    table.revalidate();
+    table.repaint();
 }
 
 

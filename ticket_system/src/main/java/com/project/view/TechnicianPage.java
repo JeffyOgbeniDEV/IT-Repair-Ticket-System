@@ -13,6 +13,7 @@ import java.awt.Color;
 import com.project.model.History;
 import com.project.controllers.PageController;
 import com.project.controllers.FetchHistory;
+import com.project.repository.AddNewReport;
 
 public class TechnicianPage extends JPanel{
 
@@ -20,6 +21,7 @@ public class TechnicianPage extends JPanel{
     private JTable table;
     private DefaultTableModel tableModel;
     private String technicianID;
+    private AddNewReport save = new AddNewReport();
 
     public TechnicianPage(PageController controller, FetchHistory fetchHistory, String technicianID) {
         this.technicianID = technicianID;
@@ -47,6 +49,7 @@ public class TechnicianPage extends JPanel{
         inProcess.setForeground(Color.ORANGE);
         inProcess.addActionListener(e -> {
             updateSelectedStatus("In process");
+            saveStatus();
         });
 
 
@@ -95,6 +98,25 @@ public class TechnicianPage extends JPanel{
         }
 
         tableModel.setValueAt(status, selectedRow, 6);
+    }
+
+     private void saveStatus(){
+        
+        String status = tableModel.getValueAt(table.getSelectedRow(), 6).toString();
+
+        boolean updated = save.updateStatusOnly(
+            tableModel.getValueAt(table.getSelectedRow(), 0).toString(),
+            status
+        );
+        if (updated) {
+            JOptionPane.showMessageDialog(this, "Report Status updated successfully.", "Success",
+                    JOptionPane.INFORMATION_MESSAGE);
+        }   
+        else {
+            JOptionPane.showMessageDialog(this, "Report ID not found in history file.", "Not Found",
+                    JOptionPane.WARNING_MESSAGE);
+                         
+        }
     }
 }
 
