@@ -1,4 +1,4 @@
-package com.project.controllers;
+package com.project.repository;
 
 import com.project.model.History;
 import com.google.gson.Gson;

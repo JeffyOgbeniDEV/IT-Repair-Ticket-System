@@ -10,6 +10,7 @@ import java.util.Date;
 import com.project.controllers.PageController;
 import com.project.controllers.SubmitIssue;
 import com.project.model.Option;
+import com.project.repository.FetchIssueType;
 
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
@@ -27,7 +28,6 @@ import java.text.SimpleDateFormat;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 
-import com.project.controllers.FetchIssueType;
 import com.project.model.IssueCategory;
 
 import com.project.model.IssueType;
@@ -265,21 +265,16 @@ public class InputGUI extends JPanel {
                 Date reportedDate = new Date(); // วันที่แจ้งซ่อม
                 Date deadlineDate = deadlineInput.getDate();
 
-                SubmitIssue.submitIssue(
-                        reporterName,
-                        describe,
-                        issueID,
-                        eqID,
-                        eqName,
-                        reportedDate,
-                        deadlineDate);
+                SubmitIssue.submitIssue(reporterName,describe,issueID,
+                        eqID, eqName, reportedDate, deadlineDate);
                 javax.swing.JOptionPane.showMessageDialog(null, "Save New Report!", "Success",
                         javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                        controller.showHistoryPage();
 
-                
             } catch (Exception ex) {
-                
-                javax.swing.JOptionPane.showMessageDialog(null, ex.getMessage(), "Error(Data not complete Or Error deadline)",
+
+                javax.swing.JOptionPane.showMessageDialog(null, ex.getMessage(),
+                        "Error(Data not complete Or Error deadline)",
                         javax.swing.JOptionPane.ERROR_MESSAGE);
             }
 

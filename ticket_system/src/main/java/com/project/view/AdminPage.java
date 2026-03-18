@@ -13,8 +13,8 @@ import java.awt.event.MouseEvent;
 import java.awt.Color;
 
 import com.project.model.History;
+import com.project.repository.FetchHistory;
 import com.project.controllers.PageController;
-import com.project.controllers.FetchHistory;
 
 public class AdminPage extends JPanel{
 

@@ -2,10 +2,11 @@ package com.project.service;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.project.controllers.FetchMember;
+import com.project.model.History;
 import com.project.model.Members;
 import com.project.model.Report;
 import com.project.repository.AddNewReport;
+import com.project.repository.FetchMember;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -79,13 +80,22 @@ public class IssueService {
         newReport.setStatus("In process");
 
         bestTechnician.setQueue(bestTechnician.getQueue() + 1);
-        
+
         bestTechnician.getAssignedReports().add(
                 new Members.AssignedReport(Integer.parseInt(newReport.getReportID()), basePriority));
 
         AddNewReport.saveReportToHistory(newReport);
         saveMembersToJson(allMembers);
     }
+
+    private static int calculateQueueScore(Members tech) {
+    if (tech.getAssignedReports() == null) return 0;
+
+    return tech.getAssignedReports()
+            .stream()
+            .mapToInt(ar -> ar.getPriority())
+            .sum();
+}
 
     private static Members assignTechnician(List<Members> technicians, String requiredSkill,
             int priority, int daysToResolve) {
@@ -113,7 +123,8 @@ public class IssueService {
                 }
             }
 
-            double workloadPenalty = tech.getQueue() * 20.0;
+            int queueScore = calculateQueueScore(tech);
+            double workloadPenalty = queueScore * 5.0;
 
             double totalScore = (skillMatchScore * WEIGHT_SKILL_MATCH) +
                     (levelScore * WEIGHT_LEVEL) -
@@ -198,5 +209,158 @@ public class IssueService {
             }
         }
         return String.valueOf(maxId + 1);
+    }
+
+    public void reassignTechnician(History h) {
+
+        List<Members> members = FetchMember.getAllMembers();
+        List<Report> reports = AddNewReport.getExistingReports();
+
+        Report target = null;
+
+        for (Report r : reports) {
+            if (r.getReportID().equals(h.getReportID())) {
+                target = r;
+                break;
+            }
+        }
+
+        if (target == null)
+            return;
+
+        String oldTechID = target.getTechnicianID();
+
+        for (Members m : members) {
+            if (m.getMemberID().equals(oldTechID)) {
+
+                m.getAssignedReports().removeIf(ar -> String.valueOf(ar.getReportID()).equals(h.getReportID()));
+
+                m.setQueue(Math.max(0, m.getQueue() - 1));
+                break;
+            }
+        }
+
+        int days = h.getDaysToResolve();
+        int priority = calculateBasePriority(h.getIssueID(), days);
+        String requiredSkill = determineRequiredSkill(h.getIssueID());
+
+        List<Members> technicians = members.stream()
+                .filter(m -> "Technician".equalsIgnoreCase(m.getRole()))
+                .toList();
+
+        Members best = assignTechnician(technicians, requiredSkill, priority, days);
+
+        if (best == null)
+            return;
+
+        best.setQueue(best.getQueue() + 1);
+        best.getAssignedReports().add(
+                new Members.AssignedReport(
+                        Integer.parseInt(h.getReportID()),
+                        priority));
+
+        target.setTechnicianID(best.getMemberID());
+
+        saveMembersToJson(members);
+        saveReportsToJson(reports);
+    }
+
+    public void deleteIssue(String reportID) {
+
+        List<Report> reports = AddNewReport.getExistingReports();
+        List<Members> members = FetchMember.getAllMembers();
+
+        if (reports == null || reports.isEmpty())
+            return;
+
+        Report target = null;
+
+        // หา report ที่จะลบ
+        for (Report r : reports) {
+            if (r.getReportID().equals(reportID)) {
+                target = r;
+                break;
+            }
+        }
+
+        if (target == null)
+            return;
+
+        String technicianID = target.getTechnicianID();
+
+        // update technician
+        for (Members m : members) {
+            if (m.getMemberID().equals(technicianID)) {
+
+                // ลบ report ออกจาก assignedReports
+                m.getAssignedReports().removeIf(ar -> String.valueOf(ar.getReportID()).equals(reportID));
+
+                // ลด queue
+                m.setQueue(Math.max(0, m.getQueue() - 1));
+
+                break;
+            }
+        }
+
+        // ลบ report
+        reports.removeIf(r -> r.getReportID().equals(reportID));
+
+        saveReportsToJson(reports);
+        saveMembersToJson(members);
+    }
+
+    public void updateIssue(History h) {
+
+        List<Report> reports = AddNewReport.getExistingReports();
+
+        Report old = null;
+
+        for (Report r : reports) {
+            if (r.getReportID().equals(h.getReportID())) {
+                old = r;
+                break;
+            }
+        }
+
+        if (old == null)
+            return;
+
+        String oldIssueID = old.getIssueID();
+        String newIssueID = h.getIssueID();
+
+        // update field
+        old.setIssueID(newIssueID);
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        old.setDeadline(sdf.format(h.getDeadline()));
+
+        old.setDaysToResolve(h.getDaysToResolve());
+
+        saveReportsToJson(reports);
+
+        // ถ้า issue เปลี่ยน → reassign
+        if (!oldIssueID.equals(newIssueID)) {
+            reassignTechnician(h);
+        }
+    }
+
+    private void saveReportsToJson(List<Report> reports) {
+
+        String baseDir = System.getProperty("user.dir");
+
+        if (!baseDir.endsWith("ticket_system")) {
+            baseDir = baseDir + "/ticket_system";
+        }
+
+        String filePath = baseDir + "/src/main/resources/data/history.json";
+
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+        try (FileWriter writer = new FileWriter(filePath)) {
+            gson.toJson(reports, writer);
+            System.out.println("Updated history.json!");
+        } catch (IOException e) {
+            System.err.println("Error saving history: " + e.getMessage());
+        }
     }
 }
