@@ -1,125 +1,208 @@
 package com.project.view;
 
-import com.project.controllers.FetchHistory;
 import com.project.controllers.PageController;
 import com.project.model.History;
-import com.project.model.Report;
-import com.project.repository.AddNewReport;
-
+import com.project.repository.FetchHistory;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
-import java.util.List;
-import javax.swing.table.DefaultTableModel;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
 public class HistoryGUI extends JPanel {
 
-    //create text
     private JTextField txtReportID;
-    private JTable table;
-    private DefaultTableModel tableModel;
-
-
+    private JPanel listPanel;
+    private PageController controller;
 
     public HistoryGUI(PageController controller) {
-        setLayout(new BorderLayout());
-  
+        this.controller = controller;
 
-        JPanel top = new JPanel(new FlowLayout());
-        top.add(new JLabel("Report ID:"));
-        txtReportID = new JTextField(10);
+        setBackground(new Color(245, 245, 245));
+        setLayout(new BorderLayout(0, 0));
+
+        // ===== TOP BAR (Search) =====
+        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 10));
+        top.setBackground(Color.WHITE);
+        top.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(220, 220, 220)));
+
+        JLabel searchLabel = new JLabel("Report ID:");
+        searchLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        searchLabel.setForeground(new Color(30, 30, 30));
+
+        txtReportID = new JTextField(14);
+        txtReportID.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        txtReportID.setPreferredSize(new Dimension(160, 32));
+        txtReportID.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(220, 220, 220), 1, true),
+                new EmptyBorder(2, 8, 2, 8)));
+
         JButton btnSearch = new JButton("Search");
-        JButton btnShowAll = new JButton("Show All");
-        JButton btnDelete = new JButton("Delete");
+        btnSearch.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        btnSearch.setBackground(new Color(30, 30, 30));
+        btnSearch.setForeground(Color.WHITE);
+        btnSearch.setPreferredSize(new Dimension(90, 32));
+        btnSearch.setFocusPainted(false);
+        btnSearch.setBorderPainted(false);
+        btnSearch.setOpaque(true);
+       
 
+        JButton btnShowAll = new JButton("Show All");
+        btnShowAll.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        btnShowAll.setBackground(new Color(30, 30, 30));
+        btnShowAll.setForeground(Color.WHITE);
+        btnShowAll.setPreferredSize(new Dimension(90, 32));
+        btnShowAll.setFocusPainted(false);
+        btnShowAll.setBorderPainted(false);
+        btnShowAll.setOpaque(true);
+        
+
+        top.add(searchLabel);
         top.add(txtReportID);
         top.add(btnSearch);
         top.add(btnShowAll);
-        top.add(btnDelete);
-
-        String[] columns = { "Report ID", "Equipment ID", "Equipment Name", "Issue Report"};
-        tableModel = new DefaultTableModel(columns, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
-        table = new JTable(tableModel);
 
         add(top, BorderLayout.NORTH);
-        add(new JScrollPane(table), BorderLayout.CENTER);
 
-        table.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (e.getClickCount() == 2) {
-                    int selectedRow = table.getSelectedRow();
-                    if (selectedRow != -1) {
-                        String reportID = tableModel.getValueAt(selectedRow, 0).toString();
-                        controller.showEditHistory(reportID);
-                    }
-                }
-            }
-        });
+        // ===== CENTER (Card List) =====
+        listPanel = new JPanel();
+        listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
+        listPanel.setBackground(new Color(245, 245, 245));
+        listPanel.setBorder(new EmptyBorder(12, 16, 12, 16));
 
-        //btn onclick
+        JScrollPane scroll = new JScrollPane(listPanel);
+        scroll.setBorder(BorderFactory.createEmptyBorder());
+        scroll.getViewport().setBackground(new Color(245, 245, 245));
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+        add(scroll, BorderLayout.CENTER);
+
         btnSearch.addActionListener(e -> searchHistory());
-        btnShowAll.addActionListener(e -> refreshTable());
-        btnDelete.addActionListener(e -> DeleteHistory());
-
-    refreshTable();
-    
+        btnShowAll.addActionListener(e -> showAllHistory());
+        showAllHistory();
     }
 
+    // ===== CARD BUILDER =====
+    private JPanel buildCard(History h) {
+        JPanel card = new JPanel(new BorderLayout(0, 0));
+        card.setBackground(Color.WHITE);
+        card.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(220, 220, 220), 1, true),
+                new EmptyBorder(12, 14, 12, 14)));
+        card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 140));
+
+        // ===== LEFT: info rows =====
+        JPanel infoPanel = new JPanel();
+        infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
+        infoPanel.setBackground(Color.WHITE);
+        infoPanel.setBorder(new EmptyBorder(0, 0, 0, 12));
+
+        infoPanel.add(infoRow("Report ID",  h.getReportID()));
+        infoPanel.add(Box.createVerticalStrut(4));
+        infoPanel.add(infoRow("Equipment",  h.getEquipmentName()));
+        infoPanel.add(Box.createVerticalStrut(4));
+        infoPanel.add(infoRow("Issue",      h.getIssueReported()));
+        infoPanel.add(Box.createVerticalStrut(4));
+        infoPanel.add(infoRow("Technician", h.getTechnicianID()));
+        infoPanel.add(Box.createVerticalStrut(4));
+        infoPanel.add(infoRow("Date",       String.valueOf(h.getReportedDate())));
+
+        card.add(infoPanel, BorderLayout.CENTER);
+
+        
+        JPanel rightPanel = new JPanel(new BorderLayout());
+        rightPanel.setBackground(Color.WHITE);
+        rightPanel.setPreferredSize(new Dimension(110, 0));
+
+        String status = h.getStatus() != null ? h.getStatus() : "";
+        boolean resolved = status.equalsIgnoreCase("resolved") || status.equalsIgnoreCase("done");
+
+        JLabel lblStatus = new JLabel(status.isEmpty() ? "Pending" : status, SwingConstants.CENTER);
+        lblStatus.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        lblStatus.setForeground(Color.WHITE);
+        lblStatus.setOpaque(true);
+        lblStatus.setBackground(resolved ? new Color(39, 174, 96) : new Color(230, 126, 34));
+        lblStatus.setPreferredSize(new Dimension(100, 28));
+        lblStatus.setBorder(new EmptyBorder(4, 8, 4, 8));
+
+        JPanel topRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        topRight.setBackground(Color.WHITE);
+        topRight.add(lblStatus);
+
+        JButton btnEdit = new JButton("Edit");
+        btnEdit.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        btnEdit.setBackground(new Color(241, 196, 15));
+        btnEdit.setForeground(new Color(30, 30, 30));
+        btnEdit.setPreferredSize(new Dimension(80, 30));
+        btnEdit.setFocusPainted(false);
+        btnEdit.setBorderPainted(false);
+        btnEdit.setOpaque(true);
+        btnEdit.addActionListener(e -> controller.openEditPage(h));
+
+        JPanel bottomRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        bottomRight.setBackground(Color.WHITE);
+        bottomRight.add(btnEdit);
+
+        rightPanel.add(topRight, BorderLayout.NORTH);
+        rightPanel.add(bottomRight, BorderLayout.SOUTH);
+
+        card.add(rightPanel, BorderLayout.EAST);
+
+        return card;
+    }
+
+    // ===== INFO ROW =====
+    private JPanel infoRow(String label, String value) {
+        JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
+        row.setBackground(Color.WHITE);
+        row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 20));
+
+        JLabel lbl = new JLabel(label + ":");
+        lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        lbl.setForeground(new Color(110, 110, 110));
+        lbl.setPreferredSize(new Dimension(82, 18));
+
+        JLabel val = new JLabel(value != null ? value : "-");
+        val.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        val.setForeground(new Color(30, 30, 30));
+
+        row.add(lbl);
+        row.add(val);
+        return row;
+    }
+
+    // ===== SEARCH =====
     private void searchHistory() {
-        //ให้ text field รับค่า reportID มา แล้วไปค้นหา 
         String reportID = txtReportID.getText().trim();
         History h = FetchHistory.getHistoryByReportID(reportID);
 
-        tableModel.setRowCount(0);
         if (h != null) {
-            tableModel.addRow(new Object[] {
-                    h.getReportID(),
-                    h.getEquipmentID(),
-                    h.getEquipmentName(),
-                    h.getIssueReported(),
-                   
-            });
+            listPanel.removeAll();
+            listPanel.add(buildCard(h));
+            listPanel.add(Box.createVerticalStrut(8));
+            listPanel.revalidate();
+            listPanel.repaint();
         } else {
-            JOptionPane.showMessageDialog(this, "ไม่พบข้อมูล");
+            JOptionPane.showMessageDialog(this,
+                    "Report not found.",
+                    "Not Found",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 
-    private void DeleteHistory() {
-        String reportID = txtReportID.getText().trim();
-        boolean success = AddNewReport.deleteReport(reportID);
-        if (success) {
-            JOptionPane.showMessageDialog(this, "Delete Report ID: " + reportID + " Success");
-            refreshTable();
-        } else {
-            JOptionPane.showMessageDialog(this, "  Delete Report ID: " + reportID + " Failed. Report ID not found.");
+    // ===== SHOW ALL =====
+    public void showAllHistory() {
+        listPanel.removeAll();
+
+        for (History h : FetchHistory.getAllHistory()) {
+            listPanel.add(buildCard(h));
+            listPanel.add(Box.createVerticalStrut(8));
         }
+
+        listPanel.revalidate();
+        listPanel.repaint();
     }
 
-
-
+    // ===== REFRESH =====
     public void refreshTable() {
-    tableModel.setRowCount(0);
-    List<Report> updatedList = AddNewReport.getExistingReports();
-    for (Report report : updatedList) {
-        tableModel.addRow(new Object[]{
-            report.getReportID(),
-            report.getEquipmentID(),
-            report.getEquipmentName(),
-            report.getIssueReported(),
-            report.getIssueID()
-        });
+        showAllHistory();
     }
-    table.revalidate();
-    table.repaint();
-}
-
-
 }

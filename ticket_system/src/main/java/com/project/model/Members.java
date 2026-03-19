@@ -4,8 +4,6 @@ import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.List;
 
-// เอา import com.project.service.IssueService; ออกเพราะในไฟล์ Model ไม่จำเป็นต้องเรียกใช้ Service ครับ
-
 public class Members {
     private String memberID;
     private String name;
@@ -30,7 +28,7 @@ public class Members {
         this.assignedReports = assignedReports;
     }
 
-    // --- Getters และ Setters ของข้อมูลสมาชิก ---
+
 
     public String getMemberID() { return memberID; }
     public void setMemberID(String memberID) { this.memberID = memberID; }
@@ -57,7 +55,7 @@ public class Members {
     public void setRole(String role) { this.role = role; }
 
 
-    // --- Inner Class AssignedReport (ยุบรวมให้เหลือคลาสเดียว) ---
+
     public static class AssignedReport {
         private int reportID;
         private int priority;

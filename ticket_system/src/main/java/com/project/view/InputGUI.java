@@ -27,7 +27,7 @@ import java.text.SimpleDateFormat;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 
-import com.project.controllers.FetchIssueType;
+import com.project.repository.FetchIssueType;
 import com.project.model.IssueCategory;
 
 import com.project.model.IssueType;

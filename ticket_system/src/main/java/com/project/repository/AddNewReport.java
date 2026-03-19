@@ -47,6 +47,7 @@ public class AddNewReport {
         if (!file.exists()) {
             return new ArrayList<>(); 
         }
+
         try (FileReader reader = new FileReader(file)) {
             Type listType = new TypeToken<List<Report>>(){}.getType();
             List<Report> historyList = gson.fromJson(reader, listType);
@@ -57,81 +58,4 @@ public class AddNewReport {
             return new ArrayList<>();
         }
     }
-
-    public boolean updateReport(String reportID, String equipmentID, String equipmentName, String issueReported, String issueID) {
-        List<Report> historyList = getExistingReports();
-        
-        boolean found = false;
-        for (Report report : historyList) {
-            if (report.getReportID().equals(reportID)) {
-                report.setEquipmentID(equipmentID);
-                report.setEquipmentName(equipmentName);
-                report.setIssueReported(issueReported);
-                report.setIssueID(issueID);
-                found = true;
-                break;
-            }
-        }
-        
-        if (!found) {
-            return false; 
-        }
-        
-        try (FileWriter writer = new FileWriter(new File(getFilePath()))) {
-            Gson gson = new GsonBuilder().setPrettyPrinting().create();
-            gson.toJson(historyList, writer);
-            System.out.println("Report ID: " + reportID + " updated successfully.");
-            return true;
-        } catch (IOException e) {
-            System.err.println("Failed to save updated report: " + e.getMessage());
-            return false;
-        }
-    }
-    public boolean updateStatusOnly(String reportID,String status) {
-        List<Report> historyList = getExistingReports();
-        
-        boolean found = false;
-        for (Report report : historyList) {
-            if (report.getReportID().equals(reportID)) {
-                report.setStatus(status);
-                found = true;
-                break;
-            }
-        }
-        
-        if (!found) {
-            return false; 
-        }
-        
-        try (FileWriter writer = new FileWriter(new File(getFilePath()))) {
-            Gson gson = new GsonBuilder().setPrettyPrinting().create();
-            gson.toJson(historyList, writer);
-            System.out.println("Report ID: " + reportID + " updated successfully.");
-            return true;
-        } catch (IOException e) {
-            System.err.println("Failed to save updated report: " + e.getMessage());
-            return false;
-        }
-    }
-
-    public static boolean deleteReport(String reportID) {
-        List<Report> historyList = getExistingReports();
-        
-        boolean removed = historyList.removeIf(report -> report.getReportID().equals(reportID));
-        
-        if (!removed) {
-            return false; 
-        }
-        
-        try (FileWriter writer = new FileWriter(new File(getFilePath()))) {
-            Gson gson = new GsonBuilder().setPrettyPrinting().create();
-            gson.toJson(historyList, writer);
-            System.out.println("Report ID: " + reportID + " deleted successfully.");
-            return true;
-        } catch (IOException e) {
-            System.err.println("Failed to save after deletion: " + e.getMessage());
-            return false;
-        }
-    }
-
 }

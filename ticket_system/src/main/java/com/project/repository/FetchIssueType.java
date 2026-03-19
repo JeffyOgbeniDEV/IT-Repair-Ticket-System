@@ -1,4 +1,4 @@
-package com.project.controllers;
+package com.project.repository;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;

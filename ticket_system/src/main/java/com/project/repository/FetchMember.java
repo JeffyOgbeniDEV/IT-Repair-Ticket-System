@@ -1,4 +1,4 @@
-package com.project.controllers;
+package com.project.repository;
 
 import com.project.model.Members;
 import com.google.gson.Gson;
@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 public class FetchMember {
 
-    // 1. เพิ่มเมธอดช่วยหา Path แบบเดียวกับที่เราทำตอนเซฟ
+    
     private static String getFilePath() {
         String baseDir = System.getProperty("user.dir");
         if (!baseDir.endsWith("ticket_system")) {
@@ -23,7 +23,7 @@ public class FetchMember {
         return baseDir + "/src/main/resources/data/members.json";
     }
 
-    // 2. แก้ไขเมธอดอ่านไฟล์ให้มาอ่านจาก Absolute Path ตรงๆ
+
     public static List<Members> getAllMembers() {
         File file = new File(getFilePath());
 
@@ -42,7 +42,7 @@ public class FetchMember {
         }
     }
 
-    // เมธอดอื่นๆ ด้านล่างยังคงเดิม...
+
     public static List<Members> getAllTechnicians() {
         return getAllMembers().stream()
                 .filter(m -> "Technician".equalsIgnoreCase(m.getRole()))
