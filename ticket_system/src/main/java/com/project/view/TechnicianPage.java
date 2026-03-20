@@ -1,9 +1,17 @@
 package com.project.view;
 
 import com.project.controllers.PageController;
+import com.project.controllers.CheckLogIn;
+import com.project.model.Members;
 import com.project.model.Report;
+import com.project.repository.FetchMember;
 import com.project.repository.JsonReportRepository;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.stream.Collectors;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -15,6 +23,10 @@ public class TechnicianPage extends JPanel {
     private PageController controller;
 
     private JsonReportRepository repo = new JsonReportRepository();
+
+    CheckLogIn user = new CheckLogIn(null);
+    // 1. ดึง ID ของช่างที่ล็อกอินอยู่
+    String myTechID = user.getUserID();
 
     public TechnicianPage(PageController controller) {
         this.controller = controller;
@@ -46,7 +58,6 @@ public class TechnicianPage extends JPanel {
         btnSearch.setFocusPainted(false);
         btnSearch.setBorderPainted(false);
         btnSearch.setOpaque(true);
-       
 
         JButton btnShowAll = new JButton("Show All");
         btnShowAll.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -56,7 +67,6 @@ public class TechnicianPage extends JPanel {
         btnShowAll.setFocusPainted(false);
         btnShowAll.setBorderPainted(false);
         btnShowAll.setOpaque(true);
-        
 
         top.add(searchLabel);
         top.add(txtReportID);
@@ -82,7 +92,20 @@ public class TechnicianPage extends JPanel {
         showAllHistory();
     }
 
+    //================= Fetch techdata================//
+
+    private FetchMember techData = new FetchMember();
+
+    
+    Members currentTech = techData.getMemberByID(myTechID);
+
+    String techName = (currentTech != null && currentTech.getName() != null)
+            ? currentTech.getName()
+            : "Unknown Technician";
+
+    //=================================================//
     // ===== CARD BUILDER =====
+
     private JPanel buildCard(Report h) {
         JPanel reportcard = new JPanel(new BorderLayout(0, 0));
         reportcard.setBackground(Color.WHITE);
@@ -91,25 +114,23 @@ public class TechnicianPage extends JPanel {
                 new EmptyBorder(12, 14, 12, 14)));
         reportcard.setMaximumSize(new Dimension(Integer.MAX_VALUE, 140));
 
-        
         JPanel LeftPanel = new JPanel();
         LeftPanel.setLayout(new BoxLayout(LeftPanel, BoxLayout.Y_AXIS));
         LeftPanel.setBackground(Color.WHITE);
         LeftPanel.setBorder(new EmptyBorder(0, 0, 0, 12));
 
-        LeftPanel.add(infoRow("Report ID:",  h.getReportID()));
+        LeftPanel.add(infoRow("Report ID:", h.getReportID()));
         LeftPanel.add(Box.createVerticalStrut(4));
-        LeftPanel.add(infoRow("Equipment:",  h.getEquipmentName()));
+        LeftPanel.add(infoRow("Equipment:", h.getEquipmentName()));
         LeftPanel.add(Box.createVerticalStrut(4));
-        LeftPanel.add(infoRow("Issue:",      h.getIssueReported()));
+        LeftPanel.add(infoRow("Issue:", h.getIssueReported()));
         LeftPanel.add(Box.createVerticalStrut(4));
-        LeftPanel.add(infoRow("Technician:", h.getTechnicianID()));
+        LeftPanel.add(infoRow("Technician:", techName));
         LeftPanel.add(Box.createVerticalStrut(4));
-        LeftPanel.add(infoRow("Date:",       String.valueOf(h.getReportedDate())));
+        LeftPanel.add(infoRow("Resolve Before:", String.valueOf(h.getDeadline())));
 
         reportcard.add(LeftPanel, BorderLayout.CENTER);
 
-        
         JPanel rightPanel = new JPanel(new BorderLayout());
         rightPanel.setBackground(Color.WHITE);
         rightPanel.setPreferredSize(new Dimension(300, 0));
@@ -137,7 +158,7 @@ public class TechnicianPage extends JPanel {
         btnP.setFocusPainted(false);
         btnP.setBorderPainted(false);
         btnP.setOpaque(true);
-        //btnP.addActionListener(e -> change status);
+        // btnP.addActionListener(e -> change status);
 
         JButton btnDone = new JButton("Resolved");
         btnDone.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -147,7 +168,7 @@ public class TechnicianPage extends JPanel {
         btnDone.setFocusPainted(false);
         btnDone.setBorderPainted(false);
         btnDone.setOpaque(true);
-        //btnDone.addActionListener(e -> change status);
+        // btnDone.addActionListener(e -> change status);
 
         JPanel bottomRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
         bottomRight.setBackground(Color.WHITE);
@@ -185,7 +206,7 @@ public class TechnicianPage extends JPanel {
     // ===== SEARCH =====
     private void searchHistory() {
         String reportID = txtReportID.getText().trim();
-        Report h =  repo.findById(reportID);
+        Report h = repo.findById(reportID);
 
         if (h != null) {
             listPanel.removeAll();
@@ -202,10 +223,52 @@ public class TechnicianPage extends JPanel {
     }
 
     // ===== SHOW ALL =====
+    // By technichainID //
     public void showAllHistory() {
         listPanel.removeAll();
 
-        for (Report h : repo.getAll()) {
+        // 2. โหลดข้อมูลช่างคนนี้ขึ้นมา เพื่อเอาค่า Priority จาก assignedReports
+        List<Members> allMembers = FetchMember.getAllMembers();
+        Members myProfile = allMembers.stream()
+                .filter(m -> m.getMemberID().equals(myTechID))
+                .findFirst()
+                .orElse(null);
+
+        // 3. สร้าง Map เก็บค่า Priority เอาไว้เทียบความสำคัญแบบไวๆ (ReportID ->
+        // Priority)
+        Map<String, Integer> priorityMap = new HashMap<>();
+        if (myProfile != null && myProfile.getAssignedReports() != null) {
+            for (Members.AssignedReport ar : myProfile.getAssignedReports()) {
+                priorityMap.put(String.valueOf(ar.getReportID()), ar.getPriority());
+            }
+        }
+
+        // 4. ดึง Report, กรองเฉพาะงานตัวเอง, และเริ่มจัดเรียง (Sort)
+        List<Report> myQueue = repo.getAll().stream()
+                // กรองเฉพาะงานของฉัน
+                .filter(r -> myTechID.equals(r.getTechnicianID()))
+                // (ทางเลือก) ซ่อนงานที่ทำเสร็จแล้ว
+                .filter(r -> !"Resolved".equalsIgnoreCase(r.getStatus()) && !"Done".equalsIgnoreCase(r.getStatus()))
+                // จัดเรียงคิวแบบ 2 ชั้น (Priority -> Deadline)
+                .sorted((r1, r2) -> {
+                    // ดึงค่า Priority ออกมาจาก Map (ถ้าหาไม่เจอให้เป็น 0 ไว้ก่อน)
+                    int p1 = priorityMap.getOrDefault(r1.getReportID(), 0);
+                    int p2 = priorityMap.getOrDefault(r2.getReportID(), 0);
+
+                    // เงื่อนไขที่ 1: Priority ไม่เท่ากัน ให้เอาตัวที่ Priority มากกว่าขึ้นก่อน
+                    // (เรียงจากมากไปน้อย)
+                    if (p1 != p2) {
+                        return Integer.compare(p2, p1);
+                    }
+
+                    // เงื่อนไขที่ 2: ถ้า Priority เท่ากัน ให้เอาตัวที่ DaysToResolve (หรือ
+                    // Deadline) น้อยกว่าขึ้นก่อน (ใกล้ถึงวันกำหนด)
+                    return Integer.compare(r1.getDaysToResolve(), r2.getDaysToResolve());
+                })
+                .collect(Collectors.toList());
+
+        // 5. วาดการ์ดลง GUI
+        for (Report h : myQueue) {
             listPanel.add(buildCard(h));
             listPanel.add(Box.createVerticalStrut(8));
         }

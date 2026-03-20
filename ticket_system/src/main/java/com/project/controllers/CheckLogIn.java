@@ -8,9 +8,19 @@ public class CheckLogIn {
     //รับ reference ของ view เอา parameter เป็น LoginPage 
     private LoginPage view;
 
+    
+
+    private final String userID = "001";
+
     public CheckLogIn(LoginPage view){
         this.view = view;
     }
+
+    public String getUserID(){
+        return userID;
+    }
+
+    
 
     // public void Login(String username, String password) {
     //     for (Members m : FetchMember.getAllMembers()) {

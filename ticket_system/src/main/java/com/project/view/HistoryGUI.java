@@ -1,7 +1,9 @@
 package com.project.view;
 
 import com.project.controllers.PageController;
+import com.project.model.Members;
 import com.project.model.Report;
+import com.project.repository.FetchMember;
 import com.project.repository.JsonReportRepository;
 
 import javax.swing.*;
@@ -98,6 +100,23 @@ public class HistoryGUI extends JPanel {
                 new EmptyBorder(12, 14, 12, 14)));
         card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 140));
 
+
+        //=================Fetch Tech DAta ================
+            FetchMember myTechData = new FetchMember();
+        String techId = h.getTechnicianID();
+        String techName = "Unassigned"; 
+
+        
+        if (techId != null && !techId.trim().isEmpty()) {
+            Members currentTech = myTechData.getMemberByID(techId);
+            
+            if (currentTech != null && currentTech.getName() != null) {
+                techName = currentTech.getName();
+            }
+        }
+        //==================================================
+ 
+
         // ===== LEFT: info rows =====
         JPanel infoPanel = new JPanel();
         infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
@@ -110,9 +129,9 @@ public class HistoryGUI extends JPanel {
         infoPanel.add(Box.createVerticalStrut(4));
         infoPanel.add(infoRow("Issue",      h.getIssueReported()));
         infoPanel.add(Box.createVerticalStrut(4));
-        infoPanel.add(infoRow("Technician", h.getTechnicianID()));
+        infoPanel.add(infoRow("Technician",techName));
         infoPanel.add(Box.createVerticalStrut(4));
-        infoPanel.add(infoRow("Date",       String.valueOf(h.getReportedDate())));
+        infoPanel.add(infoRow("Date",String.valueOf(h.getReportedDate())));
 
         card.add(infoPanel, BorderLayout.CENTER);
 
