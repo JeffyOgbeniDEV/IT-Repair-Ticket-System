@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.project.model.Members;
 import com.project.model.Report;
 import com.project.repository.JsonReportRepository;
+import com.project.repository.ReportRepository;
 import com.project.repository.FetchMember;
 
 import java.io.FileWriter;
@@ -294,47 +295,57 @@ public class IssueService {
     }
 
     public void updateIssue(Report h) {
-    List<Report> reports = repo.getAll();
-    boolean found = false;
+        List<Report> reports = repo.getAll();
+        boolean found = false;
 
-    for (int i = 0; i < reports.size(); i++) {
-        if (reports.get(i).getReportID().equals(h.getReportID())) {
-            Report old = reports.get(i);
-            String oldIssueID = old.getIssueID();
-            
-            // อัปเดตค่าต่างๆ จาก h (ตัวที่ส่งมาจาก UI) ลงใน old (ตัวที่อยู่ใน List)
-            old.setIssueID(h.getIssueID());
-            old.setDeadline(h.getDeadline());
-            old.setEquipmentName(h.getEquipmentName()); // เพิ่มเติมเผื่อมีการแก้ไขชื่ออุปกรณ์
-            old.setIssueReported(h.getIssueReported()); 
-            old.setEquipmentID(h.getEquipmentID());// อัปเดตรายละเอียดปัญหา
+        for (int i = 0; i < reports.size(); i++) {
+            if (reports.get(i).getReportID().equals(h.getReportID())) {
+                Report old = reports.get(i);
+                String oldIssueID = old.getIssueID();
 
-            try {
-                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-                Date deadline = sdf.parse(h.getDeadline());
-                Date reported = sdf.parse(old.getReportedDate());
-                long diff = Math.abs(deadline.getTime() - reported.getTime());
-                int days = (int) TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
-                old.setDaysToResolve(days);
-            } catch (Exception e) {
-                e.printStackTrace();
+                // อัปเดตค่าต่างๆ จาก h (ตัวที่ส่งมาจาก UI) ลงใน old (ตัวที่อยู่ใน List)
+                old.setIssueID(h.getIssueID());
+                old.setDeadline(h.getDeadline());
+                old.setEquipmentName(h.getEquipmentName()); // เพิ่มเติมเผื่อมีการแก้ไขชื่ออุปกรณ์
+                old.setIssueReported(h.getIssueReported());
+                old.setEquipmentID(h.getEquipmentID());
+                old.setStatus(h.getStatus());// อัปเดตรายละเอียดปัญหา
+
+                try {
+                    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+                    Date deadline = sdf.parse(h.getDeadline());
+                    Date reported = sdf.parse(old.getReportedDate());
+                    long diff = Math.abs(deadline.getTime() - reported.getTime());
+                    int days = (int) TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
+                    old.setDaysToResolve(days);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+
+                // ตรวจสอบว่าถ้า IssueID เปลี่ยน ต้องคำนวณช่างใหม่ (Reassign)
+                if (!oldIssueID.equals(h.getIssueID())) {
+                    reassignTechnician(old);
+                    // หมายเหตุ: ใน reassignTechnician มีการ saveAll อยู่แล้ว
+                    // แต่ควรย้ายมา save ทีเดียวที่ท้าย method นี้
+                }
+
+                found = true;
+                break;
             }
+        }
 
-            // ตรวจสอบว่าถ้า IssueID เปลี่ยน ต้องคำนวณช่างใหม่ (Reassign)
-            if (!oldIssueID.equals(h.getIssueID())) {
-                reassignTechnician(old); 
-                // หมายเหตุ: ใน reassignTechnician มีการ saveAll อยู่แล้ว 
-                // แต่ควรย้ายมา save ทีเดียวที่ท้าย method นี้
-            }
-            
-            found = true;
-            break;
+        if (found) {
+            repo.saveAll(reports);
+            System.out.println("Updated successfully: " + h.getReportID());
         }
     }
 
-    if (found) {
-        repo.saveAll(reports);
-        System.out.println("Updated successfully: " + h.getReportID());
+    
+    public void changeStatus(Report report, String newStatus) throws Exception {
+        IssueService newState = new IssueService();
+        Report reports = new Report();
+        reports.setStatus(newStatus);
+       newState.updateIssue(report);
     }
-}
-}
+    
+}   

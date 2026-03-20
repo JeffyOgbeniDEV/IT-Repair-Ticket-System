@@ -73,10 +73,10 @@
     "issueID": "3-1",
     "reportedDate": "2026-03-07",
     "deadline": "2026-03-09",
-    "daysToResolve": 1,
+    "daysToResolve": 2,
     "technicianID": "001",
     "reporterName": "c",
-    "status": "Not Resolved"
+    "status": "Inprocess "
   },
   {
     "reportID": "7",
@@ -125,10 +125,10 @@
     "issueID": "1-1",
     "reportedDate": "2026-03-07",
     "deadline": "2026-03-16",
-    "daysToResolve": 8,
+    "daysToResolve": 9,
     "technicianID": "001",
     "reporterName": "f",
-    "status": "Not Resolved"
+    "status": "Resolved"
   },
   {
     "reportID": "12",
@@ -151,10 +151,10 @@
     "issueID": "2-1",
     "reportedDate": "2026-03-11",
     "deadline": "2026-03-31",
-    "daysToResolve": 19,
+    "daysToResolve": 20,
     "technicianID": "001",
     "reporterName": "htrystys",
-    "status": "In process"
+    "status": "Resolved"
   },
   {
     "reportID": "14",
@@ -177,10 +177,10 @@
     "issueID": "2-1",
     "reportedDate": "2026-03-11",
     "deadline": "2026-03-31",
-    "daysToResolve": 19,
+    "daysToResolve": 20,
     "technicianID": "001",
     "reporterName": "asdasds",
-    "status": "In process"
+    "status": "Resolved"
   },
   {
     "reportID": "16",
@@ -203,9 +203,9 @@
     "issueID": "3-1",
     "reportedDate": "2026-03-20",
     "deadline": "2026-03-28",
-    "daysToResolve": 7,
+    "daysToResolve": 8,
     "technicianID": "001",
     "reporterName": "hy",
-    "status": "In process"
+    "status": "Resolved"
   }
 ]

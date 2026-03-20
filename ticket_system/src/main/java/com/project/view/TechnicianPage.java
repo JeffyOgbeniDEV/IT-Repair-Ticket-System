@@ -1,6 +1,7 @@
 package com.project.view;
 
 import com.project.controllers.PageController;
+import com.project.controllers.updateReportStatus;
 import com.project.controllers.CheckLogIn;
 import com.project.model.Members;
 import com.project.model.Report;
@@ -92,18 +93,17 @@ public class TechnicianPage extends JPanel {
         showAllHistory();
     }
 
-    //================= Fetch techdata================//
+    // ================= Fetch techdata================//
 
     private FetchMember techData = new FetchMember();
 
-    
     Members currentTech = techData.getMemberByID(myTechID);
 
     String techName = (currentTech != null && currentTech.getName() != null)
             ? currentTech.getName()
             : "Unknown Technician";
 
-    //=================================================//
+    // =================================================//
     // ===== CARD BUILDER =====
 
     private JPanel buildCard(Report h) {
@@ -158,7 +158,31 @@ public class TechnicianPage extends JPanel {
         btnP.setFocusPainted(false);
         btnP.setBorderPainted(false);
         btnP.setOpaque(true);
-        // btnP.addActionListener(e -> change status);
+        /////////////////////////////////////////////
+         btnP.addActionListener(e -> {
+            updateReportStatus sts = new updateReportStatus();
+            try {
+                sts.updateReportStatus(h, "Inprocess ");
+                System.out.println("Status was change to Inprocess State ID: " + h.getReportID());
+
+                JOptionPane.showMessageDialog(null,
+                        "Marked Job ID " + h.getReportID() + " as Inprocess!",
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE);
+
+                showAllHistory();
+            } catch (Exception ex) {
+                ex.printStackTrace();
+
+                
+                JOptionPane.showMessageDialog(null,
+                        "Failed to update status: " + ex.getMessage(),
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+
+            }
+        });
+        /////////////////////////////////////////////
 
         JButton btnDone = new JButton("Resolved");
         btnDone.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -169,6 +193,30 @@ public class TechnicianPage extends JPanel {
         btnDone.setBorderPainted(false);
         btnDone.setOpaque(true);
         // btnDone.addActionListener(e -> change status);
+        // ==================================================//
+        btnDone.addActionListener(e -> {
+            updateReportStatus sts = new updateReportStatus();
+            try {
+                sts.updateReportStatus(h, "Resolved");
+                System.out.println("Status updated to Resolved for ID: " + h.getReportID());
+
+                JOptionPane.showMessageDialog(null,
+                        "Marked Job ID " + h.getReportID() + " as Resolved!",
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE);
+
+                showAllHistory();
+            } catch (Exception ex) {
+                ex.printStackTrace();
+
+                
+                JOptionPane.showMessageDialog(null,
+                        "Failed to update status: " + ex.getMessage(),
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+
+            }
+        });
 
         JPanel bottomRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
         bottomRight.setBackground(Color.WHITE);
