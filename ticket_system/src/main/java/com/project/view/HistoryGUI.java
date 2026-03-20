@@ -79,6 +79,14 @@ public class HistoryGUI extends JPanel {
         btnSearch.addActionListener(e -> searchHistory());
         btnShowAll.addActionListener(e -> showAllHistory());
         showAllHistory();
+
+        //================Add refresh report After Edit===================
+        this.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentShown(java.awt.event.ComponentEvent e) {
+                refreshTable();
+            }
+        });
     }
 
     // ===== CARD BUILDER =====

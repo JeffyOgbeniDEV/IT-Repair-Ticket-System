@@ -1,9 +1,9 @@
 [
   {
     "reportID": "1",
-    "eQuipmentID": "EQ12345",
+    "eQuipmentID": "EQ1234567",
     "equipmentName": "Printer Model X",
-    "issueReported": "test112",
+    "issueReported": "Test Edit Refresh",
     "issueID": "2-3",
     "reportedDate": "2024-06-15",
     "deadline": "2026-06-22",

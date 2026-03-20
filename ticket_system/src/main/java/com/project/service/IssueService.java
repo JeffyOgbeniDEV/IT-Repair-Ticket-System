@@ -306,7 +306,8 @@ public class IssueService {
             old.setIssueID(h.getIssueID());
             old.setDeadline(h.getDeadline());
             old.setEquipmentName(h.getEquipmentName()); // เพิ่มเติมเผื่อมีการแก้ไขชื่ออุปกรณ์
-            old.setIssueReported(h.getIssueReported()); // อัปเดตรายละเอียดปัญหา
+            old.setIssueReported(h.getIssueReported()); 
+            old.setEquipmentID(h.getEquipmentID());// อัปเดตรายละเอียดปัญหา
 
             try {
                 SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
