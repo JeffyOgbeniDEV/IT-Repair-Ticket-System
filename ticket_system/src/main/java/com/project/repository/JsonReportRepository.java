@@ -101,20 +101,5 @@ public List<Report> getAll() {
         return String.valueOf(maxId + 1);
     }
 
-    @Override
-    public Report getHistoryByReportID(String reportID) {
-        List<Report> reports = getAll();
-
-        if (reportID == null || reportID.trim().isEmpty()) {
-            return null;
-        }
-
-        for (Report r : reports) {
-            if (reportID.equals(r.getReportID())) {
-                return r;
-            }
-        }
-
-        return null;
-    }
+    
 }

@@ -15,6 +15,6 @@ public interface ReportRepository {
     void deleteById(String id);
 
     String generateNewId();
-    public Report getHistoryByReportID(String reportID);
+
 
 }

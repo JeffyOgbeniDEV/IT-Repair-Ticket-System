@@ -173,7 +173,7 @@ public class HistoryGUI extends JPanel {
     // ===== SEARCH =====
     private void searchHistory() {
         String reportID = txtReportID.getText().trim();
-        Report h = repo.getHistoryByReportID(reportID);
+        Report h = repo.findById(reportID);
 
         if (h != null) {
             listPanel.removeAll();
