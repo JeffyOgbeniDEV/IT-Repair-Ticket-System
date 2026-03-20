@@ -1,7 +1,7 @@
 package com.project.controllers;
 
 import com.project.model.*;
-import com.project.repository.FetchHistory;
+import com.project.repository.*;
 import com.project.view.*;
 
 import javax.swing.DefaultComboBoxModel;
@@ -98,7 +98,7 @@ public class PageController {
         layout.show(rootPanel, "TECHNICIAN_PAGE");
     }
 
-    public void openEditPage(History h) {
+    public void openEditPage(Report h) {
         editPage.setData(h); // 🔥 ส่ง object ไป
         CardLayout layout = (CardLayout) (rootPanel.getLayout());
         layout.show(rootPanel, "EDIT_PAGE");

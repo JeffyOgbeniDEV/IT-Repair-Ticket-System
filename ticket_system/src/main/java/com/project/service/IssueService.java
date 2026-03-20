@@ -2,10 +2,9 @@ package com.project.service;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.project.model.History;
 import com.project.model.Members;
 import com.project.model.Report;
-import com.project.repository.AddNewReport;
+import com.project.repository.JsonReportRepository;
 import com.project.repository.FetchMember;
 
 import java.io.FileWriter;
@@ -22,8 +21,9 @@ public class IssueService {
     private static final double WEIGHT_LEVEL = 0.3;
     private static final double WEIGHT_WORKLOAD = 0.2;
     private static final double WEIGHT_SLA = 0.1;
+    JsonReportRepository repo = new JsonReportRepository();
 
-    public static void createIssue(String reporterName, String describe, String issueID,
+    public void createIssue(String reporterName, String describe, String issueID,
             String eqID, String eqName, Date reportedDate, Date deadline) throws Exception {
 
         if (reporterName == null || reporterName.trim().isEmpty() ||
@@ -43,7 +43,7 @@ public class IssueService {
         }
 
         List<Members> allMembers = FetchMember.getAllMembers();
-        List<Report> allReports = AddNewReport.getExistingReports();
+        List<Report> allReports = repo.getAll();
 
         long diffInMillies = Math.abs(deadline.getTime() - reportedDate.getTime());
         int daysToResolve = (int) TimeUnit.DAYS.convert(diffInMillies, TimeUnit.MILLISECONDS);
@@ -67,7 +67,7 @@ public class IssueService {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
         Report newReport = new Report();
-        newReport.setReportID(generateNewReportId(allReports));
+        newReport.setReportID(repo.generateNewId());
         newReport.setEquipmentID(eqID);
         newReport.setEquipmentName(eqName);
         newReport.setIssueReported(describe);
@@ -84,18 +84,19 @@ public class IssueService {
         bestTechnician.getAssignedReports().add(
                 new Members.AssignedReport(Integer.parseInt(newReport.getReportID()), basePriority));
 
-        AddNewReport.saveReportToHistory(newReport);
+        repo.save(newReport);
         saveMembersToJson(allMembers);
     }
 
     private static int calculateQueueScore(Members tech) {
-    if (tech.getAssignedReports() == null) return 0;
+        if (tech.getAssignedReports() == null)
+            return 0;
 
-    return tech.getAssignedReports()
-            .stream()
-            .mapToInt(ar -> ar.getPriority())
-            .sum();
-}
+        return tech.getAssignedReports()
+                .stream()
+                .mapToInt(ar -> ar.getPriority())
+                .sum();
+    }
 
     private static Members assignTechnician(List<Members> technicians, String requiredSkill,
             int priority, int daysToResolve) {
@@ -194,27 +195,10 @@ public class IssueService {
         }
     }
 
-    private static String generateNewReportId(List<Report> allReports) {
-        if (allReports == null || allReports.isEmpty()) {
-            return "1";
-        }
-        int maxId = 0;
-        for (Report r : allReports) {
-            try {
-                int currentId = Integer.parseInt(r.getReportID());
-                if (currentId > maxId) {
-                    maxId = currentId;
-                }
-            } catch (NumberFormatException e) {
-            }
-        }
-        return String.valueOf(maxId + 1);
-    }
-
-    public void reassignTechnician(History h) {
+    public void reassignTechnician(Report h) {
 
         List<Members> members = FetchMember.getAllMembers();
-        List<Report> reports = AddNewReport.getExistingReports();
+        List<Report> reports = repo.getAll();
 
         Report target = null;
 
@@ -262,12 +246,12 @@ public class IssueService {
         target.setTechnicianID(best.getMemberID());
 
         saveMembersToJson(members);
-        saveReportsToJson(reports);
+        repo.saveAll(reports);
     }
 
     public void deleteIssue(String reportID) {
 
-        List<Report> reports = AddNewReport.getExistingReports();
+        List<Report> reports = repo.getAll();
         List<Members> members = FetchMember.getAllMembers();
 
         if (reports == null || reports.isEmpty())
@@ -305,62 +289,51 @@ public class IssueService {
         // ลบ report
         reports.removeIf(r -> r.getReportID().equals(reportID));
 
-        saveReportsToJson(reports);
+        repo.saveAll(reports);
         saveMembersToJson(members);
     }
 
-    public void updateIssue(History h) {
+    public void updateIssue(Report h) {
+    List<Report> reports = repo.getAll();
+    boolean found = false;
 
-        List<Report> reports = AddNewReport.getExistingReports();
+    for (int i = 0; i < reports.size(); i++) {
+        if (reports.get(i).getReportID().equals(h.getReportID())) {
+            Report old = reports.get(i);
+            String oldIssueID = old.getIssueID();
+            
+            // อัปเดตค่าต่างๆ จาก h (ตัวที่ส่งมาจาก UI) ลงใน old (ตัวที่อยู่ใน List)
+            old.setIssueID(h.getIssueID());
+            old.setDeadline(h.getDeadline());
+            old.setEquipmentName(h.getEquipmentName()); // เพิ่มเติมเผื่อมีการแก้ไขชื่ออุปกรณ์
+            old.setIssueReported(h.getIssueReported()); // อัปเดตรายละเอียดปัญหา
 
-        Report old = null;
-
-        for (Report r : reports) {
-            if (r.getReportID().equals(h.getReportID())) {
-                old = r;
-                break;
+            try {
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+                Date deadline = sdf.parse(h.getDeadline());
+                Date reported = sdf.parse(old.getReportedDate());
+                long diff = Math.abs(deadline.getTime() - reported.getTime());
+                int days = (int) TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
+                old.setDaysToResolve(days);
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        }
 
-        if (old == null)
-            return;
-
-        String oldIssueID = old.getIssueID();
-        String newIssueID = h.getIssueID();
-
-        // update field
-        old.setIssueID(newIssueID);
-
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-        old.setDeadline(sdf.format(h.getDeadline()));
-
-        old.setDaysToResolve(h.getDaysToResolve());
-
-        saveReportsToJson(reports);
-
-        // ถ้า issue เปลี่ยน → reassign
-        if (!oldIssueID.equals(newIssueID)) {
-            reassignTechnician(h);
+            // ตรวจสอบว่าถ้า IssueID เปลี่ยน ต้องคำนวณช่างใหม่ (Reassign)
+            if (!oldIssueID.equals(h.getIssueID())) {
+                reassignTechnician(old); 
+                // หมายเหตุ: ใน reassignTechnician มีการ saveAll อยู่แล้ว 
+                // แต่ควรย้ายมา save ทีเดียวที่ท้าย method นี้
+            }
+            
+            found = true;
+            break;
         }
     }
 
-    private void saveReportsToJson(List<Report> reports) {
-
-        String baseDir = System.getProperty("user.dir");
-
-        if (!baseDir.endsWith("ticket_system")) {
-            baseDir = baseDir + "/ticket_system";
-        }
-
-        String filePath = baseDir + "/src/main/resources/data/history.json";
-
-        Gson gson = new GsonBuilder().setPrettyPrinting().create();
-
-        try (FileWriter writer = new FileWriter(filePath)) {
-            gson.toJson(reports, writer);
-            System.out.println("Updated history.json!");
-        } catch (IOException e) {
-            System.err.println("Error saving history: " + e.getMessage());
-        }
+    if (found) {
+        repo.saveAll(reports);
+        System.out.println("Updated successfully: " + h.getReportID());
     }
+}
 }

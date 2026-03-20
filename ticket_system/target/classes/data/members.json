@@ -26,8 +26,12 @@
         "priority": 2
       },
       {
-        "reportID": 17,
+        "reportID": 19,
         "priority": 1
+      },
+      {
+        "reportID": 1,
+        "priority": 2
       }
     ]
   },
@@ -44,7 +48,7 @@
     "name": "MR.Worawut Thongdee",
     "skill": "Hardware Repair",
     "level": "Beginner",
-    "queue": 5,
+    "queue": 3,
     "username": "worawut",
     "password": "wt1234",
     "role": "Technician",

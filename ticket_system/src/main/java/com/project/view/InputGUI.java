@@ -36,6 +36,7 @@ import java.util.List;
 
 public class InputGUI extends JPanel {
     private static int historyID = 100000;
+    private SubmitIssue submit = new SubmitIssue();
 
     public InputGUI(PageController controller) {
 
@@ -265,7 +266,7 @@ public class InputGUI extends JPanel {
                 Date reportedDate = new Date(); // วันที่แจ้งซ่อม
                 Date deadlineDate = deadlineInput.getDate();
 
-                SubmitIssue.submitIssue(
+                submit.submitIssue(
                         reporterName,
                         describe,
                         issueID,

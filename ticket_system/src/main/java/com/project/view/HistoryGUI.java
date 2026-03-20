@@ -1,8 +1,8 @@
 package com.project.view;
 
 import com.project.controllers.PageController;
-import com.project.model.History;
-import com.project.repository.FetchHistory;
+import com.project.model.Report;
+import com.project.repository.JsonReportRepository;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -13,6 +13,7 @@ public class HistoryGUI extends JPanel {
     private JTextField txtReportID;
     private JPanel listPanel;
     private PageController controller;
+    private JsonReportRepository repo = new JsonReportRepository();
 
     public HistoryGUI(PageController controller) {
         this.controller = controller;
@@ -81,7 +82,7 @@ public class HistoryGUI extends JPanel {
     }
 
     // ===== CARD BUILDER =====
-    private JPanel buildCard(History h) {
+    private JPanel buildCard(Report h) {
         JPanel card = new JPanel(new BorderLayout(0, 0));
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
@@ -172,7 +173,7 @@ public class HistoryGUI extends JPanel {
     // ===== SEARCH =====
     private void searchHistory() {
         String reportID = txtReportID.getText().trim();
-        History h = FetchHistory.getHistoryByReportID(reportID);
+        Report h = repo.getHistoryByReportID(reportID);
 
         if (h != null) {
             listPanel.removeAll();
@@ -192,7 +193,7 @@ public class HistoryGUI extends JPanel {
     public void showAllHistory() {
         listPanel.removeAll();
 
-        for (History h : FetchHistory.getAllHistory()) {
+        for (Report h : repo.getAll()) {
             listPanel.add(buildCard(h));
             listPanel.add(Box.createVerticalStrut(8));
         }

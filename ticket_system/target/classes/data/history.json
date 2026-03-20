@@ -3,11 +3,11 @@
     "reportID": "1",
     "eQuipmentID": "EQ12345",
     "equipmentName": "Printer Model X",
-    "issueReported": "Paper jam error",
-    "issueID": "3-1",
+    "issueReported": "test112",
+    "issueID": "2-3",
     "reportedDate": "2024-06-15",
-    "deadline": "2024-06-16",
-    "daysToResolve": 1,
+    "deadline": "2026-06-22",
+    "daysToResolve": 737,
     "technicianID": "004",
     "reporterName": "Alice Johnson",
     "status": "Resolved"
@@ -33,7 +33,7 @@
     "issueReported": "eeeeeeee",
     "issueID": "2-1",
     "reportedDate": "2026-03-07",
-    "deadline": "2026-03-14",
+    "deadline": "2027-03-06",
     "daysToResolve": 6,
     "technicianID": "001",
     "reporterName": "c",
@@ -90,19 +90,6 @@
     "technicianID": "001",
     "reporterName": "ั",
     "status": "In process"
-  },
-  {
-    "reportID": "8",
-    "eQuipmentID": "rrrrrr",
-    "equipmentName": "ftetetetetetet",
-    "issueReported": "etetetet",
-    "issueID": "2-1",
-    "reportedDate": "2026-03-07",
-    "deadline": "2026-03-20",
-    "daysToResolve": 12,
-    "technicianID": "004",
-    "reporterName": "f",
-    "status": "In Process"
   },
   {
     "reportID": "9",
@@ -209,29 +196,16 @@
     "status": "In process"
   },
   {
-    "reportID": "17",
-    "eQuipmentID": "Something",
-    "equipmentName": "etteetetetetet",
-    "issueReported": "fasfsafa",
+    "reportID": "19",
+    "eQuipmentID": "4343",
+    "equipmentName": "dsfdgdg",
+    "issueReported": "erer",
     "issueID": "3-1",
-    "reportedDate": "2026-03-11",
-    "deadline": "2026-03-31",
-    "daysToResolve": 19,
+    "reportedDate": "2026-03-20",
+    "deadline": "2026-03-28",
+    "daysToResolve": 7,
     "technicianID": "001",
-    "reporterName": "Trying",
-    "status": "In process"
-  },
-  {
-    "reportID": "18",
-    "eQuipmentID": " EquipmentID               ",
-    "equipmentName": " Equipment Name               ",
-    "issueReported": "d",
-    "issueID": "1-1",
-    "reportedDate": "2026-03-07",
-    "deadline": "2026-03-09",
-    "daysToResolve": 1,
-    "technicianID": "001",
-    "reporterName": "d",
+    "reporterName": "hy",
     "status": "In process"
   }
 ]

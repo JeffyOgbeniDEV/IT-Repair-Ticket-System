@@ -8,6 +8,7 @@ import com.project.service.IssueService;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Date;
 
@@ -15,20 +16,22 @@ import com.toedter.calendar.JDateChooser;
 
 public class EditPage extends JPanel {
 
-    private History currentHistory;
+    private Report currentHistory;
     private PageController controller;
 
-    private JLabel lblReportID  = new JLabel("-");
-    private JLabel lblName      = new JLabel("-");
-    private JLabel lblEquipment = new JLabel("-");
+    private JLabel lblReportID = new JLabel("-");
+    private JLabel lblName = new JLabel("-");
+    private JTextField lblEquipment = new JTextField();
+    private JTextField lblEquipmentID = new JTextField();
+    private JTextField issues = new JTextField();
 
-    private JComboBox<String> issueType   = new JComboBox<>();
+    private JComboBox<String> issueType = new JComboBox<>();
     private JComboBox<String> issueDetail = new JComboBox<>();
-    private JDateChooser deadlineInput    = new JDateChooser();
+    private JDateChooser deadlineInput = new JDateChooser();
 
-    private JButton btnSave   = new JButton("Save");
+    private JButton btnSave = new JButton("Save");
     private JButton btnDelete = new JButton("Delete");
-    private JButton btnBack   = new JButton("Back");
+    private JButton btnBack = new JButton("Back");
 
     private List<IssueCategory> allIssueType;
 
@@ -49,7 +52,7 @@ public class EditPage extends JPanel {
         card.setMinimumSize(new Dimension(320, 600));
 
         // ===== READ-ONLY LABELS =====
-        for (JLabel lbl : new JLabel[]{lblReportID, lblName, lblEquipment}) {
+        for (JLabel lbl : new JLabel[] { lblReportID, lblName }) {
             lbl.setFont(new Font("Segoe UI", Font.PLAIN, 13));
             lbl.setForeground(new Color(30, 30, 30));
             lbl.setPreferredSize(new Dimension(240, 28));
@@ -65,12 +68,15 @@ public class EditPage extends JPanel {
 
         card.add(fieldLabel("Reporter"));
         card.add(lblName);
-
+//=================Add field Eqiuptment ID Name ==================//
+        card.add(fieldLabel("EquipmentID"));
+        card.add(lblEquipmentID);
         card.add(fieldLabel("Equipment"));
         card.add(lblEquipment);
+//=================Add field Eqiuptment ID Name ==================//
 
         // ===== COMBOS =====
-        for (JComboBox<String> combo : new JComboBox[]{issueType, issueDetail}) {
+        for (JComboBox<String> combo : new JComboBox[] { issueType, issueDetail }) {
             combo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
             combo.setPreferredSize(new Dimension(240, 32));
             combo.setBackground(Color.WHITE);
@@ -118,6 +124,7 @@ public class EditPage extends JPanel {
         btnBack.setOpaque(true);
         btnBack.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
+        card.add(issues);
         card.add(btnSave);
         card.add(btnDelete);
         card.add(btnBack);
@@ -151,20 +158,28 @@ public class EditPage extends JPanel {
             }
         });
 
-    
         btnBack.addActionListener(e -> controller.showHistoryPage());
         btnSave.addActionListener(e -> saveEdit());
         btnDelete.addActionListener(e -> deleteReport());
     }
 
     // ===== SET DATA =====
-    public void setData(History h) {
+    public void setData(Report h) {
         this.currentHistory = h;
 
         lblReportID.setText(h.getReportID());
         lblName.setText(h.getReporterName());
         lblEquipment.setText(h.getEquipmentName());
-        deadlineInput.setDate(h.getDeadline());
+        lblEquipmentID.setText(h.getEquipmentID());
+        issues.setText(h.getIssueReported());
+
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+            Date date = sdf.parse(h.getDeadline());
+            deadlineInput.setDate(date);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         String issueID = h.getIssueID();
 
@@ -173,10 +188,12 @@ public class EditPage extends JPanel {
             for (int j = 0; j < details.size(); j++) {
                 if (details.get(j).getIssueTypeID().equals(issueID)) {
                     issueType.setSelectedIndex(i);
+
                     issueDetail.removeAllItems();
                     for (IssueType it : details) {
                         issueDetail.addItem(it.getIssueTypeName());
                     }
+
                     issueDetail.setSelectedIndex(j);
                     return;
                 }
@@ -186,43 +203,45 @@ public class EditPage extends JPanel {
 
     // ===== SAVE =====
     private void saveEdit() {
-        try {
-            Date deadline = deadlineInput.getDate();
+    try {
+        Date deadline = deadlineInput.getDate();
 
-            if (deadline == null || deadline.before(new Date())) {
-                JOptionPane.showMessageDialog(this,
-                        "Deadline must be in the future!",
-                        "Validation Error",
-                        JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-
-            int typeIndex   = issueType.getSelectedIndex();
-            int detailIndex = issueDetail.getSelectedIndex();
-
-            IssueType selected = allIssueType.get(typeIndex)
-                    .getIssueTypes()
-                    .get(detailIndex);
-
-            currentHistory.setIssueID(selected.getIssueTypeID());
-            currentHistory.setDeadline(deadline);
-
-            long diff = deadline.getTime() - new Date().getTime();
-            int days = (int) (diff / (1000 * 60 * 60 * 24));
-            currentHistory.setDaysToResolve(days);
-
-            IssueService service = new IssueService();
-            service.updateIssue(currentHistory);
-
-            JOptionPane.showMessageDialog(this, "Report updated successfully.", "Success",
-                    JOptionPane.INFORMATION_MESSAGE);
-            controller.showHistoryPage();
-
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error",
-                    JOptionPane.ERROR_MESSAGE);
+        // 1. Validate ข้อมูลพื้นฐาน
+        if (deadline == null) {
+            JOptionPane.showMessageDialog(this, "Please select a deadline.");
+            return;
         }
+
+        // 2. ดึงค่าจาก UI ลง Object
+        currentHistory.setEquipmentName(lblEquipment.getText()); 
+        currentHistory.setIssueReported(issues.getText()); 
+        currentHistory.setEquipmentID(lblEquipmentID.getText());
+
+        int typeIndex = issueType.getSelectedIndex();
+        int detailIndex = issueDetail.getSelectedIndex();
+        
+        if (typeIndex >= 0 && detailIndex >= 0) {
+            IssueType selected = allIssueType.get(typeIndex).getIssueTypes().get(detailIndex);
+            currentHistory.setIssueID(selected.getIssueTypeID());
+        }
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        currentHistory.setDeadline(sdf.format(deadline));
+
+        // 3. เรียก Service
+        IssueService service = new IssueService();
+        service.updateIssue(currentHistory); // เรียก repo.saveAll()
+
+        JOptionPane.showMessageDialog(this, "Saved successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+        
+        // 4. กลับหน้า History และ Refresh ข้อมูล
+        controller.showHistoryPage();
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(this, "Error saving: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
     }
+}
 
     // ===== DELETE =====
     private void deleteReport() {
@@ -230,8 +249,7 @@ public class EditPage extends JPanel {
                 this,
                 "Are you sure you want to delete this report?",
                 "Confirm Delete",
-                JOptionPane.YES_NO_OPTION
-        );
+                JOptionPane.YES_NO_OPTION);
 
         if (confirm == JOptionPane.YES_OPTION) {
             IssueService service = new IssueService();
