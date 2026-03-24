@@ -7,7 +7,7 @@
     "queue": 11,
     "username": "suksan",
     "password": "swrt1234",
-    "role": "Technician",
+    "role": "TECHNICIAN",
     "assignedReports": [
       {
         "reportID": 12,
@@ -41,7 +41,7 @@
     "queue": 0,
     "username": "anan",
     "password": "ap1234",
-    "role": "admin"
+    "role": "ADMIN"
   },
   {
     "memberID": "004",
@@ -51,7 +51,7 @@
     "queue": 3,
     "username": "worawut",
     "password": "wt1234",
-    "role": "Technician",
+    "role": "TECHNICIAN",
     "assignedReports": [
       {
         "reportID": 10,

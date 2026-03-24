@@ -25,12 +25,32 @@ public class TechnicianPage extends JPanel {
 
     private JsonReportRepository repo = new JsonReportRepository();
 
-    CheckLogIn user = new CheckLogIn(null);
-    // 1. ดึง ID ของช่างที่ล็อกอินอยู่
-    String myTechID = user.getUserID();
+    // field
+    private Members currentUser;
+    private String myTechID;
+    private String techName;
+    private Map<String, Integer> priorityMap = new HashMap<>();
+    private updateReportStatus statusService = new updateReportStatus();
 
     public TechnicianPage(PageController controller) {
         this.controller = controller;
+
+        currentUser = CheckLogIn.getCurrentUser();
+
+        if (currentUser == null) {
+            JOptionPane.showMessageDialog(null, "Please login first!");
+            controller.showLoginPage();
+            return;
+        }
+
+        myTechID = currentUser.getMemberID();
+        techName = currentUser.getName();
+
+        if (currentUser.getAssignedReports() != null) {
+            for (Members.AssignedReport ar : currentUser.getAssignedReports()) {
+                priorityMap.put(String.valueOf(ar.getReportID()), ar.getPriority());
+            }
+        }
 
         setBackground(new Color(245, 245, 245));
         setLayout(new BorderLayout(0, 0));
@@ -93,17 +113,6 @@ public class TechnicianPage extends JPanel {
         showAllHistory();
     }
 
-    // ================= Fetch techdata================//
-
-    private FetchMember techData = new FetchMember();
-
-    Members currentTech = techData.getMemberByID(myTechID);
-
-    String techName = (currentTech != null && currentTech.getName() != null)
-            ? currentTech.getName()
-            : "Unknown Technician";
-
-    // =================================================//
     // ===== CARD BUILDER =====
 
     private JPanel buildCard(Report h) {
@@ -159,10 +168,10 @@ public class TechnicianPage extends JPanel {
         btnP.setBorderPainted(false);
         btnP.setOpaque(true);
         /////////////////////////////////////////////
-         btnP.addActionListener(e -> {
-            updateReportStatus sts = new updateReportStatus();
+        btnP.addActionListener(e -> {
+
             try {
-                sts.updateReportStatus(h, "Inprocess ");
+                statusService.updateReportStatus(h, "Inprocess");
                 System.out.println("Status was change to Inprocess State ID: " + h.getReportID());
 
                 JOptionPane.showMessageDialog(null,
@@ -174,7 +183,6 @@ public class TechnicianPage extends JPanel {
             } catch (Exception ex) {
                 ex.printStackTrace();
 
-                
                 JOptionPane.showMessageDialog(null,
                         "Failed to update status: " + ex.getMessage(),
                         "Error",
@@ -195,9 +203,8 @@ public class TechnicianPage extends JPanel {
         // btnDone.addActionListener(e -> change status);
         // ==================================================//
         btnDone.addActionListener(e -> {
-            updateReportStatus sts = new updateReportStatus();
             try {
-                sts.updateReportStatus(h, "Resolved");
+                statusService.updateReportStatus(h, "Resolved");
                 System.out.println("Status updated to Resolved for ID: " + h.getReportID());
 
                 JOptionPane.showMessageDialog(null,
@@ -209,7 +216,6 @@ public class TechnicianPage extends JPanel {
             } catch (Exception ex) {
                 ex.printStackTrace();
 
-                
                 JOptionPane.showMessageDialog(null,
                         "Failed to update status: " + ex.getMessage(),
                         "Error",
@@ -273,24 +279,14 @@ public class TechnicianPage extends JPanel {
     // ===== SHOW ALL =====
     // By technichainID //
     public void showAllHistory() {
-        listPanel.removeAll();
-
-        // 2. โหลดข้อมูลช่างคนนี้ขึ้นมา เพื่อเอาค่า Priority จาก assignedReports
-        List<Members> allMembers = FetchMember.getAllMembers();
-        Members myProfile = allMembers.stream()
-                .filter(m -> m.getMemberID().equals(myTechID))
-                .findFirst()
-                .orElse(null);
-
-        // 3. สร้าง Map เก็บค่า Priority เอาไว้เทียบความสำคัญแบบไวๆ (ReportID ->
-        // Priority)
-        Map<String, Integer> priorityMap = new HashMap<>();
-        if (myProfile != null && myProfile.getAssignedReports() != null) {
-            for (Members.AssignedReport ar : myProfile.getAssignedReports()) {
-                priorityMap.put(String.valueOf(ar.getReportID()), ar.getPriority());
-            }
+        if (CheckLogIn.getCurrentUser() == null) {
+            controller.showLoginPage();
+            return;
         }
 
+        listPanel.removeAll();
+
+        Members myProfile = currentUser;
         // 4. ดึง Report, กรองเฉพาะงานตัวเอง, และเริ่มจัดเรียง (Sort)
         List<Report> myQueue = repo.getAll().stream()
                 // กรองเฉพาะงานของฉัน

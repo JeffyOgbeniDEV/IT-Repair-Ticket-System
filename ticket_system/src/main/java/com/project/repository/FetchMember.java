@@ -14,7 +14,6 @@ import java.util.stream.Collectors;
 
 public class FetchMember {
 
-    
     private static String getFilePath() {
         String baseDir = System.getProperty("user.dir");
         if (!baseDir.endsWith("ticket_system")) {
@@ -22,7 +21,6 @@ public class FetchMember {
         }
         return baseDir + "/src/main/resources/data/members.json";
     }
-
 
     public static List<Members> getAllMembers() {
         File file = new File(getFilePath());
@@ -33,7 +31,8 @@ public class FetchMember {
         }
 
         try (FileReader reader = new FileReader(file)) {
-            Type listType = new TypeToken<List<Members>>(){}.getType();
+            Type listType = new TypeToken<List<Members>>() {
+            }.getType();
             List<Members> membersList = new Gson().fromJson(reader, listType);
             return membersList != null ? membersList : new ArrayList<>();
         } catch (IOException e) {
@@ -41,7 +40,6 @@ public class FetchMember {
             return new ArrayList<>();
         }
     }
-
 
     public static List<Members> getAllTechnicians() {
         return getAllMembers().stream()
@@ -61,6 +59,15 @@ public class FetchMember {
                 return m;
             }
         }
-        return null; 
+        return null;
+    }
+
+    public static Members findByUsername(String username) {
+        for (Members m : getAllMembers()) {
+            if (m.getUsername().equals(username)) {
+                return m;
+            }
+        }
+        return null;
     }
 }

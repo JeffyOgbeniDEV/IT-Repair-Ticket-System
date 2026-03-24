@@ -5,7 +5,6 @@ import com.google.gson.GsonBuilder;
 import com.project.model.Members;
 import com.project.model.Report;
 import com.project.repository.JsonReportRepository;
-import com.project.repository.ReportRepository;
 import com.project.repository.FetchMember;
 
 import java.io.FileWriter;
@@ -340,12 +339,11 @@ public class IssueService {
         }
     }
 
-    
     public void changeStatus(Report report, String newStatus) throws Exception {
         IssueService newState = new IssueService();
         Report reports = new Report();
         reports.setStatus(newStatus);
-       newState.updateIssue(report);
+        newState.updateIssue(report);
     }
-    
-}   
+
+}

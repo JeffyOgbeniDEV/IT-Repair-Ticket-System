@@ -31,14 +31,12 @@ public class PageController {
         inputGUI = new InputGUI(this);
         history = new HistoryGUI(this);
         editPage = new EditPage(this);
-        technicianPage = new TechnicianPage(this);
 
         rootPanel = new JPanel(new CardLayout());
 
         rootPanel.add(loginPage, "LOGIN_PAGE");
         rootPanel.add(inputGUI, "MAIN_PAGE");
         rootPanel.add(history, "HISTORY_PAGE");
-        rootPanel.add(technicianPage, "TECHNICIAN_PAGE");
         rootPanel.add(editPage, "EDIT_PAGE");
 
         frame = new JFrame();
@@ -94,24 +92,25 @@ public class PageController {
     }
 
     public void showTechnicianPage() {
+        // แก้ไข ไม่ให้สร้าง page ซ้ำ และต้อง login ถึงจะสร้าง page
+        if (technicianPage == null) {
+            technicianPage = new TechnicianPage(this);
+            rootPanel.add(technicianPage, "TECHNICIAN_PAGE");
+        }
+
         CardLayout layout = (CardLayout) (rootPanel.getLayout());
         layout.show(rootPanel, "TECHNICIAN_PAGE");
     }
 
     public void openEditPage(Report h) {
-        editPage.setData(h); // 🔥 ส่ง object ไป
+        editPage.setData(h); // ส่ง object ไป
         CardLayout layout = (CardLayout) (rootPanel.getLayout());
         layout.show(rootPanel, "EDIT_PAGE");
     }
 
-    public void changeStatus(String reportID, String newStatus) {
-        
-    }
-
-    public void Login(String username, String password) {
-        // Implement login logic here
-        // After successful login, you can show the main page or history page
-        showMainPage();
+    //=======Get menubar form controller=============
+    public MenuBar getMenuBar() {
+        return menuBar;
     }
 
 }

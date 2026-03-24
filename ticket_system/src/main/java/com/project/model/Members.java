@@ -28,33 +28,69 @@ public class Members {
         this.assignedReports = assignedReports;
     }
 
+    public String getMemberID() {
+        return memberID;
+    }
 
+    public void setMemberID(String memberID) {
+        this.memberID = memberID;
+    }
 
-    public String getMemberID() { return memberID; }
-    public void setMemberID(String memberID) { this.memberID = memberID; }
+    public String getName() {
+        return name;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    public String getSkill() { return skill; }
-    public void setSkill(String skill) { this.skill = skill; }
+    public String getSkill() {
+        return skill;
+    }
 
-    public String getLevel() { return level; }
-    public void setLevel(String level) { this.level = level; }
+    public void setSkill(String skill) {
+        this.skill = skill;
+    }
 
-    public int getQueue() { return queue; }
-    public void setQueue(int queue) { this.queue = queue; }
+    public String getLevel() {
+        return level;
+    }
 
-    public String getUsername() { return username; }
-    public void setUsername(String username) { this.username = username; }
+    public void setLevel(String level) {
+        this.level = level;
+    }
 
-    public String getPassword() { return password; }
-    public void setPassword(String password) { this.password = password; }
+    public int getQueue() {
+        return queue;
+    }
 
-    public String getRole() { return role; }
-    public void setRole(String role) { this.role = role; }
+    public void setQueue(int queue) {
+        this.queue = queue;
+    }
 
+    public String getUsername() {
+        return username;
+    }
 
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
 
     public static class AssignedReport {
         private int reportID;
@@ -83,6 +119,5 @@ public class Members {
             this.priority = priority;
         }
 
-        
     }
 }
