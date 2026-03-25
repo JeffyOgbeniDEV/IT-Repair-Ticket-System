@@ -76,7 +76,7 @@
     "daysToResolve": 2,
     "technicianID": "001",
     "reporterName": "c",
-    "status": "Inprocess "
+    "status": "Inprocess"
   },
   {
     "reportID": "7",
@@ -86,10 +86,10 @@
     "issueID": "1-2",
     "reportedDate": "2026-03-07",
     "deadline": "2026-03-21",
-    "daysToResolve": 13,
+    "daysToResolve": 14,
     "technicianID": "001",
     "reporterName": "ั",
-    "status": "In process"
+    "status": "Resolved"
   },
   {
     "reportID": "9",
@@ -99,10 +99,10 @@
     "issueID": "3-2",
     "reportedDate": "2026-03-07",
     "deadline": "2026-03-17",
-    "daysToResolve": 9,
+    "daysToResolve": 10,
     "technicianID": "001",
     "reporterName": "gfhg",
-    "status": "In process"
+    "status": "Inprocess"
   },
   {
     "reportID": "10",
@@ -193,7 +193,7 @@
     "daysToResolve": 19,
     "technicianID": "004",
     "reporterName": "asddfgdsgsd",
-    "status": "In process"
+    "status": "Inprocess"
   },
   {
     "reportID": "19",

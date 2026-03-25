@@ -40,7 +40,7 @@ public class TechnicianPage extends JPanel {
         if (currentUser == null) {
             JOptionPane.showMessageDialog(null, "Please login first!");
             controller.showLoginPage();
-            
+
         }
 
         myTechID = currentUser.getMemberID();
@@ -56,7 +56,7 @@ public class TechnicianPage extends JPanel {
         setLayout(new BorderLayout(0, 0));
 
         // ===== TOP BAR (Search) =====
-        JPanel top = new JPanel(new GridLayout(1,2));
+        JPanel top = new JPanel(new GridLayout(1, 2));
         top.setBackground(Color.WHITE);
         top.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(220, 220, 220)));
 
@@ -71,10 +71,9 @@ public class TechnicianPage extends JPanel {
                 BorderFactory.createLineBorder(new Color(220, 220, 220), 1, true),
                 new EmptyBorder(2, 8, 2, 8)));
 
-
-        JPanel topl = new JPanel(new FlowLayout(FlowLayout.LEFT,12,10));
+        JPanel topl = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 10));
         topl.setBackground(Color.WHITE);
-        JPanel topr = new JPanel(new FlowLayout(FlowLayout.RIGHT,12,20));
+        JPanel topr = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 20));
         topr.setBackground(Color.WHITE);
 
         JButton btnSearch = new JButton("Search");
@@ -94,20 +93,31 @@ public class TechnicianPage extends JPanel {
         btnShowAll.setFocusPainted(false);
         btnShowAll.setBorderPainted(false);
         btnShowAll.setOpaque(true);
-        
-    
-
 
         topl.add(searchLabel);
         topl.add(txtReportID);
         topl.add(btnSearch);
         topl.add(btnShowAll);
+
+        /// ===============Add Show resolved=============//////
+        JButton btnShowResolved = new JButton("Show Resolved");
+        btnShowResolved.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        btnShowResolved.setBackground(new Color(39, 174, 96)); // สีเขียว
+        btnShowResolved.setForeground(Color.WHITE);
+        btnShowResolved.setPreferredSize(new Dimension(80, 32));
+        btnShowResolved.setFocusPainted(false);
+        btnShowResolved.setBorderPainted(false);
+        btnShowResolved.setOpaque(true);
+        topl.add(btnShowResolved);
+        btnShowResolved.addActionListener(e -> showResolvedHistory());
+
+        //===============================================/////////
         topr.add(controller.getProfile());
 
         top.add(topl);
         top.add(topr);
         add(top, BorderLayout.NORTH);
-        
+
         // ===== CENTER (Card List) =====
         listPanel = new JPanel();
         listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
@@ -127,7 +137,7 @@ public class TechnicianPage extends JPanel {
 
     // ===== CARD BUILDER =====
 
-    private JPanel buildCard(Report h) {
+    private JPanel buildCard(Report h, boolean showbtn) {
         JPanel reportcard = new JPanel(new BorderLayout(0, 0));
         reportcard.setBackground(Color.WHITE);
         reportcard.setBorder(BorderFactory.createCompoundBorder(
@@ -238,8 +248,11 @@ public class TechnicianPage extends JPanel {
 
         JPanel bottomRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
         bottomRight.setBackground(Color.WHITE);
-        bottomRight.add(btnP);
-        bottomRight.add(btnDone);
+
+        if (showbtn) {
+            bottomRight.add(btnP);
+            bottomRight.add(btnDone);
+        }
 
         rightPanel.add(topRight, BorderLayout.NORTH);
         rightPanel.add(bottomRight, BorderLayout.SOUTH);
@@ -276,7 +289,15 @@ public class TechnicianPage extends JPanel {
 
         if (h != null) {
             listPanel.removeAll();
-            listPanel.add(buildCard(h));
+            /////// =======ShowBtn=======///
+            if (h.getStatus().equals("Resolved")) {
+                listPanel.add(buildCard(h, false));
+            } else {
+                listPanel.add(buildCard(h, true));
+            }
+
+            /////////////////////////////////
+
             listPanel.add(Box.createVerticalStrut(8));
             listPanel.revalidate();
             listPanel.repaint();
@@ -303,8 +324,8 @@ public class TechnicianPage extends JPanel {
         List<Report> myQueue = repo.getAll().stream()
                 // กรองเฉพาะงานของฉัน
                 .filter(r -> myTechID.equals(r.getTechnicianID()))
-                // (ทางเลือก) ซ่อนงานที่ทำเสร็จแล้ว
-                .filter(r -> !"Resolved".equalsIgnoreCase(r.getStatus()) && !"Done".equalsIgnoreCase(r.getStatus()))
+                // ซ่อนงานที่ทำเสร็จแล้ว
+                .filter(r -> !"Resolved".equalsIgnoreCase(r.getStatus()))
                 // จัดเรียงคิวแบบ 2 ชั้น (Priority -> Deadline)
                 .sorted((r1, r2) -> {
                     // ดึงค่า Priority ออกมาจาก Map (ถ้าหาไม่เจอให้เป็น 0 ไว้ก่อน)
@@ -325,7 +346,40 @@ public class TechnicianPage extends JPanel {
 
         // 5. วาดการ์ดลง GUI
         for (Report h : myQueue) {
-            listPanel.add(buildCard(h));
+            listPanel.add(buildCard(h, true));
+            listPanel.add(Box.createVerticalStrut(8));
+        }
+
+        listPanel.revalidate();
+        listPanel.repaint();
+    }
+
+    // ==========Show Resolved History===============
+
+    public void showResolvedHistory() {
+        if (CheckLogIn.getCurrentUser() == null) {
+            controller.showLoginPage();
+            return;
+        }
+
+        listPanel.removeAll();
+
+        Members myProfile = currentUser;
+        // 4. ดึง Report, กรองเฉพาะงานตัวเอง, และเริ่มจัดเรียง (Sort)
+        List<Report> myQueue = repo.getAll().stream()
+                // กรองเฉพาะงานของฉัน
+                .filter(r -> myTechID.equals(r.getTechnicianID()))
+                // ซ่อนงานที่กำลังทำ
+                .filter(r -> !"Inprocess".equalsIgnoreCase(r.getStatus()))
+                // จัดเรียงคิวแบบ 2 ชั้น (Priority -> Deadline)
+                .sorted((r1, r2) -> {
+                    return Integer.compare(r1.getDaysToResolve(), r2.getDaysToResolve());
+                })
+                .collect(Collectors.toList());
+
+        // 5. วาดการ์ดลง GUI
+        for (Report h : myQueue) {
+            listPanel.add(buildCard(h, false));
             listPanel.add(Box.createVerticalStrut(8));
         }
 
@@ -336,5 +390,6 @@ public class TechnicianPage extends JPanel {
     // ===== REFRESH =====
     public void refreshTable() {
         showAllHistory();
+        showResolvedHistory();
     }
 }
