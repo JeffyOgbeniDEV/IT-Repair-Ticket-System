@@ -40,7 +40,7 @@ public class TechnicianPage extends JPanel {
         if (currentUser == null) {
             JOptionPane.showMessageDialog(null, "Please login first!");
             controller.showLoginPage();
-            return;
+            
         }
 
         myTechID = currentUser.getMemberID();
@@ -56,7 +56,7 @@ public class TechnicianPage extends JPanel {
         setLayout(new BorderLayout(0, 0));
 
         // ===== TOP BAR (Search) =====
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 10));
+        JPanel top = new JPanel(new GridLayout(1,2));
         top.setBackground(Color.WHITE);
         top.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(220, 220, 220)));
 
@@ -70,6 +70,12 @@ public class TechnicianPage extends JPanel {
         txtReportID.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(220, 220, 220), 1, true),
                 new EmptyBorder(2, 8, 2, 8)));
+
+
+        JPanel topl = new JPanel(new FlowLayout(FlowLayout.LEFT,12,10));
+        topl.setBackground(Color.WHITE);
+        JPanel topr = new JPanel(new FlowLayout(FlowLayout.RIGHT,12,20));
+        topr.setBackground(Color.WHITE);
 
         JButton btnSearch = new JButton("Search");
         btnSearch.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -88,14 +94,20 @@ public class TechnicianPage extends JPanel {
         btnShowAll.setFocusPainted(false);
         btnShowAll.setBorderPainted(false);
         btnShowAll.setOpaque(true);
+        
+    
 
-        top.add(searchLabel);
-        top.add(txtReportID);
-        top.add(btnSearch);
-        top.add(btnShowAll);
 
+        topl.add(searchLabel);
+        topl.add(txtReportID);
+        topl.add(btnSearch);
+        topl.add(btnShowAll);
+        topr.add(controller.getProfile());
+
+        top.add(topl);
+        top.add(topr);
         add(top, BorderLayout.NORTH);
-
+        
         // ===== CENTER (Card List) =====
         listPanel = new JPanel();
         listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));

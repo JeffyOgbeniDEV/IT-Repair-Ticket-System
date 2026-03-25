@@ -1,13 +1,13 @@
 package com.project.controllers;
 
 import com.project.model.*;
-import com.project.repository.*;
+
 import com.project.view.*;
 
-import javax.swing.DefaultComboBoxModel;
-import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JOptionPane;
 import java.awt.CardLayout;
 import java.awt.Color;
 
@@ -92,8 +92,11 @@ public class PageController {
     }
 
     public void showTechnicianPage() {
-        // แก้ไข ไม่ให้สร้าง page ซ้ำ และต้อง login ถึงจะสร้าง page
-        if (technicianPage == null) {
+        if (CheckLogIn.getCurrentUser() == null) {
+            JOptionPane.showMessageDialog(null, "No user is currently logged in.");
+            return;
+        }
+        else if (technicianPage == null) {
             technicianPage = new TechnicianPage(this);
             rootPanel.add(technicianPage, "TECHNICIAN_PAGE");
         }
@@ -107,10 +110,33 @@ public class PageController {
         CardLayout layout = (CardLayout) (rootPanel.getLayout());
         layout.show(rootPanel, "EDIT_PAGE");
     }
+    
 
     //=======Get menubar form controller=============
     public MenuBar getMenuBar() {
         return menuBar;
     }
+
+        JLabel profile = new JLabel();
+
+        
+
+        public JLabel getProfile() {
+            updateUser();
+            return profile;
+        }
+
+        public void updateUser() {
+        Members user = CheckLogIn.getCurrentUser();
+
+        if (user != null) {
+            profile.setText(user.getName());
+        }else{
+             profile.setText("");
+        }
+    }
+
+
+
 
 }

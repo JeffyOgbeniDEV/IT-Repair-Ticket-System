@@ -38,7 +38,9 @@ public class MenuBar extends JMenuBar {
 
         // Log out action
         logOut.addActionListener(e -> {
-
+            if (CheckLogIn.getCurrentUser() == null) {
+                JOptionPane.showMessageDialog(null, "No user is currently logged in.");}
+            else {
             int confirmLogout = JOptionPane.showConfirmDialog(
                     null,
                     "Are you sure you want to log out?",
@@ -50,6 +52,8 @@ public class MenuBar extends JMenuBar {
                 controller.showLoginPage();
                 updateUser();
             }
+        }
+            
 
         });
 
@@ -58,7 +62,8 @@ public class MenuBar extends JMenuBar {
         this.add(mainMenu);
         
         //add name at menu bar when logIn
-        this.add(profile);
+        
+      //  this.add(profile);
 
         
 

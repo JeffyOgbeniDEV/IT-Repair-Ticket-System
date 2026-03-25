@@ -88,6 +88,7 @@ public class LoginPage extends JPanel {
         passwordInput.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         passwordInput.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
         passwordInput.setPreferredSize(new Dimension(160, 25));
+        
 
         JLabel space1 = new JLabel("                         ");
         space1.setFont(new Font("Segoe UI", Font.PLAIN, 8));
@@ -125,7 +126,9 @@ public class LoginPage extends JPanel {
                         new String(passwordInput.getPassword()));
                         System.out.println(user.getRole());
                         JOptionPane.showMessageDialog(null, "LogIn Success! " + user.getName());
-                       controller.getMenuBar().updateUser();
+                        controller.getMenuBar().updateUser();
+                        passwordInput.setText("");
+                        nameInput.setText("");
                 if (user.getRole().equals("TECHNICIAN")) {
                     controller.showTechnicianPage();
                 } else {
@@ -138,6 +141,10 @@ public class LoginPage extends JPanel {
                 JOptionPane.showMessageDialog(null, ex.getMessage());
                 controller.showLoginPage();
             }
+        });
+
+        passwordInput.addActionListener(e -> {
+            submitButton.doClick();
         });
 
     }

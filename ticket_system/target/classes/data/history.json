@@ -164,10 +164,10 @@
     "issueID": "3-1",
     "reportedDate": "2026-03-11",
     "deadline": "2026-03-12",
-    "daysToResolve": 0,
+    "daysToResolve": 1,
     "technicianID": "004",
     "reporterName": "sdfdsfsd",
-    "status": "In process"
+    "status": "Resolved"
   },
   {
     "reportID": "15",
