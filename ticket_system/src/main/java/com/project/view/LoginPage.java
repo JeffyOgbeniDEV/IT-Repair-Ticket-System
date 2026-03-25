@@ -147,6 +147,10 @@ public class LoginPage extends JPanel {
             submitButton.doClick();
         });
 
+        nameInput.addActionListener(e -> {
+            submitButton.doClick();
+        });
+
     }
 
 }

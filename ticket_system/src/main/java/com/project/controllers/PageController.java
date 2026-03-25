@@ -10,6 +10,7 @@ import javax.swing.JPanel;
 import javax.swing.JOptionPane;
 import java.awt.CardLayout;
 import java.awt.Color;
+import java.awt.Font;
 
 public class PageController {
     private JFrame frame;
@@ -96,6 +97,10 @@ public class PageController {
             JOptionPane.showMessageDialog(null, "No user is currently logged in.");
             return;
         }
+        else if(!CheckLogIn.getCurrentUser().getRole().equals("TECHNICIAN")){
+            JOptionPane.showMessageDialog(null, "Please use a technician account to access this page.");
+            return;
+        }
         else if (technicianPage == null) {
             technicianPage = new TechnicianPage(this);
             rootPanel.add(technicianPage, "TECHNICIAN_PAGE");
@@ -122,15 +127,16 @@ public class PageController {
         
 
         public JLabel getProfile() {
-            updateUser();
+            updatePageUser();
             return profile;
         }
 
-        public void updateUser() {
+        public void updatePageUser() {
         Members user = CheckLogIn.getCurrentUser();
 
         if (user != null) {
             profile.setText(user.getName());
+            profile.setFont(new Font("Segoe UI", Font.BOLD, 14));
         }else{
              profile.setText("");
         }

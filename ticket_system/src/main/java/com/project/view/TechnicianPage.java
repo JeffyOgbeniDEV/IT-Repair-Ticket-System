@@ -56,7 +56,7 @@ public class TechnicianPage extends JPanel {
         setLayout(new BorderLayout(0, 0));
 
         // ===== TOP BAR (Search) =====
-        JPanel top = new JPanel(new GridLayout(1, 2));
+        JPanel top = new JPanel(new GridBagLayout());
         top.setBackground(Color.WHITE);
         top.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(220, 220, 220)));
 
@@ -73,7 +73,7 @@ public class TechnicianPage extends JPanel {
 
         JPanel topl = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 10));
         topl.setBackground(Color.WHITE);
-        JPanel topr = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 20));
+        JPanel topr = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 10));
         topr.setBackground(Color.WHITE);
 
         JButton btnSearch = new JButton("Search");
@@ -104,7 +104,7 @@ public class TechnicianPage extends JPanel {
         btnShowResolved.setFont(new Font("Segoe UI", Font.BOLD, 12));
         btnShowResolved.setBackground(new Color(39, 174, 96)); // สีเขียว
         btnShowResolved.setForeground(Color.WHITE);
-        btnShowResolved.setPreferredSize(new Dimension(80, 32));
+        btnShowResolved.setPreferredSize(new Dimension(130, 32));
         btnShowResolved.setFocusPainted(false);
         btnShowResolved.setBorderPainted(false);
         btnShowResolved.setOpaque(true);
@@ -114,8 +114,18 @@ public class TechnicianPage extends JPanel {
         //===============================================/////////
         topr.add(controller.getProfile());
 
-        top.add(topl);
-        top.add(topr);
+        GridBagConstraints left = new GridBagConstraints();
+        left.weightx = 0.7;
+        left.fill = GridBagConstraints.HORIZONTAL;
+        left.anchor = GridBagConstraints.WEST;
+        top.add(topl, left);
+
+        GridBagConstraints right = new GridBagConstraints();
+        right.weightx = 0.3;
+        right.fill = GridBagConstraints.HORIZONTAL;
+        right.anchor = GridBagConstraints.EAST;
+        top.add(topr, right);
+
         add(top, BorderLayout.NORTH);
 
         // ===== CENTER (Card List) =====
@@ -143,22 +153,32 @@ public class TechnicianPage extends JPanel {
         reportcard.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(220, 220, 220), 1, true),
                 new EmptyBorder(12, 14, 12, 14)));
-        reportcard.setMaximumSize(new Dimension(Integer.MAX_VALUE, 140));
+        reportcard.setMaximumSize(new Dimension(Integer.MAX_VALUE, 240));
 
         JPanel LeftPanel = new JPanel();
         LeftPanel.setLayout(new BoxLayout(LeftPanel, BoxLayout.Y_AXIS));
         LeftPanel.setBackground(Color.WHITE);
         LeftPanel.setBorder(new EmptyBorder(0, 0, 0, 12));
-
+        LeftPanel.add(infoRow("Resolve Before:", String.valueOf(h.getDeadline())));
+        LeftPanel.add(Box.createVerticalStrut(4));
+        LeftPanel.add(infoRow("Reported Date:", h.getReportedDate()));
+        LeftPanel.add(Box.createVerticalStrut(4));
         LeftPanel.add(infoRow("Report ID:", h.getReportID()));
+        LeftPanel.add(Box.createVerticalStrut(4));
+        LeftPanel.add(infoRow("Equipment ID:", h.getEquipmentID()));
         LeftPanel.add(Box.createVerticalStrut(4));
         LeftPanel.add(infoRow("Equipment:", h.getEquipmentName()));
         LeftPanel.add(Box.createVerticalStrut(4));
+        LeftPanel.add(infoRow("Issue ID:", h.getIssueID()));
+        LeftPanel.add(Box.createVerticalStrut(4));
         LeftPanel.add(infoRow("Issue:", h.getIssueReported()));
+        LeftPanel.add(Box.createVerticalStrut(4));
+        LeftPanel.add(infoRow("Reporter:", h.getReporterName()));
         LeftPanel.add(Box.createVerticalStrut(4));
         LeftPanel.add(infoRow("Technician:", techName));
         LeftPanel.add(Box.createVerticalStrut(4));
-        LeftPanel.add(infoRow("Resolve Before:", String.valueOf(h.getDeadline())));
+        LeftPanel.add(infoRow("Days to Resolve:", String.valueOf(h.getDaysToResolve())));
+        LeftPanel.add(Box.createVerticalStrut(4));
 
         reportcard.add(LeftPanel, BorderLayout.CENTER);
 
@@ -192,8 +212,17 @@ public class TechnicianPage extends JPanel {
         /////////////////////////////////////////////
         btnP.addActionListener(e -> {
 
+           
             try {
-                statusService.updateReportStatus(h, "Inprocess");
+            int confirmI = JOptionPane.showConfirmDialog(
+                    null,
+                    "Change Status?",
+                    "Status",
+                    JOptionPane.OK_CANCEL_OPTION);
+
+            if (confirmI == JOptionPane.OK_OPTION) {
+              statusService.updateReportStatus(h, "Inprocess");
+                
                 System.out.println("Status was change to Inprocess State ID: " + h.getReportID());
 
                 JOptionPane.showMessageDialog(null,
@@ -202,7 +231,9 @@ public class TechnicianPage extends JPanel {
                         JOptionPane.INFORMATION_MESSAGE);
 
                 showAllHistory();
-            } catch (Exception ex) {
+            }
+        }
+             catch (Exception ex) {
                 ex.printStackTrace();
 
                 JOptionPane.showMessageDialog(null,
@@ -225,9 +256,17 @@ public class TechnicianPage extends JPanel {
         // btnDone.addActionListener(e -> change status);
         // ==================================================//
         btnDone.addActionListener(e -> {
-            try {
-                statusService.updateReportStatus(h, "Resolved");
-                System.out.println("Status updated to Resolved for ID: " + h.getReportID());
+             try {
+                int confirmR = JOptionPane.showConfirmDialog(
+                    null,
+                    "Change Status?",
+                    "Status",
+                    JOptionPane.OK_CANCEL_OPTION);
+
+            if (confirmR == JOptionPane.OK_OPTION) {
+              statusService.updateReportStatus(h, "Resolved");
+                
+                System.out.println("Status was change to Resolved State ID: " + h.getReportID());
 
                 JOptionPane.showMessageDialog(null,
                         "Marked Job ID " + h.getReportID() + " as Resolved!",
@@ -235,6 +274,7 @@ public class TechnicianPage extends JPanel {
                         JOptionPane.INFORMATION_MESSAGE);
 
                 showAllHistory();
+            }
             } catch (Exception ex) {
                 ex.printStackTrace();
 
@@ -245,6 +285,7 @@ public class TechnicianPage extends JPanel {
 
             }
         });
+
 
         JPanel bottomRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
         bottomRight.setBackground(Color.WHITE);
@@ -271,7 +312,7 @@ public class TechnicianPage extends JPanel {
         JLabel lbl = new JLabel(label);
         lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
         lbl.setForeground(new Color(110, 110, 110));
-        lbl.setPreferredSize(new Dimension(82, 18));
+        lbl.setPreferredSize(new Dimension(95, 18));
 
         JLabel val = new JLabel(value != null ? value : "-");
         val.setFont(new Font("Segoe UI", Font.PLAIN, 12));
