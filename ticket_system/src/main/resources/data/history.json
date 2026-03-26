@@ -207,5 +207,31 @@
     "technicianID": "001",
     "reporterName": "hy",
     "status": "Resolved"
+  },
+  {
+    "reportID": "20",
+    "eQuipmentID": "1cb2i",
+    "equipmentName": "something",
+    "issueReported": "won\u0027t print",
+    "issueID": "3-1",
+    "reportedDate": "2026-03-26",
+    "deadline": "2026-03-28",
+    "daysToResolve": 1,
+    "technicianID": "001",
+    "reporterName": "Johb",
+    "status": "In process"
+  },
+  {
+    "reportID": "21",
+    "eQuipmentID": "ewqeqwe",
+    "equipmentName": "wqeqw",
+    "issueReported": "clear after save?",
+    "issueID": "2-1",
+    "reportedDate": "2026-03-26",
+    "deadline": "2026-03-28",
+    "daysToResolve": 1,
+    "technicianID": "001",
+    "reporterName": "eqweqw",
+    "status": "In process"
   }
 ]

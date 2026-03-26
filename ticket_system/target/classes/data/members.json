@@ -4,7 +4,7 @@
     "name": "MR.Suksan Jandee",
     "skill": "Electrical",
     "level": "Expert",
-    "queue": 11,
+    "queue": 13,
     "username": "suksan",
     "password": "swrt1234",
     "role": "TECHNICIAN",
@@ -32,6 +32,14 @@
       {
         "reportID": 1,
         "priority": 2
+      },
+      {
+        "reportID": 20,
+        "priority": 3
+      },
+      {
+        "reportID": 21,
+        "priority": 4
       }
     ]
   },

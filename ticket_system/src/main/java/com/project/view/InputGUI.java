@@ -9,7 +9,7 @@ import java.util.Date;
 
 import com.project.controllers.PageController;
 import com.project.controllers.SubmitIssue;
-import com.project.model.Option;
+
 
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
@@ -22,8 +22,9 @@ import javax.swing.BoxLayout;
 
 import java.awt.Dimension;
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Font;
-import java.text.SimpleDateFormat;
+
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 
@@ -35,7 +36,7 @@ import com.project.model.IssueType;
 import java.util.List;
 
 public class InputGUI extends JPanel {
-    private static int historyID = 100000;
+
     private SubmitIssue submit = new SubmitIssue();
 
     public InputGUI(PageController controller) {
@@ -51,7 +52,7 @@ public class InputGUI extends JPanel {
         Title.setBackground(controller.getBackground());
         Title.setOpaque(true);
         Title.setFont(new Font("Segoe UI", Font.BOLD, 60));
-        Title.setBounds(200, 25, 500, 50);
+        Title.setBounds(200, 25, 500, 30);
         Title.setBorder(new EmptyBorder(50, 0, 10, 0));
         Title.setHorizontalAlignment(JLabel.CENTER);
         // Title
@@ -63,14 +64,16 @@ public class InputGUI extends JPanel {
         Top.setBackground(controller.getBackground());
         Center.setBackground(controller.getCardBackground());
         Bottom.setBackground(controller.getBackground());
+     
 
         Top.add(Title, BorderLayout.SOUTH);
         this.add(Top, BorderLayout.NORTH);
         this.add(Bottom, BorderLayout.SOUTH);
+      
 
-        Bottom.setPreferredSize(new Dimension(900, 100));
+        Bottom.setPreferredSize(new Dimension(900, 50));
         // Locked Center Panel Size and position
-        Dimension d = new Dimension(285, 1000);
+        Dimension d = new Dimension(285, 630);
         Center.setPreferredSize(d);
         Center.setMaximumSize(d);
         Center.setMinimumSize(d);
@@ -97,17 +100,23 @@ public class InputGUI extends JPanel {
 
         ////////////////////////////////////////////////////////////////////////////////////////////////
         /// ///add Equipment ID + Equipment Name
-        JLabel eQId = new JLabel(" EquipmentID               ");
-        JTextField equipmentID = new JTextField(15);
-        JLabel eQName = new JLabel(" Equipment Name               ");
-        JTextField equipmentName = new JTextField(15);
+        JLabel eQId = new JLabel("EquipmentID               ");
+        eQId.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        JTextField equipmentID = new JTextField(16);
+
+        JLabel eQName = new JLabel("Equipment Name               ");
+        eQName.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+
+        JTextField equipmentName = new JTextField(16);
 
         // Dropdown menu for issue report FETCH ISSUE TYPE FROM JSON
         JLabel Hardware = new JLabel("Hardware");
         Hardware.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
         JComboBox<String> issueType = new JComboBox<>();
+        issueType.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         JComboBox<String> issueDetail = new JComboBox<>();
+        issueDetail.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         List<IssueCategory> allIssueType = FetchIssueType.getIssueTypes();
 
@@ -192,6 +201,7 @@ public class InputGUI extends JPanel {
         submitButton.setBackground(new Color(0, 0, 0));
         submitButton.setForeground(new Color(255, 255, 255));
         submitButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
+        submitButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         // Center Box Components
 
@@ -276,6 +286,16 @@ public class InputGUI extends JPanel {
                         deadlineDate);
                 javax.swing.JOptionPane.showMessageDialog(null, "Save New Report!", "Success",
                         javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                // Clear all fields after submission
+                nameInput.setText("");
+                equipmentID.setText("");
+                equipmentName.setText("");
+                issueType.setSelectedIndex(-1);
+                issueDetail.removeAllItems();
+                issueDescriptionArea.setText("");
+                deadlineInput.setDate(null);
+                TDescription.setText("");
+            
 
                 
             } catch (Exception ex) {
@@ -283,7 +303,6 @@ public class InputGUI extends JPanel {
                 javax.swing.JOptionPane.showMessageDialog(null, ex.getMessage(), "Error(Data not complete Or Error deadline)",
                         javax.swing.JOptionPane.ERROR_MESSAGE);
             }
-
         });
     }
 

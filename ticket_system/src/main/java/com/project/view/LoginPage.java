@@ -19,6 +19,7 @@ import javax.swing.BoxLayout;
 import java.awt.Dimension;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Cursor;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -57,7 +58,7 @@ public class LoginPage extends JPanel {
 
         Bottom.setPreferredSize(new Dimension(900, 100));
         // Locked Center Panel Size and position
-        Dimension d = new Dimension(268, 200);
+        Dimension d = new Dimension(268, 230);
         Center.setPreferredSize(d);
         Center.setMaximumSize(d);
         Center.setMinimumSize(d);
@@ -91,7 +92,7 @@ public class LoginPage extends JPanel {
         
 
         JLabel space1 = new JLabel("                         ");
-        space1.setFont(new Font("Segoe UI", Font.PLAIN, 8));
+        space1.setFont(new Font("Segoe UI", Font.PLAIN, 5));
         space1.setForeground(controller.getCardBackground());
 
         JButton submitButton = new JButton("Login");
@@ -100,6 +101,15 @@ public class LoginPage extends JPanel {
         submitButton.setBackground(new Color(0, 0, 0));
         submitButton.setForeground(new Color(255, 255, 255));
         submitButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
+        submitButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        JButton mainButton = new JButton("Go to Main Page");
+        mainButton.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        mainButton.setPreferredSize(new Dimension(245, 35));
+        mainButton.setBackground(new Color(0, 0, 0));
+        mainButton.setForeground(new Color(255, 255, 255));
+        mainButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
+        mainButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
 
         // Center Box Components
@@ -112,6 +122,7 @@ public class LoginPage extends JPanel {
         Center.add(passwordInput);
         Center.add(space1);
         Center.add(submitButton);
+        Center.add(mainButton);
         Center.revalidate();
         Center.repaint();
         // center add components
@@ -135,13 +146,15 @@ public class LoginPage extends JPanel {
                     controller.showHistoryPage();
                 }
 
-                
-
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(null, ex.getMessage());
                 controller.showLoginPage();
             }
         });
+
+          mainButton.addActionListener(e -> {
+                    controller.showMainPage();
+                });
 
         passwordInput.addActionListener(e -> {
             submitButton.doClick();

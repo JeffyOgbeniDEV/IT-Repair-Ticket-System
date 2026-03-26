@@ -1,5 +1,6 @@
 package com.project.view;
 
+import com.project.controllers.CheckLogIn;
 import com.project.controllers.PageController;
 import com.project.model.Members;
 import com.project.model.Report;
@@ -9,6 +10,8 @@ import com.project.repository.JsonReportRepository;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class HistoryGUI extends JPanel {
 
@@ -57,12 +60,21 @@ public class HistoryGUI extends JPanel {
         btnShowAll.setFocusPainted(false);
         btnShowAll.setBorderPainted(false);
         btnShowAll.setOpaque(true);
-        
+
+        JButton btnShowInProcess = new JButton("On Going");
+        btnShowInProcess.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        btnShowInProcess.setBackground(new Color(241, 196, 15));
+        btnShowInProcess.setForeground(Color.BLACK);
+        btnShowInProcess.setPreferredSize(new Dimension(90, 32));
+        btnShowInProcess.setFocusPainted(false);
+        btnShowInProcess.setBorderPainted(false);
+        btnShowInProcess.setOpaque(true);
 
         top.add(searchLabel);
         top.add(txtReportID);
         top.add(btnSearch);
         top.add(btnShowAll);
+        top.add(btnShowInProcess);
 
         add(top, BorderLayout.NORTH);
 
@@ -80,6 +92,7 @@ public class HistoryGUI extends JPanel {
 
         btnSearch.addActionListener(e -> searchHistory());
         btnShowAll.addActionListener(e -> showAllHistory());
+        btnShowInProcess.addActionListener(e -> showInProcessHistory());
         showAllHistory();
 
         //================Add refresh report After Edit===================
@@ -199,6 +212,7 @@ public class HistoryGUI extends JPanel {
         row.add(val);
         return row;
     }
+    
 
     // ===== SEARCH =====
     private void searchHistory() {
@@ -224,6 +238,27 @@ public class HistoryGUI extends JPanel {
         listPanel.removeAll();
 
         for (Report h : repo.getAll()) {
+            listPanel.add(buildCard(h));
+            listPanel.add(Box.createVerticalStrut(8));
+        }
+
+        listPanel.revalidate();
+        listPanel.repaint();
+    }
+
+    // ===== SHOW IN PROCESS =====
+    public void showInProcessHistory() {
+
+        listPanel.removeAll();
+
+      
+        // 1. ดึง Report, กรองเฉพาะงานตัวเอง, และเริ่มจัดเรียง (Sort)
+        List<Report> myQueue = repo.getAll().stream()
+                .filter(r -> !"Resolved".equalsIgnoreCase(r.getStatus()))
+                .collect(Collectors.toList());
+
+        // 2. วาดการ์ดลง GUI
+        for (Report h : myQueue) {
             listPanel.add(buildCard(h));
             listPanel.add(Box.createVerticalStrut(8));
         }

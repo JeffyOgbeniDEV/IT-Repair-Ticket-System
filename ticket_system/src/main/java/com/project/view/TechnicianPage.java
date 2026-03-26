@@ -84,6 +84,7 @@ public class TechnicianPage extends JPanel {
         btnSearch.setFocusPainted(false);
         btnSearch.setBorderPainted(false);
         btnSearch.setOpaque(true);
+        btnSearch.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         JButton btnShowAll = new JButton("Show All");
         btnShowAll.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -93,7 +94,7 @@ public class TechnicianPage extends JPanel {
         btnShowAll.setFocusPainted(false);
         btnShowAll.setBorderPainted(false);
         btnShowAll.setOpaque(true);
-
+        btnShowAll.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         topl.add(searchLabel);
         topl.add(txtReportID);
         topl.add(btnSearch);
@@ -108,6 +109,7 @@ public class TechnicianPage extends JPanel {
         btnShowResolved.setFocusPainted(false);
         btnShowResolved.setBorderPainted(false);
         btnShowResolved.setOpaque(true);
+        btnShowResolved.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         topl.add(btnShowResolved);
         btnShowResolved.addActionListener(e -> showResolvedHistory());
 
@@ -209,10 +211,9 @@ public class TechnicianPage extends JPanel {
         btnP.setFocusPainted(false);
         btnP.setBorderPainted(false);
         btnP.setOpaque(true);
+        btnP.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         /////////////////////////////////////////////
         btnP.addActionListener(e -> {
-
-           
             try {
             int confirmI = JOptionPane.showConfirmDialog(
                     null,
@@ -253,6 +254,7 @@ public class TechnicianPage extends JPanel {
         btnDone.setFocusPainted(false);
         btnDone.setBorderPainted(false);
         btnDone.setOpaque(true);
+        btnDone.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         // btnDone.addActionListener(e -> change status);
         // ==================================================//
         btnDone.addActionListener(e -> {
@@ -360,7 +362,7 @@ public class TechnicianPage extends JPanel {
 
         listPanel.removeAll();
 
-        Members myProfile = currentUser;
+      
         // 4. ดึง Report, กรองเฉพาะงานตัวเอง, และเริ่มจัดเรียง (Sort)
         List<Report> myQueue = repo.getAll().stream()
                 // กรองเฉพาะงานของฉัน
@@ -405,7 +407,7 @@ public class TechnicianPage extends JPanel {
 
         listPanel.removeAll();
 
-        Members myProfile = currentUser;
+      
         // 4. ดึง Report, กรองเฉพาะงานตัวเอง, และเริ่มจัดเรียง (Sort)
         List<Report> myQueue = repo.getAll().stream()
                 // กรองเฉพาะงานของฉัน
