@@ -50,6 +50,7 @@ public class HistoryGUI extends JPanel {
         btnSearch.setFocusPainted(false);
         btnSearch.setBorderPainted(false);
         btnSearch.setOpaque(true);
+        btnSearch.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         txtReportID.addActionListener(e -> btnSearch.doClick());
 
         JButton btnShowAll = new JButton("Show All");
@@ -60,6 +61,7 @@ public class HistoryGUI extends JPanel {
         btnShowAll.setFocusPainted(false);
         btnShowAll.setBorderPainted(false);
         btnShowAll.setOpaque(true);
+        btnShowAll.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         JButton btnShowInProcess = new JButton("On Going");
         btnShowInProcess.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -69,6 +71,7 @@ public class HistoryGUI extends JPanel {
         btnShowInProcess.setFocusPainted(false);
         btnShowInProcess.setBorderPainted(false);
         btnShowInProcess.setOpaque(true);
+        btnShowInProcess.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         top.add(searchLabel);
         top.add(txtReportID);
@@ -176,6 +179,7 @@ public class HistoryGUI extends JPanel {
         btnEdit.setFocusPainted(false);
         btnEdit.setBorderPainted(false);
         btnEdit.setOpaque(true);
+        btnEdit.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btnEdit.addActionListener(e -> controller.openEditPage(h));
 
         JPanel bottomRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));

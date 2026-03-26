@@ -47,12 +47,12 @@ public class EditPage extends JPanel {
         card.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(220, 220, 220), 1, true),
                 new EmptyBorder(20, 24, 20, 24)));
-        card.setPreferredSize(new Dimension(320, 600));
-        card.setMaximumSize(new Dimension(320, 600));
-        card.setMinimumSize(new Dimension(320, 600));
+        card.setPreferredSize(new Dimension(330, 720));
+        card.setMaximumSize(new Dimension(330, 720));
+        card.setMinimumSize(new Dimension(330, 720));
 
         // ===== READ-ONLY LABELS =====
-        for (JLabel lbl : new JLabel[] { lblReportID, lblName }) {
+        for (JLabel lbl : new JLabel[] { lblReportID, lblName ,  }) {
             lbl.setFont(new Font("Segoe UI", Font.PLAIN, 13));
             lbl.setForeground(new Color(30, 30, 30));
             lbl.setPreferredSize(new Dimension(240, 28));
@@ -61,6 +61,15 @@ public class EditPage extends JPanel {
                     new EmptyBorder(2, 8, 2, 8)));
             lbl.setOpaque(true);
             lbl.setBackground(new Color(248, 248, 248));
+        }
+
+        for (JTextField lbl : new JTextField[] { lblEquipment, lblEquipmentID, issues }) {
+            lbl.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            lbl.setForeground(new Color(30, 30, 30));
+            lbl.setPreferredSize(new Dimension(240, 28));
+            lbl.setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(new Color(230, 230, 230), 1, true),
+                    new EmptyBorder(2, 8, 2, 8)));
         }
 
         card.add(fieldLabel("Report ID"));
@@ -88,6 +97,9 @@ public class EditPage extends JPanel {
         card.add(fieldLabel("Issue Detail"));
         card.add(issueDetail);
 
+        
+
+
         // ===== DEADLINE =====
         deadlineInput.setDateFormatString("yyyy-MM-dd");
         deadlineInput.setFont(new Font("Segoe UI", Font.PLAIN, 13));
@@ -95,6 +107,9 @@ public class EditPage extends JPanel {
 
         card.add(fieldLabel("Deadline"));
         card.add(deadlineInput);
+
+        card.add(fieldLabel("Issue Report"));
+
 
         // ===== BUTTONS =====
         btnSave.setFont(new Font("Segoe UI", Font.BOLD, 13));

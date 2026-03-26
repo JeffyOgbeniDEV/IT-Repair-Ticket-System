@@ -445,6 +445,7 @@ public class TechnicianPage extends JPanel {
                 }
             }
         }
+        
         revalidate();
         repaint();
         showAllHistory();
