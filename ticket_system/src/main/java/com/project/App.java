@@ -6,9 +6,8 @@ import com.project.controllers.PageController;
 
 public class App {
     public static void main(String[] args) {
-    SwingUtilities.invokeLater(() -> {
-        new PageController();
-    });
-        
+        SwingUtilities.invokeLater(() -> {
+            new PageController();
+        });
     }
 }

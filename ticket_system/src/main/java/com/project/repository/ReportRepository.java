@@ -15,7 +15,4 @@ public interface ReportRepository {
     void deleteById(String id);
 
     String generateNewId();
-
-
-
 }

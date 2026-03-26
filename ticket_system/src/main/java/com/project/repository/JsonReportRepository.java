@@ -27,24 +27,25 @@ public class JsonReportRepository implements ReportRepository {
         return baseDir + "/src/main/resources/data/history.json";
     }
 
-    // แทน getExistingReports()
     @Override
-public List<Report> getAll() {
-    File file = new File(filePath);
+    public List<Report> getAll() {
+        File file = new File(filePath);
 
-    if (!file.exists()) return new ArrayList<>();
+        if (!file.exists()) {
+            return new ArrayList<>();
+        }
 
-    try (FileReader reader = new FileReader(file)) {
-        Type listType = new TypeToken<List<Report>>(){}.getType();
-        List<Report> list = gson.fromJson(reader, listType);
-        return list != null ? list : new ArrayList<>();
-    } catch (IOException e) {
-        e.printStackTrace();
-        return new ArrayList<>();
+        try (FileReader reader = new FileReader(file)) {
+            Type listType = new TypeToken<List<Report>>(){}.getType();
+            List<Report> list = gson.fromJson(reader, listType);
+            return list != null ? list : new ArrayList<>();
+        } catch (IOException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
     }
-}
 
-    // 🔥 แทน saveReportToHistory()
+    // แทน saveReportToHistory()
     @Override
     public void save(Report report) {
         List<Report> list = getAll();

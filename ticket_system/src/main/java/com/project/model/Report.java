@@ -43,7 +43,7 @@ public class Report {
         this.status = status;
     }
 
-    // --- Getters-
+    // --- Getters ---
 
     public String getReportID() {
         return reportID;

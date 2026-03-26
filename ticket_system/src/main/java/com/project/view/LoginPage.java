@@ -137,12 +137,12 @@ public class LoginPage extends JPanel {
                         new String(passwordInput.getPassword()));
                         System.out.println(user.getRole());
                         JOptionPane.showMessageDialog(null, "LogIn Success! " + user.getName());
-                        controller.getMenuBar().updateUser();
                         passwordInput.setText("");
                         nameInput.setText("");
                 if (user.getRole().equals("TECHNICIAN")) {
                     controller.showTechnicianPage();
                 } else {
+                    controller.updateUser();
                     controller.showHistoryPage();
                 }
 

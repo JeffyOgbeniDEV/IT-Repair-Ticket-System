@@ -5,12 +5,10 @@ import com.project.controllers.updateReportStatus;
 import com.project.controllers.CheckLogIn;
 import com.project.model.Members;
 import com.project.model.Report;
-import com.project.repository.FetchMember;
 import com.project.repository.JsonReportRepository;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.stream.Collectors;
 import javax.swing.*;
@@ -70,6 +68,7 @@ public class TechnicianPage extends JPanel {
         txtReportID.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(220, 220, 220), 1, true),
                 new EmptyBorder(2, 8, 2, 8)));
+        
 
         JPanel topl = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 10));
         topl.setBackground(Color.WHITE);
@@ -85,6 +84,7 @@ public class TechnicianPage extends JPanel {
         btnSearch.setBorderPainted(false);
         btnSearch.setOpaque(true);
         btnSearch.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        txtReportID.addActionListener(e -> btnSearch.doClick());
 
         JButton btnShowAll = new JButton("Show All");
         btnShowAll.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -432,7 +432,21 @@ public class TechnicianPage extends JPanel {
 
     // ===== REFRESH =====
     public void refreshTable() {
+
+        // Update current user context
+        currentUser = CheckLogIn.getCurrentUser();
+        if (currentUser != null) {
+            myTechID = currentUser.getMemberID();
+            techName = currentUser.getName();
+            priorityMap.clear();
+            if (currentUser.getAssignedReports() != null) {
+                for (Members.AssignedReport ar : currentUser.getAssignedReports()) {
+                    priorityMap.put(String.valueOf(ar.getReportID()), ar.getPriority());
+                }
+            }
+        }
+        revalidate();
+        repaint();
         showAllHistory();
-        showResolvedHistory();
     }
 }

@@ -1,12 +1,11 @@
 package com.project.model;
 
 public class IssueType {
-
     private String issueTypeID;
-    private String IssueTypeName; 
-    private String description; 
-    private String impact; 
-    // Getters
+    private String IssueTypeName;
+    private String description;
+    private String impact;
+
     public String getIssueTypeID() {
         return issueTypeID;
     }
@@ -22,5 +21,4 @@ public class IssueType {
     public String getImpact() {
         return impact;
     }
-
 }

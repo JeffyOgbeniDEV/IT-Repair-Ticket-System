@@ -10,11 +10,8 @@ import java.lang.reflect.Type;
 import java.util.List;
 
 public class FetchIssueType {
-
     public static List<IssueCategory> getIssueTypes() {
-
         try {
-
             InputStream input = FetchIssueType.class
                     .getClassLoader()
                     .getResourceAsStream("data/issue.json");
@@ -25,13 +22,10 @@ public class FetchIssueType {
             }
 
             InputStreamReader reader = new InputStreamReader(input);
-
             Gson gson = new Gson();
-
             Type listType = new TypeToken<List<IssueCategory>>() {}.getType();
 
             return gson.fromJson(reader, listType);
-
         } catch (Exception e) {
             e.printStackTrace();
         }

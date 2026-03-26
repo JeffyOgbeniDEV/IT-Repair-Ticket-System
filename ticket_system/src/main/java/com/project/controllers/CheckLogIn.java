@@ -1,19 +1,18 @@
 package com.project.controllers;
 
-import com.project.view.LoginPage;
+
 import com.project.model.Members;
 import com.project.service.UserService;
 
 public class CheckLogIn {
 
     // รับ reference ของ view เอา parameter เป็น LoginPage
-    private LoginPage view;
 
-    private static Members currentUser ;
+    private static Members currentUser;
 
     public static void setCurrentUser(Members user) {
         currentUser = user;
-    };
+    }
 
     public static Members getCurrentUser() {
         return currentUser;
@@ -28,7 +27,4 @@ public class CheckLogIn {
         setCurrentUser(user);
         return user;
     }
-
-
-
 }

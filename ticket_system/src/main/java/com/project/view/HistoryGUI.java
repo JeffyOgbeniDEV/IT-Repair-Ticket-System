@@ -50,7 +50,7 @@ public class HistoryGUI extends JPanel {
         btnSearch.setFocusPainted(false);
         btnSearch.setBorderPainted(false);
         btnSearch.setOpaque(true);
-       
+        txtReportID.addActionListener(e -> btnSearch.doClick());
 
         JButton btnShowAll = new JButton("Show All");
         btnShowAll.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -181,7 +181,8 @@ public class HistoryGUI extends JPanel {
         JPanel bottomRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         bottomRight.setBackground(Color.WHITE);
 
-        if(controller.isAdmin()) {
+        
+        if(CheckLogIn.getCurrentUser() != null && "ADMIN".equals(CheckLogIn.getCurrentUser().getRole())) {
             bottomRight.add(btnEdit);
         }
 

@@ -12,6 +12,7 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Font;
 
+
 public class PageController {
     private JFrame frame;
     private JPanel rootPanel;
@@ -105,56 +106,55 @@ public class PageController {
             technicianPage = new TechnicianPage(this);
             rootPanel.add(technicianPage, "TECHNICIAN_PAGE");
         }
+        else{
+            updateUser();
+            technicianPage.refreshTable();
+        }
 
         CardLayout layout = (CardLayout) (rootPanel.getLayout());
         layout.show(rootPanel, "TECHNICIAN_PAGE");
     }
 
+    public void resetTechnicianPage() {
+        technicianPage = null;
+    }
+
     public void openEditPage(Report h) {
-        editPage.setData(h); // ส่ง object ไป
+        editPage.setData(h);
         CardLayout layout = (CardLayout) (rootPanel.getLayout());
         layout.show(rootPanel, "EDIT_PAGE");
     }
-    
 
-    //=======Get menubar form controller=============
     public MenuBar getMenuBar() {
         return menuBar;
     }
 
-        JLabel profile = new JLabel();
+    private JLabel profile = new JLabel();
 
-        public boolean isAdmin() {
-            Members user = CheckLogIn.getCurrentUser();
-            if(user == null) {
-                return false;
-            }
-            else if("ADMIN".equals(user.getRole())) {
-                return true;
-            }
-            return false;
+    public void updateUser() {
+        Members user = CheckLogIn.getCurrentUser();
+
+        if (user != null) {
+            profile.setText(user.getName());
+        } else {
+            profile.setText("");
         }
-        
+    }
+   
 
-        public JLabel getProfile() {
-            updatePageUser();
-            return profile;
-        }
+    public JLabel getProfile() {
+        updatePageUser();
+        return profile;
+    }
 
-        public void updatePageUser() {
+    public void updatePageUser() {
         Members user = CheckLogIn.getCurrentUser();
 
         if (user != null) {
             profile.setText(user.getName());
             profile.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        }else{
-             profile.setText("");
+        } else {
+            profile.setText("");
         }
     }
-
-    
-
-
-
-
 }
