@@ -167,7 +167,10 @@ public class HistoryGUI extends JPanel {
 
         JPanel bottomRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         bottomRight.setBackground(Color.WHITE);
-        bottomRight.add(btnEdit);
+
+        if(controller.isAdmin()) {
+            bottomRight.add(btnEdit);
+        }
 
         rightPanel.add(topRight, BorderLayout.NORTH);
         rightPanel.add(bottomRight, BorderLayout.SOUTH);

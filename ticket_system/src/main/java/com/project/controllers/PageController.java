@@ -124,6 +124,16 @@ public class PageController {
 
         JLabel profile = new JLabel();
 
+        public boolean isAdmin() {
+            Members user = CheckLogIn.getCurrentUser();
+            if(user == null) {
+                return false;
+            }
+            else if("ADMIN".equals(user.getRole())) {
+                return true;
+            }
+            return false;
+        }
         
 
         public JLabel getProfile() {
