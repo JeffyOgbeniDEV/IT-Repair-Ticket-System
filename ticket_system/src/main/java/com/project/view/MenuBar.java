@@ -13,11 +13,13 @@ import java.awt.Color;
 import com.project.controllers.CheckLogIn;
 import com.project.controllers.PageController;
 
-
 public class MenuBar extends JMenuBar {
+    private JButton logOut = new JButton("Log Out");
 
+    private JButton loginPage = new JButton("Log In");
 
     public MenuBar(PageController controller) {
+        
         JMenu mainMenu = new JMenu("Page");
         JMenuItem mainPage = new JMenuItem("Main Page");
         JMenuItem historyPage = new JMenuItem("History Page");
@@ -28,7 +30,7 @@ public class MenuBar extends JMenuBar {
         mainMenu.add(technicianPage);
         mainMenu.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
-        JButton logOut = new JButton("Log Out");
+        
         logOut.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         logOut.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         logOut.setBackground(new Color(0, 0, 0));
@@ -36,7 +38,7 @@ public class MenuBar extends JMenuBar {
         logOut.setFocusPainted(false);
         logOut.setOpaque(true);
 
-        JButton loginPage = new JButton("Log In");
+        
         loginPage.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         loginPage.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         loginPage.setBackground(new Color(0, 0, 0));
@@ -65,15 +67,32 @@ public class MenuBar extends JMenuBar {
                     controller.showLoginPage();
                     controller.updateUser();
                     controller.updatePageUser();
+                    controller.refreshBtnLogInOut();
                 }
             }
         });
 
         this.add(mainMenu);
         this.add(Box.createHorizontalGlue());
-        this.add(loginPage);
-        this.add(logOut);
+        
+
     }
 
-    
+    //
+    public  void refreshMenubar() {
+
+        this.remove(loginPage);
+        this.remove(logOut);
+
+        if (CheckLogIn.getCurrentUser() != null) {
+            this.add(logOut);
+        } else {
+            this.add(loginPage);
+        }
+
+        this.revalidate();
+        this.repaint();
+
+    }
+
 }

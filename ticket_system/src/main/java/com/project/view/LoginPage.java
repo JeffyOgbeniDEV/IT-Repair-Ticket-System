@@ -89,7 +89,6 @@ public class LoginPage extends JPanel {
         passwordInput.setFont(new Font("Segoe UI", Font.PLAIN, 16));
         passwordInput.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
         passwordInput.setPreferredSize(new Dimension(160, 25));
-        
 
         JLabel space1 = new JLabel("                         ");
         space1.setFont(new Font("Segoe UI", Font.PLAIN, 5));
@@ -110,7 +109,6 @@ public class LoginPage extends JPanel {
         mainButton.setForeground(new Color(255, 255, 255));
         mainButton.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1, true));
         mainButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-
 
         // Center Box Components
 
@@ -135,16 +133,20 @@ public class LoginPage extends JPanel {
                 Members user = CheckLogIn.login(
                         nameInput.getText(),
                         new String(passwordInput.getPassword()));
-                        System.out.println(user.getRole());
-                        JOptionPane.showMessageDialog(null, "LogIn Success! " + user.getName());
-                        passwordInput.setText("");
-                        nameInput.setText("");
+                System.out.println(user.getRole());
+                JOptionPane.showMessageDialog(null, "LogIn Success! " + user.getName());
+                passwordInput.setText("");
+                nameInput.setText("");
+
+                
+
                 if (user.getRole().equals("TECHNICIAN")) {
                     controller.showTechnicianPage();
                 } else {
                     controller.updateUser();
                     controller.showHistoryPage();
                 }
+                controller.refreshBtnLogInOut();
 
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(null, ex.getMessage());
@@ -152,9 +154,9 @@ public class LoginPage extends JPanel {
             }
         });
 
-          mainButton.addActionListener(e -> {
-                    controller.showMainPage();
-                });
+        mainButton.addActionListener(e -> {
+            controller.showMainPage();
+        });
 
         passwordInput.addActionListener(e -> {
             submitButton.doClick();

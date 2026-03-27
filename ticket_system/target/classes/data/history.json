@@ -102,7 +102,7 @@
     "daysToResolve": 10,
     "technicianID": "001",
     "reporterName": "gfhg",
-    "status": "Inprocess"
+    "status": "Resolved"
   },
   {
     "reportID": "10",
@@ -232,6 +232,19 @@
     "daysToResolve": 1,
     "technicianID": "001",
     "reporterName": "eqweqw",
+    "status": "In process"
+  },
+  {
+    "reportID": "22",
+    "eQuipmentID": "lenovo976",
+    "equipmentName": "lenovo yit j ",
+    "issueReported": "cannot close",
+    "issueID": "1-2",
+    "reportedDate": "2026-03-27",
+    "deadline": "2026-03-31",
+    "daysToResolve": 3,
+    "technicianID": "001",
+    "reporterName": "Jdc\t",
     "status": "In process"
   }
 ]

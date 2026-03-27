@@ -17,15 +17,20 @@ import java.util.stream.Collectors;
 
 public class IssueService {
 
+    //========================Set weight  =========================
     private static final double WEIGHT_SKILL_MATCH = 0.4;
     private static final double WEIGHT_LEVEL = 0.3;
     private static final double WEIGHT_WORKLOAD = 0.2;
     private static final double WEIGHT_SLA = 0.1;
+
+    //=============================================================
+
     JsonReportRepository repo = new JsonReportRepository();
 
     public void createIssue(String reporterName, String describe, String issueID,
             String eqID, String eqName, Date reportedDate, Date deadline) throws Exception {
 
+        /// check field
         if (reporterName == null || reporterName.trim().isEmpty() ||
                 describe == null || describe.trim().isEmpty() ||
                 issueID == null || issueID.trim().isEmpty() ||

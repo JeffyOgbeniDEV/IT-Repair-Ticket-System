@@ -77,16 +77,26 @@ public class PageController {
     }
 
     public void showLoginPage() {
+
         CardLayout layout = (CardLayout) (rootPanel.getLayout());
         layout.show(rootPanel, "LOGIN_PAGE");
     }
 
     public void showMainPage() {
+        if (CheckLogIn.getCurrentUser() == null) {
+            JOptionPane.showMessageDialog(null, "No user is currently logged in.");
+            return;
+        }
         CardLayout layout = (CardLayout) (rootPanel.getLayout());
         layout.show(rootPanel, "MAIN_PAGE");
     }
 
     public void showHistoryPage() {
+        if (CheckLogIn.getCurrentUser() == null) {
+            JOptionPane.showMessageDialog(null, "No user is currently logged in.");
+            return;
+        }
+         
         CardLayout layout = (CardLayout) (rootPanel.getLayout());
         layout.show(rootPanel, "HISTORY_PAGE");
         rootPanel.revalidate();
@@ -128,6 +138,12 @@ public class PageController {
     public MenuBar getMenuBar() {
         return menuBar;
     }
+
+    public void refreshBtnLogInOut(){
+        menuBar.refreshMenubar();
+    } 
+
+
 
     private JLabel profile = new JLabel();
 
