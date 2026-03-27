@@ -4,46 +4,14 @@
     "name": "MR.Suksan Jandee",
     "skill": "Electrical",
     "level": "Expert",
-    "queue": 14,
+    "queue": 1,
     "username": "suksan",
     "password": "swrt1234",
     "role": "TECHNICIAN",
     "assignedReports": [
       {
-        "reportID": 12,
-        "priority": 1
-      },
-      {
-        "reportID": 11,
-        "priority": 3
-      },
-      {
-        "reportID": 13,
-        "priority": 2
-      },
-      {
-        "reportID": 15,
-        "priority": 2
-      },
-      {
-        "reportID": 19,
-        "priority": 1
-      },
-      {
         "reportID": 1,
-        "priority": 2
-      },
-      {
-        "reportID": 20,
         "priority": 3
-      },
-      {
-        "reportID": 21,
-        "priority": 4
-      },
-      {
-        "reportID": 22,
-        "priority": 4
       }
     ]
   },
@@ -60,27 +28,54 @@
     "name": "MR.Worawut Thongdee",
     "skill": "Hardware Repair",
     "level": "Beginner",
-    "queue": 3,
+    "queue": 0,
     "username": "worawut",
     "password": "wt1234",
     "role": "TECHNICIAN",
-    "assignedReports": [
-      {
-        "reportID": 10,
-        "priority": 3
-      },
-      {
-        "reportID": 12,
-        "priority": 1
-      },
-      {
-        "reportID": 14,
-        "priority": 3
-      },
-      {
-        "reportID": 16,
-        "priority": 2
-      }
-    ]
+    "assignedReports": []
+  },
+  {
+    "memberID": "005",
+    "name": "MS.Siriwan Network",
+    "skill": "Software",
+    "level": "Intermediate",
+    "queue": 0,
+    "username": "siriwan",
+    "password": "password123",
+    "role": "TECHNICIAN",
+    "assignedReports": []
+  },
+  {
+    "memberID": "006",
+    "name": "MR.Chatchai System",
+    "skill": "Network",
+    "level": "Expert",
+    "queue": 0,
+    "username": "chatchai",
+    "password": "password123",
+    "role": "TECHNICIAN",
+    "assignedReports": []
+  },
+  {
+    "memberID": "007",
+    "name": "MR.Somchai Electric",
+    "skill": "Electrical",
+    "level": "Beginner",
+    "queue": 0,
+    "username": "somchai",
+    "password": "password123",
+    "role": "TECHNICIAN",
+    "assignedReports": []
+  },
+  {
+    "memberID": "008",
+    "name": "MS.Kanya Hardware",
+    "skill": "Hardware Repair",
+    "level": "Intermediate",
+    "queue": 0,
+    "username": "kanya",
+    "password": "password123",
+    "role": "TECHNICIAN",
+    "assignedReports": []
   }
 ]

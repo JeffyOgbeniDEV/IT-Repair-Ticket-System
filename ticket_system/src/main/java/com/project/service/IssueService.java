@@ -7,6 +7,7 @@ import com.project.model.Report;
 import com.project.repository.JsonReportRepository;
 import com.project.repository.FetchMember;
 
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -17,60 +18,53 @@ import java.util.stream.Collectors;
 
 public class IssueService {
 
-    //========================Set weight  =========================
+    // ===========Set weight score=====================//
     private static final double WEIGHT_SKILL_MATCH = 0.4;
     private static final double WEIGHT_LEVEL = 0.3;
     private static final double WEIGHT_WORKLOAD = 0.2;
     private static final double WEIGHT_SLA = 0.1;
 
-    //=============================================================
+    private JsonReportRepository repo = new JsonReportRepository();
+    private SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
-    JsonReportRepository repo = new JsonReportRepository();
-
+    // ============create==============================//
     public void createIssue(String reporterName, String describe, String issueID,
             String eqID, String eqName, Date reportedDate, Date deadline) throws Exception {
 
-        /// check field
-        if (reporterName == null || reporterName.trim().isEmpty() ||
-                describe == null || describe.trim().isEmpty() ||
-                issueID == null || issueID.trim().isEmpty() ||
-                eqID == null || eqID.trim().isEmpty() ||
-                eqName == null || eqName.trim().isEmpty() ||
-                reportedDate == null || deadline == null) {
-            throw new Exception("Please fill all data");
-        }
-
-        long reportedTime = reportedDate.getTime() / (24 * 60 * 60 * 1000);
-        long deadlineTime = deadline.getTime() / (24 * 60 * 60 * 1000);
-
-        if (deadlineTime < reportedTime) {
-            throw new Exception(" Deadline is not less than Currentime");
-        }
-
-        List<Members> allMembers = FetchMember.getAllMembers();
-        List<Report> allReports = repo.getAll();
+        // check null
+        validateInput(reporterName, describe, issueID, eqID, eqName, reportedDate, deadline);
 
         long diffInMillies = Math.abs(deadline.getTime() - reportedDate.getTime());
-        int daysToResolve = (int) TimeUnit.DAYS.convert(diffInMillies, TimeUnit.MILLISECONDS);
-        int basePriority = calculateBasePriority(issueID, daysToResolve);
+        int daysToResolve = (int) TimeUnit.DAYS.convert(diffInMillies, TimeUnit.MILLISECONDS); // ms --> n days
 
+        if (deadline.before(reportedDate)) {
+            throw new Exception("Deadline cannot be before reported date.");
+        }
+
+        String impact = getImpactFromIssueID(issueID);
+        int basePriority = calculateBasePriority(impact, daysToResolve);
+
+        List<Members> allMembers = FetchMember.getAllMembers();
+
+        // find technicians
         List<Members> technicians = allMembers.stream()
-                .filter(m -> "Technician".equalsIgnoreCase(m.getRole()))
-                .collect(Collectors.toList());
+                .filter(m -> "TECHNICIAN".equalsIgnoreCase(m.getRole()))
+                .collect(Collectors.toList()); // list : specific role
 
         if (technicians.isEmpty()) {
             throw new Exception("Error: No technicians available in the system.");
         }
 
+        // check report skill
         String requiredSkill = determineRequiredSkill(issueID);
+        // find match technician
         Members bestTechnician = assignTechnician(technicians, requiredSkill, basePriority, daysToResolve);
 
         if (bestTechnician == null) {
             throw new Exception("Error: Could not assign a technician.");
         }
 
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-
+        // set new report
         Report newReport = new Report();
         newReport.setReportID(repo.generateNewId());
         newReport.setEquipmentID(eqID);
@@ -85,6 +79,10 @@ public class IssueService {
         newReport.setStatus("In process");
 
         bestTechnician.setQueue(bestTechnician.getQueue() + 1);
+        // ถ้ายังไม่มี value assign report สร้าง key: value ใหม่
+        if (bestTechnician.getAssignedReports() == null) {
+            bestTechnician.setAssignedReports(new java.util.ArrayList<Members.AssignedReport>());
+        }
 
         bestTechnician.getAssignedReports().add(
                 new Members.AssignedReport(Integer.parseInt(newReport.getReportID()), basePriority));
@@ -93,25 +91,63 @@ public class IssueService {
         saveMembersToJson(allMembers);
     }
 
-    private static int calculateQueueScore(Members tech) {
-        if (tech.getAssignedReports() == null)
-            return 0;
-
-        return tech.getAssignedReports()
-                .stream()
-                .mapToInt(ar -> ar.getPriority())
-                .sum();
+    // ===================calculate impact=================================//
+    private int getImpactScore(String impact) {
+        if (impact == null)
+            return 1;
+        switch (impact.toUpperCase()) {
+            case "HIGH":
+                return 3;
+            case "MEDIUM":
+                return 2;
+            case "LOW":
+                return 1;
+            default:
+                return 1;
+        }
     }
 
-    private static Members assignTechnician(List<Members> technicians, String requiredSkill,
-            int priority, int daysToResolve) {
+    private String getImpactFromIssueID(String issueID) {
+        if ("2-2".equals(issueID)) // serverdown most impact
+            return "HIGH";
+        if (issueID != null && issueID.startsWith("2-"))
+            return "MEDIUM";
+        return "LOW";
+    }
+
+    // ============ impact form day to resolve =================
+    private int calculateBasePriority(String impact, int daysToResolve) {
+        int score = getImpactScore(impact);
+        if (daysToResolve <= 1)
+            score += 2;
+        else if (daysToResolve <= 3)
+            score += 1;
+        return Math.min(score, 5); // less than 5
+    }
+
+    private String determineRequiredSkill(String issueID) {
+        if (issueID == null)
+            return "Hardware Repair";
+        if (issueID.startsWith("1-"))
+            return "Hardware Repair";
+        if (issueID.startsWith("2-"))
+            return "Software";
+        if (issueID.startsWith("3-"))
+            return "Electrical";
+        return "Hardware Repair";
+    }
+
+    // ======================== assign new reports in tech
+    // ==========================//
+    private Members assignTechnician(List<Members> technicians, String requiredSkill, int priority, int daysToResolve) {
+
         Members bestTech = null;
         double highestScore = Double.NEGATIVE_INFINITY;
-
         double slaScore = Math.max(0, 10 - daysToResolve) * 10;
 
         for (Members tech : technicians) {
-            double skillMatchScore = tech.getSkill() != null && tech.getSkill().equalsIgnoreCase(requiredSkill) ? 100.0
+            double skillMatchScore = (tech.getSkill() != null && tech.getSkill().equalsIgnoreCase(requiredSkill))
+                    ? 100.0
                     : 0.0;
 
             double levelScore = 0.0;
@@ -129,226 +165,229 @@ public class IssueService {
                 }
             }
 
-            int queueScore = calculateQueueScore(tech);
-            double workloadPenalty = queueScore * 5.0;
+            int currentWorkload = 0;
+            if (tech.getAssignedReports() != null) {
+                for (Members.AssignedReport ar : tech.getAssignedReports()) {
+                    currentWorkload += ar.getPriority();
+                }
+            }
+            double workloadPenalty = currentWorkload * 5.0;
 
             double totalScore = (skillMatchScore * WEIGHT_SKILL_MATCH) +
                     (levelScore * WEIGHT_LEVEL) -
                     (workloadPenalty * WEIGHT_WORKLOAD) +
                     (slaScore * WEIGHT_SLA);
 
-            if (priority >= 4) {
+            if (priority >= 4)
                 totalScore += (levelScore * 0.2);
-            }
 
             if (totalScore > highestScore) {
                 highestScore = totalScore;
                 bestTech = tech;
             }
         }
-
         return bestTech;
     }
 
-    private static int calculateBasePriority(String issueID, int daysToResolve) {
-        int priority = 1;
+    // --- ปรับปรุง Method อื่นๆ ให้ Clean ขึ้น ---
 
-        if (issueID != null) {
-            if (issueID.startsWith("1-"))
-                priority += 2;
-            if (issueID.startsWith("2-"))
-                priority += 1;
-            if (issueID.startsWith("3-"))
-                priority += 0;
-        }
-
-        if (daysToResolve <= 1)
-            priority += 2;
-        else if (daysToResolve <= 3)
-            priority += 1;
-
-        return Math.min(priority, 5);
-    }
-
-    private static String determineRequiredSkill(String issueID) {
-        if (issueID != null) {
-            if (issueID.startsWith("1-"))
-                return "Electrical";
-            if (issueID.startsWith("2-"))
-                return "Software";
-        }
-        return "Mechanical";
-    }
-
-    private static void saveMembersToJson(List<Members> members) {
-
-        String baseDir = System.getProperty("user.dir");
-
-        if (!baseDir.endsWith("ticket_system")) {
-            baseDir = baseDir + "/ticket_system";
-        }
-
-        String filePath = baseDir + "/src/main/resources/data/members.json";
-
-        Gson gson = new GsonBuilder().setPrettyPrinting().create();
-
-        try (FileWriter writer = new FileWriter(filePath)) {
-            gson.toJson(members, writer);
-            System.out.println("Success update members.json!");
-        } catch (IOException e) {
-            System.err.println("Error saving members.json: " + e.getMessage());
-        }
-    }
-
-    public void reassignTechnician(Report h) {
-
-        List<Members> members = FetchMember.getAllMembers();
+    public void updateIssue(Report updatedReport) {
         List<Report> reports = repo.getAll();
+        List<Members> members = FetchMember.getAllMembers();
+        boolean isMemberUpdated = false;
 
-        Report target = null;
+        for (int i = 0; i < reports.size(); i++) {
+            Report oldReport = reports.get(i);
 
-        for (Report r : reports) {
-            if (r.getReportID().equals(h.getReportID())) {
-                target = r;
+            if (oldReport.getReportID().equals(updatedReport.getReportID())) {
+
+                // กรณีที่ 1: เปลี่ยนประเภทปัญหา (IssueID เปลี่ยน) -> Auto Reassign
+                // ช่างใหม่ให้ตรงสาย
+                if (!oldReport.getIssueID().equals(updatedReport.getIssueID())) {
+                    reassignTechnician(updatedReport); // เมธอดนี้มีการสั่งเซฟข้อมูลข้างในแล้ว
+                    return;
+                }
+                // กรณีที่ 2: Issue เหมือนเดิม แต่มีการ "เปลี่ยนช่าง" (Manual Assign)
+                else if (oldReport.getTechnicianID() != null
+                        && !oldReport.getTechnicianID().equals(updatedReport.getTechnicianID())) {
+
+                    // 2.1 ลบงานและลดคิวของ "ช่างคนเก่า"
+                    for (Members m : members) {
+                        if (m.getMemberID().equals(oldReport.getTechnicianID())) {
+                            if (m.getAssignedReports() != null) {
+                                m.getAssignedReports().removeIf(
+                                        ar -> String.valueOf(ar.getReportID()).equals(updatedReport.getReportID()));
+                            }
+                            m.setQueue(Math.max(0, m.getQueue() - 1));
+                            break;
+                        }
+                    }
+
+                    // 2.2 เพิ่มงานและคิวให้ "ช่างคนใหม่"
+                    for (Members m : members) {
+                        if (m.getMemberID().equals(updatedReport.getTechnicianID())) {
+                            m.setQueue(m.getQueue() + 1);
+                            if (m.getAssignedReports() == null) {
+                                m.setAssignedReports(new java.util.ArrayList<>());
+                            }
+                            // ใส่ Priority ของงาน (ในที่นี้ตั้ง Default ไว้ที่ 3
+                            // หรือคุณสามารถเขียนสูตรดึงค่า Priority มาใส่ใหม่ได้)
+                            m.getAssignedReports()
+                                    .add(new Members.AssignedReport(Integer.parseInt(updatedReport.getReportID()), 3));
+                            break;
+                        }
+                    }
+                    isMemberUpdated = true;
+                }
+
+                // อัปเดตข้อมูลลงในลิสต์ Report
+                reports.set(i, updatedReport);
                 break;
             }
         }
 
-        if (target == null)
-            return;
+        // เซฟไฟล์ Report ทับเสมอ
+        repo.saveAll(reports);
 
-        String oldTechID = target.getTechnicianID();
+        // ถ้ามีการแก้ไขช่าง ให้เซฟไฟล์ Members ด้วย
+        if (isMemberUpdated) {
+            saveMembersToJson(members);
+        }
+    }
 
+    public void reassignTechnician(Report report) {
+        List<Members> members = FetchMember.getAllMembers();
+        List<Report> reports = repo.getAll();
+
+        // ลบงานเก่า
         for (Members m : members) {
-            if (m.getMemberID().equals(oldTechID)) {
-
-                m.getAssignedReports().removeIf(ar -> String.valueOf(ar.getReportID()).equals(h.getReportID()));
-
+            if (m.getMemberID().equals(report.getTechnicianID())) {
+                if (m.getAssignedReports() != null) {
+                    m.getAssignedReports()
+                            .removeIf(ar -> String.valueOf(ar.getReportID()).equals(report.getReportID()));
+                }
                 m.setQueue(Math.max(0, m.getQueue() - 1));
                 break;
             }
         }
 
-        int days = h.getDaysToResolve();
-        int priority = calculateBasePriority(h.getIssueID(), days);
-        String requiredSkill = determineRequiredSkill(h.getIssueID());
-
+        // หาช่างใหม่
+        String requiredSkill = determineRequiredSkill(report.getIssueID());
         List<Members> technicians = members.stream()
-                .filter(m -> "Technician".equalsIgnoreCase(m.getRole()))
-                .toList();
+                .filter(m -> "TECHNICIAN".equalsIgnoreCase(m.getRole()))
+                .collect(Collectors.toList());
 
-        Members best = assignTechnician(technicians, requiredSkill, priority, days);
+        Members best = assignTechnician(technicians, requiredSkill, 3, report.getDaysToResolve());
 
-        if (best == null)
-            return;
+       if (best != null) {
+            report.setTechnicianID(best.getMemberID());
+            best.setQueue(best.getQueue() + 1);
+            if (best.getAssignedReports() == null)
+                best.setAssignedReports(new java.util.ArrayList<Members.AssignedReport>());
+            best.getAssignedReports().add(new Members.AssignedReport(Integer.parseInt(report.getReportID()), 3));
 
-        best.setQueue(best.getQueue() + 1);
-        best.getAssignedReports().add(
-                new Members.AssignedReport(
-                        Integer.parseInt(h.getReportID()),
-                        priority));
+            // แก้ไขอัปเดตเข้า list ก่อน save
+            for (int i = 0; i < reports.size(); i++) {
+                if (reports.get(i).getReportID().equals(report.getReportID())) {
+                    reports.set(i, report);
+                    break;
+                }
+            }
 
-        target.setTechnicianID(best.getMemberID());
-
-        saveMembersToJson(members);
-        repo.saveAll(reports);
+            repo.saveAll(reports);
+            saveMembersToJson(members);
+        }
+        
     }
 
+    // =====================check null?=============================
+    private void validateInput(String reporterName, String describe, String issueID, String eqID,
+            String eqName, Date reportedDate, Date deadline) throws Exception {
+        if (reporterName == null || reporterName.trim().isEmpty() ||
+                describe == null || describe.trim().isEmpty() ||
+                issueID == null || issueID.trim().isEmpty() ||
+                eqID == null || eqID.trim().isEmpty() ||
+                eqName == null || eqName.trim().isEmpty() ||
+                reportedDate == null || deadline == null) {
+            throw new Exception("Please fill all data fields correctly.");
+        }
+    }
+
+    private void saveMembersToJson(List<Members> members) {
+        String filePath = System.getProperty("user.dir") + "/ticket_system/src/main/resources/data/members.json";
+        File file = new File(filePath);
+
+        // สร้างโฟลเดอร์ทั้งหมดตาม Path ถ้ามันยังไม่มีอยู่
+        file.getParentFile().mkdirs();
+
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        try (FileWriter writer = new FileWriter(file)) {
+            gson.toJson(members, writer);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /// ===================== Delete ===========================//
     public void deleteIssue(String reportID) {
 
         List<Report> reports = repo.getAll();
+
         List<Members> members = FetchMember.getAllMembers();
 
         if (reports == null || reports.isEmpty())
+
             return;
 
         Report target = null;
 
         // หา report ที่จะลบ
+
         for (Report r : reports) {
+
             if (r.getReportID().equals(reportID)) {
+
                 target = r;
+
                 break;
+
             }
+
         }
 
         if (target == null)
+
             return;
 
         String technicianID = target.getTechnicianID();
 
         // update technician
+
         for (Members m : members) {
+
             if (m.getMemberID().equals(technicianID)) {
 
                 // ลบ report ออกจาก assignedReports
+
                 m.getAssignedReports().removeIf(ar -> String.valueOf(ar.getReportID()).equals(reportID));
 
                 // ลด queue
+
                 m.setQueue(Math.max(0, m.getQueue() - 1));
 
                 break;
+
             }
+
         }
 
         // ลบ report
+
         reports.removeIf(r -> r.getReportID().equals(reportID));
 
         repo.saveAll(reports);
+
         saveMembersToJson(members);
+
     }
-
-    public void updateIssue(Report h) {
-        List<Report> reports = repo.getAll();
-        boolean found = false;
-
-        for (int i = 0; i < reports.size(); i++) {
-            if (reports.get(i).getReportID().equals(h.getReportID())) {
-                Report old = reports.get(i);
-                String oldIssueID = old.getIssueID();
-
-                // อัปเดตค่าต่างๆ จาก h (ตัวที่ส่งมาจาก UI) ลงใน old (ตัวที่อยู่ใน List)
-                old.setIssueID(h.getIssueID());
-                old.setDeadline(h.getDeadline());
-                old.setEquipmentName(h.getEquipmentName()); // เพิ่มเติมเผื่อมีการแก้ไขชื่ออุปกรณ์
-                old.setIssueReported(h.getIssueReported());
-                old.setEquipmentID(h.getEquipmentID());
-                old.setStatus(h.getStatus());// อัปเดตรายละเอียดปัญหา
-
-                try {
-                    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-                    Date deadline = sdf.parse(h.getDeadline());
-                    Date reported = sdf.parse(old.getReportedDate());
-                    long diff = Math.abs(deadline.getTime() - reported.getTime());
-                    int days = (int) TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
-                    old.setDaysToResolve(days);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-
-                // ตรวจสอบว่าถ้า IssueID เปลี่ยน ต้องคำนวณช่างใหม่ (Reassign)
-                if (!oldIssueID.equals(h.getIssueID())) {
-                    reassignTechnician(old);
-                    // หมายเหตุ: ใน reassignTechnician มีการ saveAll อยู่แล้ว
-                    // แต่ควรย้ายมา save ทีเดียวที่ท้าย method นี้
-                }
-
-                found = true;
-                break;
-            }
-        }
-
-        if (found) {
-            repo.saveAll(reports);
-            System.out.println("Updated successfully: " + h.getReportID());
-        }
-    }
-
-    public void changeStatus(Report report, String newStatus) throws Exception {
-        IssueService newState = new IssueService();
-        Report reports = new Report();
-        reports.setStatus(newStatus);
-        newState.updateIssue(report);
-    }
-
 }
