@@ -92,6 +92,7 @@ public class Members {
         this.role = role;
     }
 
+    //for Technicain page
     public static class AssignedReport {
         private int reportID;
         private int priority;

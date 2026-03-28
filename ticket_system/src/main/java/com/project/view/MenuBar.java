@@ -65,7 +65,7 @@ public class MenuBar extends JMenuBar {
                     CheckLogIn.clear();
                     controller.resetTechnicianPage();
                     controller.showLoginPage();
-                    controller.updateUser();
+                    controller.updatePageUser();
                     controller.updatePageUser();
                     controller.refreshBtnLogInOut();
                 }

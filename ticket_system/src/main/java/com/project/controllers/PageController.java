@@ -117,7 +117,7 @@ public class PageController {
             rootPanel.add(technicianPage, "TECHNICIAN_PAGE");
         }
         else{
-            updateUser();
+           updatePageUser();
             technicianPage.refreshTable();
         }
 
@@ -146,16 +146,6 @@ public class PageController {
 
 
     private JLabel profile = new JLabel();
-
-    public void updateUser() {
-        Members user = CheckLogIn.getCurrentUser();
-
-        if (user != null) {
-            profile.setText(user.getName());
-        } else {
-            profile.setText("");
-        }
-    }
    
 
     public JLabel getProfile() {

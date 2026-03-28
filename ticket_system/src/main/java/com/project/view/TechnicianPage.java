@@ -3,8 +3,11 @@ package com.project.view;
 import com.project.controllers.PageController;
 import com.project.controllers.updateReportStatus;
 import com.project.controllers.CheckLogIn;
+import com.project.model.IssueCategory;
+import com.project.model.IssueType;
 import com.project.model.Members;
 import com.project.model.Report;
+import com.project.repository.FetchIssueType;
 import com.project.repository.JsonReportRepository;
 
 import java.util.List;
@@ -68,7 +71,6 @@ public class TechnicianPage extends JPanel {
         txtReportID.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(220, 220, 220), 1, true),
                 new EmptyBorder(2, 8, 2, 8)));
-        
 
         JPanel topl = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 10));
         topl.setBackground(Color.WHITE);
@@ -113,7 +115,7 @@ public class TechnicianPage extends JPanel {
         topl.add(btnShowResolved);
         btnShowResolved.addActionListener(e -> showResolvedHistory());
 
-        //===============================================/////////
+        // ===============================================/////////
         topr.add(controller.getProfile());
 
         GridBagConstraints left = new GridBagConstraints();
@@ -161,7 +163,21 @@ public class TechnicianPage extends JPanel {
         LeftPanel.setLayout(new BoxLayout(LeftPanel, BoxLayout.Y_AXIS));
         LeftPanel.setBackground(Color.WHITE);
         LeftPanel.setBorder(new EmptyBorder(0, 0, 0, 12));
-        LeftPanel.add(infoRow("Resolve Before:", String.valueOf(h.getDeadline())));
+        
+         //========================= Add collor for Date field
+        int days = h.getDaysToResolve();
+         Color dayColor = new Color(0,0,0) ;
+        if(h.getStatus().equals("Inprocess")){
+            dayColor = (days <= 2) ? Color.RED 
+               : (days <= 5) ? new Color(204, 153, 0) 
+               : new Color(0, 153, 0);
+        }
+        
+
+        LeftPanel.add(infoRow("Resolve Before:", String.valueOf(h.getDeadline()), dayColor));
+        LeftPanel.add(infoRow("Days to Resolve:", String.valueOf(days), dayColor));
+
+        //=========================
         LeftPanel.add(Box.createVerticalStrut(4));
         LeftPanel.add(infoRow("Reported Date:", h.getReportedDate()));
         LeftPanel.add(Box.createVerticalStrut(4));
@@ -171,7 +187,29 @@ public class TechnicianPage extends JPanel {
         LeftPanel.add(Box.createVerticalStrut(4));
         LeftPanel.add(infoRow("Equipment:", h.getEquipmentName()));
         LeftPanel.add(Box.createVerticalStrut(4));
-        LeftPanel.add(infoRow("Issue ID:", h.getIssueID()));
+
+        String issueID = h.getIssueID();
+        String issueTypeName = "", type = "";
+
+        List<IssueCategory> allIssueType = FetchIssueType.getIssueTypes();
+
+        outerLoop: for (int i = 0; i < allIssueType.size(); i++) {
+
+            List<IssueType> details = allIssueType.get(i).getIssueTypes();
+
+            for (int j = 0; j < details.size(); j++) {
+                if (details.get(j).getIssueTypeID().equals(issueID)) {
+
+                    type = allIssueType.get(i).getType();
+                    issueTypeName = details.get(j).getIssueTypeName();
+                    break outerLoop;
+
+                }
+            }
+        }
+
+        LeftPanel.add(infoRow("Issue ID:", issueID + " : " + type + " " + issueTypeName));
+
         LeftPanel.add(Box.createVerticalStrut(4));
         LeftPanel.add(infoRow("Issue:", h.getIssueReported()));
         LeftPanel.add(Box.createVerticalStrut(4));
@@ -179,7 +217,9 @@ public class TechnicianPage extends JPanel {
         LeftPanel.add(Box.createVerticalStrut(4));
         LeftPanel.add(infoRow("Technician:", techName));
         LeftPanel.add(Box.createVerticalStrut(4));
-        LeftPanel.add(infoRow("Days to Resolve:", String.valueOf(h.getDaysToResolve())));
+
+       
+
         LeftPanel.add(Box.createVerticalStrut(4));
 
         reportcard.add(LeftPanel, BorderLayout.CENTER);
@@ -215,26 +255,25 @@ public class TechnicianPage extends JPanel {
         /////////////////////////////////////////////
         btnP.addActionListener(e -> {
             try {
-            int confirmI = JOptionPane.showConfirmDialog(
-                    null,
-                    "Change Status?",
-                    "Status",
-                    JOptionPane.OK_CANCEL_OPTION);
+                int confirmI = JOptionPane.showConfirmDialog(
+                        null,
+                        "Change Status?",
+                        "Status",
+                        JOptionPane.OK_CANCEL_OPTION);
 
-            if (confirmI == JOptionPane.OK_OPTION) {
-              statusService.updateReportStatus(h, "Inprocess");
-                
-                System.out.println("Status was change to Inprocess State ID: " + h.getReportID());
+                if (confirmI == JOptionPane.OK_OPTION) {
+                    statusService.updateReportStatus(h, "Inprocess");
 
-                JOptionPane.showMessageDialog(null,
-                        "Marked Job ID " + h.getReportID() + " as Inprocess!",
-                        "Success",
-                        JOptionPane.INFORMATION_MESSAGE);
+                    System.out.println("Status was change to Inprocess State ID: " + h.getReportID());
 
-                showAllHistory();
-            }
-        }
-             catch (Exception ex) {
+                    JOptionPane.showMessageDialog(null,
+                            "Marked Job ID " + h.getReportID() + " as Inprocess!",
+                            "Success",
+                            JOptionPane.INFORMATION_MESSAGE);
+
+                    showAllHistory();
+                }
+            } catch (Exception ex) {
                 ex.printStackTrace();
 
                 JOptionPane.showMessageDialog(null,
@@ -258,25 +297,25 @@ public class TechnicianPage extends JPanel {
         // btnDone.addActionListener(e -> change status);
         // ==================================================//
         btnDone.addActionListener(e -> {
-             try {
+            try {
                 int confirmR = JOptionPane.showConfirmDialog(
-                    null,
-                    "Change Status?",
-                    "Status",
-                    JOptionPane.OK_CANCEL_OPTION);
+                        null,
+                        "Change Status?",
+                        "Status",
+                        JOptionPane.OK_CANCEL_OPTION);
 
-            if (confirmR == JOptionPane.OK_OPTION) {
-              statusService.updateReportStatus(h, "Resolved");
-                
-                System.out.println("Status was change to Resolved State ID: " + h.getReportID());
+                if (confirmR == JOptionPane.OK_OPTION) {
+                    statusService.updateReportStatus(h, "Resolved");
 
-                JOptionPane.showMessageDialog(null,
-                        "Marked Job ID " + h.getReportID() + " as Resolved!",
-                        "Success",
-                        JOptionPane.INFORMATION_MESSAGE);
+                    System.out.println("Status was change to Resolved State ID: " + h.getReportID());
 
-                showAllHistory();
-            }
+                    JOptionPane.showMessageDialog(null,
+                            "Marked Job ID " + h.getReportID() + " as Resolved!",
+                            "Success",
+                            JOptionPane.INFORMATION_MESSAGE);
+
+                    showAllHistory();
+                }
             } catch (Exception ex) {
                 ex.printStackTrace();
 
@@ -287,7 +326,6 @@ public class TechnicianPage extends JPanel {
 
             }
         });
-
 
         JPanel bottomRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
         bottomRight.setBackground(Color.WHITE);
@@ -324,6 +362,29 @@ public class TechnicianPage extends JPanel {
         row.add(val);
         return row;
     }
+
+    //====================== for deadline ================
+    // เมธอด infoRow แบบพิเศษสำหรับเปลี่ยนสีตัวเลข (รับ Color เพิ่มมา 1 ตัว)
+    private JPanel infoRow(String label, String value, Color valueColor) {
+        JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
+        row.setBackground(Color.WHITE);
+        row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 20));
+
+        JLabel lbl = new JLabel(label);
+        lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        lbl.setForeground(new Color(110, 110, 110));
+        lbl.setPreferredSize(new Dimension(95, 18));
+
+        JLabel val = new JLabel(value != null ? value : "-");
+        val.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        
+        val.setForeground(valueColor); 
+
+        row.add(lbl);
+        row.add(val);
+        return row;
+    }
+    // =========================================
 
     // ===== SEARCH =====
     private void searchHistory() {
@@ -362,7 +423,6 @@ public class TechnicianPage extends JPanel {
 
         listPanel.removeAll();
 
-      
         // 4. ดึง Report, กรองเฉพาะงานตัวเอง, และเริ่มจัดเรียง (Sort)
         List<Report> myQueue = repo.getAll().stream()
                 // กรองเฉพาะงานของฉัน
@@ -407,7 +467,6 @@ public class TechnicianPage extends JPanel {
 
         listPanel.removeAll();
 
-      
         // 4. ดึง Report, กรองเฉพาะงานตัวเอง, และเริ่มจัดเรียง (Sort)
         List<Report> myQueue = repo.getAll().stream()
                 // กรองเฉพาะงานของฉัน
@@ -445,7 +504,7 @@ public class TechnicianPage extends JPanel {
                 }
             }
         }
-        
+
         revalidate();
         repaint();
         showAllHistory();

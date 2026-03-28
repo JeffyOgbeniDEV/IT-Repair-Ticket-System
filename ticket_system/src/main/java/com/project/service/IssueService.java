@@ -76,7 +76,7 @@ public class IssueService {
         newReport.setDaysToResolve(daysToResolve);
         newReport.setTechnicianID(bestTechnician.getMemberID());
         newReport.setReporterName(reporterName);
-        newReport.setStatus("In process");
+        newReport.setStatus("Inprocess");
 
         bestTechnician.setQueue(bestTechnician.getQueue() + 1);
         // ถ้ายังไม่มี value assign report สร้าง key: value ใหม่
@@ -279,7 +279,7 @@ public class IssueService {
 
         Members best = assignTechnician(technicians, requiredSkill, 3, report.getDaysToResolve());
 
-       if (best != null) {
+        if (best != null) {
             report.setTechnicianID(best.getMemberID());
             best.setQueue(best.getQueue() + 1);
             if (best.getAssignedReports() == null)
@@ -297,7 +297,7 @@ public class IssueService {
             repo.saveAll(reports);
             saveMembersToJson(members);
         }
-        
+
     }
 
     // =====================check null?=============================

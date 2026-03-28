@@ -143,7 +143,7 @@ public class LoginPage extends JPanel {
                 if (user.getRole().equals("TECHNICIAN")) {
                     controller.showTechnicianPage();
                 } else {
-                    controller.updateUser();
+                    controller.updatePageUser();
                     controller.showHistoryPage();
                 }
                 controller.refreshBtnLogInOut();
