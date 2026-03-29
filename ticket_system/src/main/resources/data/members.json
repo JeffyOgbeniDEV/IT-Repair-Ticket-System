@@ -4,11 +4,20 @@
     "name": "MR.Suksan Jandee",
     "skill": "Electrical",
     "level": "Expert",
-    "queue": 0,
+    "queue": 2,
     "username": "suksan",
     "password": "swrt1234",
     "role": "TECHNICIAN",
-    "assignedReports": []
+    "assignedReports": [
+      {
+        "reportID": 4,
+        "priority": 3
+      },
+      {
+        "reportID": 5,
+        "priority": 1
+      }
+    ]
   },
   {
     "memberID": "002",
@@ -23,16 +32,21 @@
     "name": "MR.Worawut Thongdee",
     "skill": "Hardware Repair",
     "level": "Beginner",
-    "queue": 0,
+    "queue": 1,
     "username": "worawut",
     "password": "wt1234",
     "role": "TECHNICIAN",
-    "assignedReports": []
+    "assignedReports": [
+      {
+        "reportID": 3,
+        "priority": 1
+      }
+    ]
   },
   {
     "memberID": "005",
     "name": "MS.Siriwan Network",
-    "skill": "Software",
+    "skill": "Network",
     "level": "Intermediate",
     "queue": 0,
     "username": "siriwan",
@@ -45,11 +59,16 @@
     "name": "MR.Chatchai System",
     "skill": "Network",
     "level": "Expert",
-    "queue": 0,
+    "queue": 1,
     "username": "chatchai",
     "password": "password123",
     "role": "TECHNICIAN",
-    "assignedReports": []
+    "assignedReports": [
+      {
+        "reportID": 1,
+        "priority": 3
+      }
+    ]
   },
   {
     "memberID": "007",
@@ -67,10 +86,15 @@
     "name": "MS.Kanya Hardware",
     "skill": "Hardware Repair",
     "level": "Intermediate",
-    "queue": 0,
+    "queue": 1,
     "username": "kanya",
     "password": "password123",
     "role": "TECHNICIAN",
-    "assignedReports": []
+    "assignedReports": [
+      {
+        "reportID": 2,
+        "priority": 3
+      }
+    ]
   }
 ]

@@ -195,7 +195,6 @@ public class IssueService {
         return bestTech;
     }
 
-    // --- ปรับปรุง Method อื่นๆ ให้ Clean ขึ้น ---
 
     public void updateIssue(Report updatedReport) {
         List<Report> reports = repo.getAll();
@@ -237,7 +236,6 @@ public class IssueService {
                                 m.setAssignedReports(new java.util.ArrayList<>());
                             }
                             // ใส่ Priority ของงาน (ในที่นี้ตั้ง Default ไว้ที่ 3
-                            // หรือคุณสามารถเขียนสูตรดึงค่า Priority มาใส่ใหม่ได้)
                             m.getAssignedReports()
                                     .add(new Members.AssignedReport(Integer.parseInt(updatedReport.getReportID()), 3));
                             break;
