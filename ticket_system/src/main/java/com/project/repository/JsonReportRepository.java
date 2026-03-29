@@ -36,8 +36,8 @@ public class JsonReportRepository implements ReportRepository {
         }
 
         try (FileReader reader = new FileReader(file)) {
-            Type listType = new TypeToken<List<Report>>(){}.getType();
-            List<Report> list = gson.fromJson(reader, listType);
+            Type listType = new TypeToken<List<Report>>(){}.getType(); //json array -> LIST 1. สร้าง Type ขึ้นมาเพื่อบอกว่าเราต้องการ List<Report>
+            List<Report> list = gson.fromJson(reader, listType); //2. สั่ง Gson แปลง JSON โดยอ้างอิงจาก Type ที่เราสร้างไว้
             return list != null ? list : new ArrayList<>();
         } catch (IOException e) {
             e.printStackTrace();
@@ -45,7 +45,6 @@ public class JsonReportRepository implements ReportRepository {
         }
     }
 
-    // แทน saveReportToHistory()
     @Override
     public void save(Report report) {
         List<Report> list = getAll();
@@ -65,8 +64,8 @@ public class JsonReportRepository implements ReportRepository {
 
     @Override
     public Report findById(String id) {
-        return getAll().stream()
-                .filter(r -> r.getReportID().equals(id))
+        return getAll().stream() //foreach 
+                .filter(r -> r.getReportID().equals(id))// map
                 .findFirst()
                 .orElse(null);
     }
@@ -80,6 +79,7 @@ public class JsonReportRepository implements ReportRepository {
 
     @Override
     public String generateNewId() {
+        // find Max ID then + 1
         List<Report> reports = getAll();
 
         if (reports == null || reports.isEmpty()) {

@@ -296,6 +296,7 @@ public class InputGUI extends JPanel {
                 deadlineInput.setDate(null);
                 TDescription.setText("");
             
+                controller.showHistoryPage();
 
                 
             } catch (Exception ex) {

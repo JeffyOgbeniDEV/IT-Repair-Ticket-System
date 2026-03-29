@@ -273,7 +273,7 @@ public class TechnicianPage extends JPanel {
                         JOptionPane.OK_CANCEL_OPTION);
 
                 if (confirmI == JOptionPane.OK_OPTION) {
-                    statusService.updateReportStatus(h, "Inprocess");
+                    statusService.updateReportStatus(h, "Inprocess",myTechID);
 
                     System.out.println("Status was change to Inprocess State ID: " + h.getReportID());
 
@@ -317,7 +317,7 @@ public class TechnicianPage extends JPanel {
                         JOptionPane.OK_CANCEL_OPTION);
 
                 if (confirmR == JOptionPane.OK_OPTION) {
-                    statusService.updateReportStatus(h, "Resolved");
+                    statusService.updateReportStatus(h, "Resolved",myTechID);
 
                     System.out.println("Status was change to Resolved State ID: " + h.getReportID());
 
@@ -342,9 +342,11 @@ public class TechnicianPage extends JPanel {
         JPanel bottomRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
         bottomRight.setBackground(Color.WHITE);
 
+        //////////////////////
         if (showbtn) {
-            bottomRight.add(btnP);
             bottomRight.add(btnDone);
+        }else{
+            bottomRight.add(btnP);
         }
 
         rightPanel.add(topRight, BorderLayout.NORTH);
