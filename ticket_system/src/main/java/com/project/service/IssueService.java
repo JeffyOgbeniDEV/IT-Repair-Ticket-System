@@ -201,6 +201,7 @@ public class IssueService {
         List<Members> members = FetchMember.getAllMembers();
         boolean isMemberUpdated = false;
 
+        
         for (int i = 0; i < reports.size(); i++) {
             Report oldReport = reports.get(i);
 

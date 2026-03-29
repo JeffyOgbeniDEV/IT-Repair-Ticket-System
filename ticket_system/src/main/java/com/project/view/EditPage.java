@@ -220,9 +220,18 @@ public class EditPage extends JPanel {
     try {
         Date deadline = deadlineInput.getDate();
 
+        if (lblEquipment.getText() == null || lblEquipment.getText().trim().isEmpty() ||
+                issues.getText() == null || issues.getText().trim().isEmpty() ||
+                currentHistory.getIssueID() == null || currentHistory.getIssueID().trim().isEmpty() ||
+                lblEquipmentID.getText() == null || lblEquipmentID.getText().trim().isEmpty() ||
+                lblName.getText() == null || lblName.getText().trim().isEmpty() ||
+               deadline == null) {
+            throw new Exception("Please fill all data fields correctly."); 
+        }
+
         // 1. Validate ข้อมูลพื้นฐาน
-        if (deadline == null) {
-            JOptionPane.showMessageDialog(this, "Please select a deadline.");
+        if(deadline.before(new Date())){
+            JOptionPane.showMessageDialog(this, "Deadline cannot be in the past.");
             return;
         }
 
