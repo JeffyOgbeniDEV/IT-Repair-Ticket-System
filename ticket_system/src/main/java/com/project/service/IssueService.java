@@ -18,6 +18,7 @@ import java.util.stream.Collectors;
 
 public class IssueService {
 
+    private static final double BEGINNER_TRAINING_BONUS = 10.0;
     // ===========Set weight score=====================//
     private static final double WEIGHT_SKILL_MATCH = 0.4;
     private static final double WEIGHT_LEVEL = 0.3;
@@ -131,7 +132,7 @@ public class IssueService {
         if (issueID.startsWith("1-"))
             return "Hardware Repair";
         if (issueID.startsWith("2-"))
-            return "Software";
+            return "Network";
         if (issueID.startsWith("3-"))
             return "Electrical";
         return "Hardware Repair";
@@ -165,7 +166,7 @@ public class IssueService {
                 }
             }
 
-            int currentWorkload = 0;
+            int currentWorkload = priority + tech.getQueue();
             if (tech.getAssignedReports() != null) {
                 for (Members.AssignedReport ar : tech.getAssignedReports()) {
                     currentWorkload += ar.getPriority();
@@ -180,6 +181,11 @@ public class IssueService {
 
             if (priority >= 4)
                 totalScore += (levelScore * 0.2);
+
+            if (priority <= 2 && tech.getLevel() != null &&
+                    tech.getLevel().equalsIgnoreCase("beginner")) {
+                totalScore += BEGINNER_TRAINING_BONUS;
+            }
 
             if (totalScore > highestScore) {
                 highestScore = totalScore;
@@ -266,7 +272,8 @@ public class IssueService {
                 if (m.getMemberID().equals(oldTechnicianID)) {
                     // ลบงานออกจากลิสต์
                     if (m.getAssignedReports() != null) {
-                        m.getAssignedReports().removeIf(ar -> String.valueOf(ar.getReportID()).equals(report.getReportID()));
+                        m.getAssignedReports()
+                                .removeIf(ar -> String.valueOf(ar.getReportID()).equals(report.getReportID()));
                     }
                     // ลดคิว
                     m.setQueue(Math.max(0, m.getQueue() - 1));
@@ -281,20 +288,22 @@ public class IssueService {
                 .filter(m -> "TECHNICIAN".equalsIgnoreCase(m.getRole()))
                 .collect(Collectors.toList());
 
-        // คำนวณ Priority ใหม่ เผื่อว่าวันเวลาเปลี่ยน (ถ้าใน Report มีเก็บ Priority ไว้ ควรใช้ค่านั้น แต่ถ้าไม่มีก็คำนวณใหม่)
+        // คำนวณ Priority ใหม่ เผื่อว่าวันเวลาเปลี่ยน (ถ้าใน Report มีเก็บ Priority ไว้
+        // ควรใช้ค่านั้น แต่ถ้าไม่มีก็คำนวณใหม่)
         int priority = calculateBasePriority(getImpactFromIssueID(report.getIssueID()), report.getDaysToResolve());
-        
+
         Members bestNewTech = assignTechnician(technicians, requiredSkill, priority, report.getDaysToResolve());
 
         if (bestNewTech != null) {
             // 3. อัปเดตข้อมูลช่างคนใหม่และ Report
             report.setTechnicianID(bestNewTech.getMemberID()); // เปลี่ยนช่างใน Report
-            bestNewTech.setQueue(bestNewTech.getQueue() + 1);  // เพิ่มคิว
-            
+            bestNewTech.setQueue(bestNewTech.getQueue() + 1); // เพิ่มคิว
+
             if (bestNewTech.getAssignedReports() == null) {
                 bestNewTech.setAssignedReports(new java.util.ArrayList<Members.AssignedReport>());
             }
-            bestNewTech.getAssignedReports().add(new Members.AssignedReport(Integer.parseInt(report.getReportID()), priority));
+            bestNewTech.getAssignedReports()
+                    .add(new Members.AssignedReport(Integer.parseInt(report.getReportID()), priority));
 
             // 4. แก้ไข Report ในลิสต์กลางก่อน Save
             for (int i = 0; i < reports.size(); i++) {

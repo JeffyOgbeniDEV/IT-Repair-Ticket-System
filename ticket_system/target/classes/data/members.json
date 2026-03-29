@@ -4,24 +4,11 @@
     "name": "MR.Suksan Jandee",
     "skill": "Electrical",
     "level": "Expert",
-    "queue": 1,
+    "queue": 0,
     "username": "suksan",
     "password": "swrt1234",
     "role": "TECHNICIAN",
-    "assignedReports": [
-      {
-        "reportID": 1,
-        "priority": 3
-      },
-      {
-        "reportID": 2,
-        "priority": 3
-      },
-      {
-        "reportID": 3,
-        "priority": 1
-      }
-    ]
+    "assignedReports": []
   },
   {
     "memberID": "002",
@@ -47,20 +34,11 @@
     "name": "MS.Siriwan Network",
     "skill": "Software",
     "level": "Intermediate",
-    "queue": 1,
+    "queue": 0,
     "username": "siriwan",
     "password": "password123",
     "role": "TECHNICIAN",
-    "assignedReports": [
-      {
-        "reportID": 4,
-        "priority": 5
-      },
-      {
-        "reportID": 6,
-        "priority": 2
-      }
-    ]
+    "assignedReports": []
   },
   {
     "memberID": "006",
@@ -93,11 +71,6 @@
     "username": "kanya",
     "password": "password123",
     "role": "TECHNICIAN",
-    "assignedReports": [
-      {
-        "reportID": 5,
-        "priority": 3
-      }
-    ]
+    "assignedReports": []
   }
 ]
