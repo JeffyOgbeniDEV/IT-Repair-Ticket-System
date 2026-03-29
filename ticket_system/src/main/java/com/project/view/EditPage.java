@@ -85,17 +85,11 @@ public class EditPage extends JPanel {
 
 
         // ===== COMBOS =====
-        JComboBox<String> issueType = new JComboBox<>();
-        issueType.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        issueType.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        issueType.setPreferredSize(new Dimension(240, 32));
-        issueType.setBackground(Color.WHITE);
-
-        JComboBox<String> issueDetail = new JComboBox<>();
-        issueDetail.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        issueDetail.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        issueDetail.setPreferredSize(new Dimension(240, 32));
-        issueDetail.setBackground(Color.WHITE);
+         for (JComboBox<String> combo : new JComboBox[] { issueType, issueDetail }) {
+            combo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            combo.setPreferredSize(new Dimension(240, 32));
+            combo.setBackground(Color.WHITE);
+        }
 
         card.add(fieldLabel("Issue Type"));
         card.add(issueType);

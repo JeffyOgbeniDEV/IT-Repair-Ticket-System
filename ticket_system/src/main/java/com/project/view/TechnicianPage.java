@@ -1,7 +1,7 @@
 package com.project.view;
 
 import com.project.controllers.PageController;
-import com.project.controllers.UpdateReportStatus;
+import com.project.controllers.updateReportStatus;
 import com.project.controllers.CheckLogIn;
 import com.project.model.IssueCategory;
 import com.project.model.IssueType;
@@ -31,7 +31,7 @@ public class TechnicianPage extends JPanel {
     private String myTechID;
     private String techName;
     private Map<String, Integer> priorityMap = new HashMap<>();
-    private UpdateReportStatus statusService = new UpdateReportStatus();
+    private updateReportStatus statusService = new updateReportStatus();
 
     public TechnicianPage(PageController controller) {
         this.controller = controller;
