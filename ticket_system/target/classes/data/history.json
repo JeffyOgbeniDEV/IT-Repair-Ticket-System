@@ -6,7 +6,7 @@
     "issueReported": "lag",
     "issueID": "3-1",
     "reportedDate": "2026-03-27",
-    "deadline": "2026-03-31",
+    "deadline": "2026-04-09",
     "daysToResolve": 3,
     "technicianID": "001",
     "reporterName": "A\t\t",
@@ -36,6 +36,45 @@
     "daysToResolve": 16,
     "technicianID": "001",
     "reporterName": "tuyuhgh\t",
+    "status": "Inprocess"
+  },
+  {
+    "reportID": "4",
+    "eQuipmentID": "SV589",
+    "equipmentName": "SERVER ",
+    "issueReported": "fg",
+    "issueID": "2-2",
+    "reportedDate": "2026-03-29",
+    "deadline": "2026-03-31",
+    "daysToResolve": 1,
+    "technicianID": "005",
+    "reporterName": "TU",
+    "status": "Resolved"
+  },
+  {
+    "reportID": "5",
+    "eQuipmentID": "ff",
+    "equipmentName": "y",
+    "issueReported": "d",
+    "issueID": "1-2",
+    "reportedDate": "2026-03-29",
+    "deadline": "2026-03-31",
+    "daysToResolve": 1,
+    "technicianID": "008",
+    "reporterName": "er",
+    "status": "Resolved"
+  },
+  {
+    "reportID": "6",
+    "eQuipmentID": "rtrt",
+    "equipmentName": "rtr",
+    "issueReported": "g",
+    "issueID": "2-3",
+    "reportedDate": "2026-03-29",
+    "deadline": "2026-04-09",
+    "daysToResolve": 10,
+    "technicianID": "005",
+    "reporterName": "rtrtr",
     "status": "Inprocess"
   }
 ]

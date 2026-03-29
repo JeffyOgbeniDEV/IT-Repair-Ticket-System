@@ -259,34 +259,44 @@ public class IssueService {
         List<Members> members = FetchMember.getAllMembers();
         List<Report> reports = repo.getAll();
 
-        // ลบงานเก่า
-        for (Members m : members) {
-            if (m.getMemberID().equals(report.getTechnicianID())) {
-                if (m.getAssignedReports() != null) {
-                    m.getAssignedReports()
-                            .removeIf(ar -> String.valueOf(ar.getReportID()).equals(report.getReportID()));
+        // 1. จัดการ "ช่างคนเก่า"
+        String oldTechnicianID = report.getTechnicianID();
+        if (oldTechnicianID != null && !oldTechnicianID.trim().isEmpty()) {
+            for (Members m : members) {
+                if (m.getMemberID().equals(oldTechnicianID)) {
+                    // ลบงานออกจากลิสต์
+                    if (m.getAssignedReports() != null) {
+                        m.getAssignedReports().removeIf(ar -> String.valueOf(ar.getReportID()).equals(report.getReportID()));
+                    }
+                    // ลดคิว
+                    m.setQueue(Math.max(0, m.getQueue() - 1));
+                    break; // เจอแล้ว หยุดหา
                 }
-                m.setQueue(Math.max(0, m.getQueue() - 1));
-                break;
             }
         }
 
-        // หาช่างใหม่
+        // 2. หา "ช่างคนใหม่"
         String requiredSkill = determineRequiredSkill(report.getIssueID());
         List<Members> technicians = members.stream()
                 .filter(m -> "TECHNICIAN".equalsIgnoreCase(m.getRole()))
                 .collect(Collectors.toList());
 
-        Members best = assignTechnician(technicians, requiredSkill, 3, report.getDaysToResolve());
+        // คำนวณ Priority ใหม่ เผื่อว่าวันเวลาเปลี่ยน (ถ้าใน Report มีเก็บ Priority ไว้ ควรใช้ค่านั้น แต่ถ้าไม่มีก็คำนวณใหม่)
+        int priority = calculateBasePriority(getImpactFromIssueID(report.getIssueID()), report.getDaysToResolve());
+        
+        Members bestNewTech = assignTechnician(technicians, requiredSkill, priority, report.getDaysToResolve());
 
-        if (best != null) {
-            report.setTechnicianID(best.getMemberID());
-            best.setQueue(best.getQueue() + 1);
-            if (best.getAssignedReports() == null)
-                best.setAssignedReports(new java.util.ArrayList<Members.AssignedReport>());
-            best.getAssignedReports().add(new Members.AssignedReport(Integer.parseInt(report.getReportID()), 3));
+        if (bestNewTech != null) {
+            // 3. อัปเดตข้อมูลช่างคนใหม่และ Report
+            report.setTechnicianID(bestNewTech.getMemberID()); // เปลี่ยนช่างใน Report
+            bestNewTech.setQueue(bestNewTech.getQueue() + 1);  // เพิ่มคิว
+            
+            if (bestNewTech.getAssignedReports() == null) {
+                bestNewTech.setAssignedReports(new java.util.ArrayList<Members.AssignedReport>());
+            }
+            bestNewTech.getAssignedReports().add(new Members.AssignedReport(Integer.parseInt(report.getReportID()), priority));
 
-            // แก้ไขอัปเดตเข้า list ก่อน save
+            // 4. แก้ไข Report ในลิสต์กลางก่อน Save
             for (int i = 0; i < reports.size(); i++) {
                 if (reports.get(i).getReportID().equals(report.getReportID())) {
                     reports.set(i, report);
@@ -294,10 +304,12 @@ public class IssueService {
                 }
             }
 
+            // 5. บันทึกลงไฟล์
             repo.saveAll(reports);
             saveMembersToJson(members);
+        } else {
+            System.err.println("Warning: Cannot find new technician for reassigning report ID " + report.getReportID());
         }
-
     }
 
     // =====================check null?=============================
