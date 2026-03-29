@@ -87,6 +87,10 @@ public class PageController {
             JOptionPane.showMessageDialog(null, "No user is currently logged in.");
             return;
         }
+        else if (!CheckLogIn.getCurrentUser().getRole().equals("ADMIN")) {
+            JOptionPane.showMessageDialog(null, "You do not have permission to access the Main Page.");
+            return;
+        }
         CardLayout layout = (CardLayout) (rootPanel.getLayout());
         layout.show(rootPanel, "MAIN_PAGE");
     }
