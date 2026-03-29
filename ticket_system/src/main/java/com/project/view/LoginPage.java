@@ -58,7 +58,7 @@ public class LoginPage extends JPanel {
 
         Bottom.setPreferredSize(new Dimension(900, 100));
         // Locked Center Panel Size and position
-        Dimension d = new Dimension(268, 230);
+        Dimension d = new Dimension(268, 200);
         Center.setPreferredSize(d);
         Center.setMaximumSize(d);
         Center.setMinimumSize(d);
@@ -120,7 +120,7 @@ public class LoginPage extends JPanel {
         Center.add(passwordInput);
         Center.add(space1);
         Center.add(submitButton);
-        Center.add(mainButton);
+        //Center.add(mainButton);
         Center.revalidate();
         Center.repaint();
         // center add components

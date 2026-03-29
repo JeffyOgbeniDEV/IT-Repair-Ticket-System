@@ -47,7 +47,13 @@ public class MenuBar extends JMenuBar {
         loginPage.setOpaque(true);
 
         loginPage.addActionListener(e -> controller.showLoginPage());
-        mainPage.addActionListener(e -> controller.showMainPage());
+        mainPage.addActionListener(e -> {
+            if (!CheckLogIn.getCurrentUser().getRole().equals("ADMIN")) {
+                JOptionPane.showMessageDialog(null, "You do not have permission to access the Main Page.");
+            } else {
+                controller.showMainPage();
+            }
+        });
         historyPage.addActionListener(e -> controller.showHistoryPage());
         technicianPage.addActionListener(e -> controller.showTechnicianPage());
 

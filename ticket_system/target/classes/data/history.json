@@ -37,5 +37,31 @@
     "technicianID": "001",
     "reporterName": "tuyuhgh\t",
     "status": "Inprocess"
+  },
+  {
+    "reportID": "4",
+    "eQuipmentID": "eq2341",
+    "equipmentName": "computer 3-1",
+    "issueReported": "power button not turning it on.",
+    "issueID": "1-1",
+    "reportedDate": "2026-03-29",
+    "deadline": "2026-04-08",
+    "daysToResolve": 9,
+    "technicianID": "008",
+    "reporterName": "suk",
+    "status": "On Hold"
+  },
+  {
+    "reportID": "5",
+    "eQuipmentID": "112321eq",
+    "equipmentName": "printer",
+    "issueReported": "not working",
+    "issueID": "3-1",
+    "reportedDate": "2026-03-29",
+    "deadline": "2026-05-19",
+    "daysToResolve": 50,
+    "technicianID": "001",
+    "reporterName": "john\t",
+    "status": "On Hold"
   }
 ]

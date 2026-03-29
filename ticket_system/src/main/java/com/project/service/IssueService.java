@@ -76,7 +76,7 @@ public class IssueService {
         newReport.setDaysToResolve(daysToResolve);
         newReport.setTechnicianID(bestTechnician.getMemberID());
         newReport.setReporterName(reporterName);
-        newReport.setStatus("Inprocess");
+        newReport.setStatus("On Hold");
 
         bestTechnician.setQueue(bestTechnician.getQueue() + 1);
         // ถ้ายังไม่มี value assign report สร้าง key: value ใหม่

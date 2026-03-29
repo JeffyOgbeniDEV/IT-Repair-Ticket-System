@@ -229,19 +229,22 @@ public class TechnicianPage extends JPanel {
         rightPanel.setPreferredSize(new Dimension(300, 0));
 
         String status = h.getStatus() != null ? h.getStatus() : "";
-        boolean resolved = status.equalsIgnoreCase("resolved") || status.equalsIgnoreCase("done");
+        boolean resolved = status.equalsIgnoreCase("resolved");
+        boolean inProcess = status.equalsIgnoreCase("inprocess");
+        boolean onHold = status.equalsIgnoreCase("on hold");
 
-        JLabel showStatus = new JLabel(status.isEmpty() ? "Pending" : status, SwingConstants.CENTER);
-        showStatus.setFont(new Font("Segoe UI", Font.BOLD, 11));
-        showStatus.setForeground(Color.WHITE);
-        showStatus.setOpaque(true);
-        showStatus.setBackground(resolved ? new Color(39, 174, 96) : new Color(230, 126, 34));
-        showStatus.setPreferredSize(new Dimension(100, 28));
-        showStatus.setBorder(new EmptyBorder(4, 8, 4, 8));
+
+        JLabel lblStatus = new JLabel(status.isEmpty() ? "Pending" : status, SwingConstants.CENTER);
+        lblStatus.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        lblStatus.setForeground(onHold ? Color.BLACK : Color.WHITE);
+        lblStatus.setOpaque(true);
+        lblStatus.setBackground(resolved ? new Color(39, 174, 96) : inProcess ? new Color(230, 126, 34): new Color(241, 196, 15));
+        lblStatus.setPreferredSize(new Dimension(100, 28));
+        lblStatus.setBorder(new EmptyBorder(4, 8, 4, 8));
 
         JPanel topRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         topRight.setBackground(Color.WHITE);
-        topRight.add(showStatus);
+        topRight.add(lblStatus);
 
         JButton btnP = new JButton("In process");
         btnP.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -255,6 +258,14 @@ public class TechnicianPage extends JPanel {
         /////////////////////////////////////////////
         btnP.addActionListener(e -> {
             try {
+                if(h.getStatus().equalsIgnoreCase("Inprocess")){
+                    JOptionPane.showMessageDialog(null,
+                            "This job is already in process.",
+                            "Info",
+                            JOptionPane.INFORMATION_MESSAGE);
+                    return;
+                }
+                else{
                 int confirmI = JOptionPane.showConfirmDialog(
                         null,
                         "Change Status?",
@@ -273,6 +284,7 @@ public class TechnicianPage extends JPanel {
 
                     showAllHistory();
                 }
+            }
             } catch (Exception ex) {
                 ex.printStackTrace();
 

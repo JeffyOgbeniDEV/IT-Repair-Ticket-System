@@ -71,9 +71,9 @@ public class InputGUI extends JPanel {
         this.add(Bottom, BorderLayout.SOUTH);
       
 
-        Bottom.setPreferredSize(new Dimension(900, 50));
+        Bottom.setPreferredSize(new Dimension(900, 30));
         // Locked Center Panel Size and position
-        Dimension d = new Dimension(285, 630);
+        Dimension d = new Dimension(285, 635);
         Center.setPreferredSize(d);
         Center.setMaximumSize(d);
         Center.setMinimumSize(d);
