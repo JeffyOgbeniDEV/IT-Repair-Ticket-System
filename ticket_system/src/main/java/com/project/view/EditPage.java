@@ -1,5 +1,6 @@
 package com.project.view;
 
+import com.project.controllers.EditReportController;
 import com.project.controllers.PageController;
 import com.project.model.*;
 import com.project.repository.FetchIssueType;
@@ -35,8 +36,11 @@ public class EditPage extends JPanel {
 
     private List<IssueCategory> allIssueType;
 
+    private EditReportController editController;
+
     public EditPage(PageController controller) {
         this.controller = controller;
+        this.editController = new EditReportController();
 
         setBackground(new Color(245, 245, 245));
         setLayout(new BorderLayout());
@@ -52,7 +56,7 @@ public class EditPage extends JPanel {
         card.setMinimumSize(new Dimension(330, 720));
 
         // ===== READ-ONLY LABELS =====
-        for (JLabel lbl : new JLabel[] { lblReportID, lblName ,  }) {
+        for (JLabel lbl : new JLabel[] { lblReportID, lblName, }) {
             lbl.setFont(new Font("Segoe UI", Font.PLAIN, 13));
             lbl.setForeground(new Color(30, 30, 30));
             lbl.setPreferredSize(new Dimension(240, 28));
@@ -77,15 +81,14 @@ public class EditPage extends JPanel {
 
         card.add(fieldLabel("Reporter"));
         card.add(lblName);
-//=================Add field Eqiuptment ID Name ==================//
+        // =================Add field Eqiuptment ID Name ==================//
         card.add(fieldLabel("EquipmentID"));
         card.add(lblEquipmentID);
         card.add(fieldLabel("Equipment"));
         card.add(lblEquipment);
 
-
         // ===== COMBOS =====
-         for (JComboBox<String> combo : new JComboBox[] { issueType, issueDetail }) {
+        for (JComboBox<String> combo : new JComboBox[] { issueType, issueDetail }) {
             combo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
             combo.setPreferredSize(new Dimension(240, 32));
             combo.setBackground(Color.WHITE);
@@ -96,9 +99,6 @@ public class EditPage extends JPanel {
 
         card.add(fieldLabel("Issue Detail"));
         card.add(issueDetail);
-   
-        
-
 
         // ===== DEADLINE =====
         deadlineInput.setDateFormatString("yyyy-MM-dd");
@@ -108,7 +108,6 @@ public class EditPage extends JPanel {
         card.add(fieldLabel("Deadline"));
         card.add(deadlineInput);
         card.add(fieldLabel("Issue Report"));
-
 
         // ===== BUTTONS =====
         btnSave.setFont(new Font("Segoe UI", Font.BOLD, 13));
@@ -220,68 +219,47 @@ public class EditPage extends JPanel {
     try {
         Date deadline = deadlineInput.getDate();
 
-        if (lblEquipment.getText() == null || lblEquipment.getText().trim().isEmpty() ||
-                issues.getText() == null || issues.getText().trim().isEmpty() ||
-                currentHistory.getIssueID() == null || currentHistory.getIssueID().trim().isEmpty() ||
-                lblEquipmentID.getText() == null || lblEquipmentID.getText().trim().isEmpty() ||
-                lblName.getText() == null || lblName.getText().trim().isEmpty() ||
-               deadline == null) {
-            throw new Exception("Please fill all data fields correctly."); 
-        }
-
-        // 1. Validate ข้อมูลพื้นฐาน
-        if(deadline.before(new Date())){
-            JOptionPane.showMessageDialog(this, "Deadline cannot be in the past.");
-            return;
-        }
-
-        // 2. ดึงค่าจาก UI ลง Object
-        currentHistory.setEquipmentName(lblEquipment.getText()); 
-        currentHistory.setIssueReported(issues.getText()); 
-        currentHistory.setEquipmentID(lblEquipmentID.getText());
-
         int typeIndex = issueType.getSelectedIndex();
         int detailIndex = issueDetail.getSelectedIndex();
-        
+
+        String selectedIssueID = null;
         if (typeIndex >= 0 && detailIndex >= 0) {
-            IssueType selected = allIssueType.get(typeIndex).getIssueTypes().get(detailIndex);
-            currentHistory.setIssueID(selected.getIssueTypeID());
+            IssueType selected = allIssueType.get(typeIndex)
+                    .getIssueTypes().get(detailIndex);
+            selectedIssueID = selected.getIssueTypeID();
         }
 
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-        currentHistory.setDeadline(sdf.format(deadline));
+        editController.updateIssue(
+                currentHistory,
+                lblEquipment.getText(),
+                lblEquipmentID.getText(),
+                issues.getText(),
+                selectedIssueID,
+                deadline
+        );
 
-        // 3. เรียก Service
-        IssueService service = new IssueService();
-        service.updateIssue(currentHistory); // เรียก repo.saveAll()
-
-        JOptionPane.showMessageDialog(this, "Saved successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-        
-        // 4. กลับหน้า History และ Refresh ข้อมูล
+        JOptionPane.showMessageDialog(this,"Saved successfully!");
         controller.showHistoryPage();
 
     } catch (Exception e) {
-        e.printStackTrace();
-        JOptionPane.showMessageDialog(this, "Error saving: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this,e.getMessage());
     }
 }
 
     // ===== DELETE =====
     private void deleteReport() {
-        int confirm = JOptionPane.showConfirmDialog(
-                this,
-                "Are you sure you want to delete this report?",
-                "Confirm Delete",
-                JOptionPane.YES_NO_OPTION);
+    int confirm = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to delete this report?",
+            "Confirm Delete",
+            JOptionPane.YES_NO_OPTION);
 
-        if (confirm == JOptionPane.YES_OPTION) {
-            IssueService service = new IssueService();
-            service.deleteIssue(currentHistory.getReportID());
-            JOptionPane.showMessageDialog(this, "Report deleted.", "Deleted",
-                    JOptionPane.INFORMATION_MESSAGE);
-            controller.showHistoryPage();
-        }
+    if (confirm == JOptionPane.YES_OPTION) {
+        editController.deleteIssue(currentHistory.getReportID());
+        JOptionPane.showMessageDialog(this,"Report deleted.");
+        controller.showHistoryPage();
     }
+}
 
     // ===== HELPERS =====
     private JLabel fieldLabel(String text) {

@@ -1,7 +1,7 @@
 [
   {
     "reportID": "1",
-    "eQuipmentID": "EQ001",
+    "eQuipmentID": "",
     "equipmentName": "SV@qwr",
     "issueReported": "no one can enter DB  ",
     "issueID": "2-1",
@@ -14,12 +14,12 @@
   },
   {
     "reportID": "2",
-    "eQuipmentID": "laptop8978",
-    "equipmentName": "LENOVO IDEAPAD ",
+    "eQuipmentID": "laptop897",
+    "equipmentName": "LENOVO IDEAPAY",
     "issueReported": "after downloaded \"Y\" program",
     "issueID": "1-1",
     "reportedDate": "2026-03-29",
-    "deadline": "2026-03-31",
+    "deadline": "2026-05-12",
     "daysToResolve": 1,
     "technicianID": "008",
     "reporterName": "EQ002",

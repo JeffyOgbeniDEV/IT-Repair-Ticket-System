@@ -21,7 +21,7 @@ public class MenuBar extends JMenuBar {
     public MenuBar(PageController controller) {
         
         JMenu mainMenu = new JMenu("Page");
-        JMenuItem mainPage = new JMenuItem("Main Page");
+        JMenuItem mainPage = new JMenuItem("Add Report");
         JMenuItem historyPage = new JMenuItem("History Page");
         JMenuItem technicianPage = new JMenuItem("Technician Page");
 

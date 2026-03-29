@@ -147,7 +147,7 @@ public class HistoryGUI extends JPanel {
         infoPanel.add(Box.createVerticalStrut(4));
         infoPanel.add(infoRow("Technician",techName));
         infoPanel.add(Box.createVerticalStrut(4));
-        infoPanel.add(infoRow("Date",String.valueOf(h.getReportedDate())));
+        infoPanel.add(infoRow("Deadline",String.valueOf(h.getDeadline())));
 
         card.add(infoPanel, BorderLayout.CENTER);
 
