@@ -159,13 +159,12 @@ public class HistoryGUI extends JPanel {
         String status = h.getStatus() != null ? h.getStatus() : "";
         boolean resolved = status.equalsIgnoreCase("resolved");
         boolean inProcess = status.equalsIgnoreCase("inprocess");
-        boolean onHold = status.equalsIgnoreCase("on hold");
 
         JLabel lblStatus = new JLabel(status.isEmpty() ? "Pending" : status, SwingConstants.CENTER);
         lblStatus.setFont(new Font("Segoe UI", Font.BOLD, 11));
-        lblStatus.setForeground(onHold ? Color.BLACK : Color.WHITE);
+        lblStatus.setForeground(inProcess ? Color.BLACK : Color.WHITE);
         lblStatus.setOpaque(true);
-        lblStatus.setBackground(resolved ? new Color(39, 174, 96) : inProcess ? new Color(230, 126, 34): new Color(241, 196, 15));
+        lblStatus.setBackground(resolved ? new Color(39, 174, 96) : new Color(230, 126, 34));
         lblStatus.setPreferredSize(new Dimension(100, 28));
         lblStatus.setBorder(new EmptyBorder(4, 8, 4, 8));
 

@@ -6,7 +6,7 @@ import com.project.repository.JsonReportRepository;
 import com.project.repository.FetchMember;
 import com.project.service.IssueService;
 
-public class updateReportStatus {
+public class UpdateReportStatus {
     private IssueService repo = new IssueService();
     private FetchMember members = new FetchMember();
 
