@@ -88,7 +88,7 @@ public class PageController {
             return;
         }
         else if (!CheckLogIn.getCurrentUser().getRole().equals("ADMIN")) {
-            JOptionPane.showMessageDialog(null, "You do not have permission to access the Main Page.");
+            JOptionPane.showMessageDialog(null, "You do not have permission to access Add Report.");
             return;
         }
         CardLayout layout = (CardLayout) (rootPanel.getLayout());
