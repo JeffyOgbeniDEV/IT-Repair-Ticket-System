@@ -161,7 +161,7 @@ public class HistoryGUI extends JPanel {
 
         JLabel lblStatus = new JLabel(status.isEmpty() ? "Pending" : status, SwingConstants.CENTER);
         lblStatus.setFont(new Font("Segoe UI", Font.BOLD, 11));
-        lblStatus.setForeground(Color.WHITE);
+        lblStatus.setForeground(Color.BLACK);
         lblStatus.setOpaque(true);
         lblStatus.setBackground(resolved ? new Color(39, 174, 96) : new Color(241, 196, 15));
         lblStatus.setPreferredSize(new Dimension(100, 28));
@@ -173,7 +173,7 @@ public class HistoryGUI extends JPanel {
 
         JButton btnEdit = new JButton("Edit");
         btnEdit.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        btnEdit.setBackground(new Color(241, 196, 15));
+        btnEdit.setBackground(new Color(240,126,24));
         btnEdit.setForeground(new Color(30, 30, 30));
         btnEdit.setPreferredSize(new Dimension(80, 30));
         btnEdit.setFocusPainted(false);
